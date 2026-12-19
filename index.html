@@ -1,446 +1,739 @@
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ — CCC ઓનલાઈન પરીક્ષા પોર્ટલ</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; overflow-x: hidden; }
-        @media print { body { background: #ffffff !important; } .no-print { display: none !important; } }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khodiyar CCC Exam Portal</title>
+  <style>
+    :root {
+      --primary: #0f3d7a;
+      --primary-dark: #092954;
+      --accent: #facc15;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      text-align: center;
+      padding: 20px 14px 24px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .trust-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .branch-info {
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.5;
+      max-width: 680px;
+      margin: 0 auto 14px;
+    }
+
+    .branch-info strong { color: var(--accent); }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-call { background: #16a34a; color: #fff; }
+    .btn-admin { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+
+    .container {
+      max-width: 720px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(15, 61, 122, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .hidden { display: none !important; }
+
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .timer {
+      background: #dc2626;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-text {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      font-weight: 600;
+    }
+
+    .option-item input { width: auto; }
+
+    .exam-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-dot.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-dot.answered { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+    .result-score {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 6px solid var(--primary);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box strong { display: block; font-size: 20px; margin-bottom: 4px; }
+
+    .admin-q-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .admin-q-item button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <header class="bg-gradient-to-r from-[#0a2e63] via-[#0f3d7a] to-[#0a2e63] text-white shadow-lg border-b-4 border-amber-400 no-print">
-        <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
-            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1 shadow-md border-2 border-amber-400 flex items-center justify-center overflow-hidden">
-                        <img data-media="trustLogo" src="logo_trust.jpeg" alt="ટ્રસ્ટ લોગો" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-[#0a2e63] font-extrabold text-xs\'>TRUST</span>'">
-                    </div>
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1 shadow-md border-2 border-amber-400 flex items-center justify-center overflow-hidden">
-                        <img data-media="kceLogo" src="logo_kce.jpeg" alt="KCE લોગો" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-[#0a2e63] font-extrabold text-sm\'>KCE</span>'">
-                    </div>
-                </div>
-                <div>
-                    <div class="inline-block bg-amber-400 text-[#0a2e63] text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">
-                        ★ ખોડિયાર ચેરિટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત ★
-                    </div>
-                    <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
-                    <p class="text-xs sm:text-sm text-blue-100 mt-0.5"><strong>કવાંટ શાખા:</strong> રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત ઓફિસ થી આગળ, સૈડીવાસણ રોડ, કવાંટ</p>
-                    <p class="text-xs sm:text-sm text-amber-200 mt-0.5"><strong>બોડેલી શાખા:</strong> Gokul Traders, Halol Road, Opp. S.T. Depot, Bodeli</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <a href="tel:9825622952" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow">📞 98256 22952</a>
-                <button type="button" onclick="openAdminModal()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">⚙️ એડમિન પેનલ</button>
-            </div>
-        </div>
-    </header>
+  <!-- Header -->
+  <header class="header">
+    <div class="trust-badge">★ ખોડિયાર ચેરિટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત ★</div>
+    <h1>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
+    <div class="branch-info">
+      <strong>કવાંટ શાખા:</strong> રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત ઓફિસ થી આગળ, સૈડીવાસણ રોડ, કવાંટ<br>
+      <strong>બોડેલી શાખા:</strong> First Floor, Gokul Traders, Halol Road, Opp. S.T. Depot, Bodeli
+    </div>
+    <div class="header-actions">
+      <a href="tel:9825622952" class="btn-header btn-call">📞 98256 22952</a>
+      <button type="button" class="btn-header btn-admin" onclick="openAdmin()">⚙️ એડમિન પેનલ</button>
+    </div>
+  </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
-        <section id="loginScreen" class="max-w-5xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-7">
-                    <h2 class="text-xl sm:text-2xl font-bold text-[#0f3d7a] border-b pb-3 mb-4">વિદ્યાર્થી પરીક્ષા લૉગિન</h2>
-                    <form id="studentLoginForm" class="space-y-4" onsubmit="handleStartExam(event)">
-                        <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-1">શાખા પસંદ કરો *</label>
-                            <select id="studentBranch" required class="w-full px-4 py-2.5 rounded-xl border font-bold bg-white">
-                                <option value="કવાંટ શાખા">કવાંટ શાખા (Kwant Branch)</option>
-                                <option value="બોડેલી શાખા">બોડેલી શાખા (Bodeli Branch)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-1">વિદ્યાર્થીનું પૂરું નામ *</label>
-                            <input type="text" id="studentName" required placeholder="દા.ત. રાઠવા અજયભાઈ રમેશભાઈ" class="w-full px-4 py-2.5 rounded-xl border">
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">મોબાઈલ નંબર *</label>
-                                <input type="tel" id="studentMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="૧૦ અંકનો નંબર" class="w-full px-4 py-2.5 rounded-xl border">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">રોલ નંબર *</label>
-                                <input type="text" id="studentRoll" required placeholder="દા.ત. KCC-101" class="w-full px-4 py-2.5 rounded-xl border">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">પરીક્ષા પ્રકાર *</label>
-                                <select id="examModeSelect" onchange="handleExamModeChange()" class="w-full px-4 py-2.5 rounded-xl border font-bold bg-white">
-                                    <option value="50">૫૦ પ્રશ્નો — ૪૫ મિનિટ</option>
-                                    <option value="100">૧૦૦ પ્રશ્નો — ૯૦ મિનિટ</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">પરીક્ષા પાસકોડ *</label>
-                                <input type="text" id="examPasscodeInput" required placeholder="CCC2026" class="w-full px-4 py-2.5 rounded-xl border font-semibold uppercase">
-                            </div>
-                        </div>
-                        <p class="text-xs text-slate-500 -mt-2">પાસકોડ: <span id="hintPasscode" class="font-bold text-[#0f3d7a]">CCC2026</span></p>
-                        <div id="loginErrorMsg" class="hidden bg-red-50 border border-red-300 text-red-700 px-4 py-2.5 rounded-xl text-sm font-semibold"></div>
-                        <button type="submit" class="w-full bg-gradient-to-r from-[#0f3d7a] to-blue-700 text-white font-bold text-base sm:text-lg py-3.5 px-6 rounded-xl shadow-lg">પરીક્ષા શરૂ કરો ➔</button>
-                    </form>
-                </div>
+  <div class="container">
 
-                <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border-2 border-[#0f3d7a]/20 overflow-hidden">
-                    <div class="bg-[#0f3d7a] px-4 py-2 text-white text-xs font-bold">🏛️ સંચાલક પરિચય</div>
-                    <div class="p-4 flex flex-col items-center gap-3 text-center">
-                        <div class="w-full h-48 rounded-xl overflow-hidden border-2 border-amber-400 bg-sky-100 flex items-center justify-center">
-                            <img data-media="directorPhoto" src="director_photo.jpeg" alt="હિતેશકુમાર એન. રાઠવા" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-[#0f3d7a] font-bold text-sm\'>હિતેશકુમાર એન. રાઠવા</span>'">
-                        </div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-[#0f3d7a]">હિતેશકુમાર એન. રાઠવા</h3>
-                        <p class="text-xs font-bold text-slate-600">સંચાલક — ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</p>
-                        <p class="text-xs font-bold text-[#0f3d7a]">📞 98256 22952 / 98246 22952</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="examScreen" class="hidden space-y-4">
-            <div class="bg-white rounded-2xl shadow-md border px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div class="font-bold text-sm text-[#0f3d7a]">👤 <span id="activeStudentName"></span> (<span id="activeStudentRoll"></span>)</div>
-                <div class="flex items-center gap-3">
-                    <div class="bg-slate-900 text-white px-4 py-1.5 rounded-xl font-mono font-bold">⏱️ <span id="timerDisplay">45:00</span></div>
-                    <button type="button" onclick="submitExam()" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-sm">સબમિટ કરો</button>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl shadow-md border p-6">
-                <div class="text-xs font-bold text-[#0f3d7a] mb-2">પ્રશ્ન <span id="currentQNumber">1</span> / <span id="totalQCount">50</span></div>
-                <h3 id="questionText" class="text-lg font-bold mb-4"></h3>
-                <div id="optionsContainer" class="space-y-2.5 mb-6"></div>
-                <div class="flex justify-between">
-                    <button type="button" onclick="prevQuestion()" class="bg-slate-200 font-bold px-4 py-2 rounded-xl text-sm">⬅ પાછળ</button>
-                    <button type="button" onclick="nextQuestion()" class="bg-[#0f3d7a] text-white font-bold px-4 py-2 rounded-xl text-sm">આગળ ➔</button>
-                </div>
-            </div>
-        </section>
-
-        <section id="resultScreen" class="hidden max-w-4xl mx-auto space-y-5">
-            <div class="flex justify-between bg-white p-4 rounded-2xl shadow border no-print">
-                <span class="font-bold text-emerald-700 text-sm">✅ પરીક્ષા સબમિટ થઈ ગઈ છે!</span>
-                <div class="flex gap-2">
-                    <button type="button" onclick="window.print()" class="bg-[#0f3d7a] text-white font-bold px-4 py-2 rounded-xl text-sm">🖨️ પ્રિન્ટ</button>
-                    <button type="button" onclick="resetToHome()" class="bg-slate-200 font-bold px-4 py-2 rounded-xl text-sm">🏠 હોમ</button>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl shadow-xl border-4 border-[#0f3d7a] p-6 sm:p-8">
-                <div class="flex items-center justify-between gap-3 border-b-2 border-[#0f3d7a] pb-4 mb-6 text-center">
-                    <img data-media="trustLogo" src="logo_trust.jpeg" class="w-16 h-16 object-contain">
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0f3d7a]">ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h2>
-                        <p class="text-xs text-slate-600">કવાંટ & બોડેલી • 98256 22952</p>
-                    </div>
-                    <img data-media="kceLogo" src="logo_kce.jpeg" class="w-16 h-16 object-contain">
-                </div>
-                <div class="space-y-2 text-sm">
-                    <div>નામ: <strong id="resName"></strong> | શાખા: <strong id="resBranch"></strong> | રોલ: <strong id="resRoll"></strong></div>
-                    <div>ગુણ: <strong id="resScore"></strong> (<strong id="resPercent"></strong>) — <strong id="resStatusText"></strong></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FULL ADMIN MODAL -->
-    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="bg-[#0f3d7a] text-white px-5 py-4 flex items-center justify-between">
-                <h3 class="text-lg sm:text-xl font-bold">⚙️ સંચાલક પેનલ (Admin Dashboard)</h3>
-                <button type="button" onclick="closeAdminModal()" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-sm font-bold">✕ બંધ કરો</button>
-            </div>
-
-            <div id="adminLoginGate" class="p-8 max-w-md mx-auto w-full text-center">
-                <h4 class="text-lg font-bold text-slate-800 mb-1">એડમિન લૉગિન</h4>
-                <p class="text-xs text-slate-500 mb-4">પાસવર્ડ: <strong>admin123</strong></p>
-                <input type="password" id="adminPasswordInput" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="admin123" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 mb-3 text-center font-bold">
-                <div id="adminPassError" class="hidden text-xs text-red-600 font-bold mb-3">ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.</div>
-                <button type="button" onclick="verifyAdminLogin()" class="w-full bg-[#0f3d7a] hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl">લૉગિન કરો</button>
-            </div>
-
-            <div id="adminDashboardContent" class="hidden flex-1 overflow-y-auto p-5 space-y-6">
-                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-                    <button type="button" onclick="switchAdminTab('results')" id="tabResultsBtn" class="bg-[#0f3d7a] text-white px-4 py-2 rounded-xl text-sm font-bold">📊 પરિણામો (<span id="adminResultCount">0</span>)</button>
-                    <button type="button" onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">🛠️ સેટિંગ્સ & ફોટા</button>
-                    <button type="button" onclick="switchAdminTab('questions')" id="tabQuestionsBtn" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">📚 પ્રશ્નો (<span id="adminBankCount">105</span>)</button>
-                </div>
-
-                <div id="adminTabResults" class="space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <select id="adminBranchFilter" onchange="loadAdminDashboardData()" class="px-3 py-1.5 rounded-xl border text-xs font-bold bg-white">
-                            <option value="ALL">બધી શાખાઓ</option>
-                            <option value="કવાંટ શાખા">કવાંટ શાખા</option>
-                            <option value="બોડેલી શાખા">બોડેલી શાખા</option>
-                        </select>
-                        <button type="button" onclick="clearAllResults()" class="bg-rose-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🗑️ રેકોર્ડ ભૂંસો</button>
-                    </div>
-                    <div class="overflow-x-auto border rounded-xl">
-                        <table class="w-full text-left text-xs sm:text-sm border-collapse">
-                            <thead class="bg-slate-100 text-slate-700">
-                                <tr>
-                                    <th class="p-3 border-b">તારીખ</th>
-                                    <th class="p-3 border-b">શાખા</th>
-                                    <th class="p-3 border-b">રોલ</th>
-                                    <th class="p-3 border-b">નામ</th>
-                                    <th class="p-3 border-b">ગુણ</th>
-                                    <th class="p-3 border-b">%</th>
-                                    <th class="p-3 border-b">પરિણામ</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminResultsTableBody" class="divide-y"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div id="adminTabSettings" class="hidden space-y-5 max-w-2xl">
-                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-3">
-                        <h4 class="font-bold text-[#0f3d7a] text-sm">🖼️ ફોટા અને લોગો અપલોડ કરો</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                            <div class="bg-white p-2.5 rounded-lg border"><label class="block font-bold mb-1">ટ્રસ્ટ લોગો</label><input type="file" accept="image/*" onchange="handleImageUpload(event, 'trustLogo')" class="w-full text-[11px]"></div>
-                            <div class="bg-white p-2.5 rounded-lg border"><label class="block font-bold mb-1">KCE લોગો</label><input type="file" accept="image/*" onchange="handleImageUpload(event, 'kceLogo')" class="w-full text-[11px]"></div>
-                            <div class="bg-white p-2.5 rounded-lg border"><label class="block font-bold mb-1">સંચાલક ફોટો</label><input type="file" accept="image/*" onchange="handleImageUpload(event, 'directorPhoto')" class="w-full text-[11px]"></div>
-                        </div>
-                        <div id="mediaUploadStatus" class="text-xs font-bold text-emerald-700"></div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">પરીક્ષા પાસકોડ</label>
-                            <input type="text" id="settingPasscode" class="w-full px-3 py-2 rounded-xl border font-bold uppercase">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">ડિફોલ્ટ પ્રશ્ન સંખ્યા</label>
-                            <select id="settingQuestionCount" class="w-full px-3 py-2 rounded-xl border font-bold">
-                                <option value="50">૫૦ પ્રશ્નો</option>
-                                <option value="100">૧૦૦ પ્રશ્નો</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="button" onclick="saveAdminSettings()" class="bg-[#0f3d7a] text-white font-bold px-5 py-2.5 rounded-xl text-sm">💾 સેટિંગ્સ સેવ કરો</button>
-                    <div id="settingsSavedAlert" class="hidden text-sm text-emerald-700 font-bold">✅ સેવ થઈ ગયું!</div>
-                </div>
-
-                <div id="adminTabQuestions" class="hidden space-y-3">
-                    <div class="max-h-72 overflow-y-auto border rounded-xl divide-y text-xs sm:text-sm" id="adminQuestionList"></div>
-                </div>
-            </div>
-        </div>
+    <!-- 1. Login Section -->
+    <div id="loginSection" class="card">
+      <h2 class="card-title">વિદ્યાર્થી પરીક્ષા લૉગિન</h2>
+      <div class="form-group">
+        <label>શાખા પસંદ કરો *</label>
+        <select id="branch">
+          <option value="કવાંટ શાખા (Kwant Branch)">કવાંટ શાખા (Kwant Branch)</option>
+          <option value="બોડેલી શાખા (Bodeli Branch)">બોડેલી શાખા (Bodeli Branch)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>વિદ્યાર્થીનું પૂરું નામ *</label>
+        <input type="text" id="studentName" placeholder="દા.ત. રાઠવા અજયભાઈ રમેશભાઈ" />
+      </div>
+      <div class="form-group">
+        <label>મોબાઈલ નંબર *</label>
+        <input type="tel" id="mobile" maxlength="10" placeholder="૧૦ અંકનો નંબર" />
+      </div>
+      <div class="form-group">
+        <label>રોલ નંબર *</label>
+        <input type="text" id="rollNo" placeholder="દા.ત. 101" />
+      </div>
+      <div class="form-group">
+        <label>પરીક્ષા પાસકોડ *</label>
+        <input type="password" id="passcode" placeholder="પાસકોડ નાખો (CCC2026)" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="startExam()">પરીક્ષા શરૂ કરો</button>
     </div>
 
-    <script>
-        const KEYS = {
-            SETTINGS: 'khodiyar_ccc_settings_v3',
-            RESULTS: 'khodiyar_ccc_results_v3',
-            MEDIA: 'khodiyar_ccc_media_v3'
+    <!-- 2. Exam Section -->
+    <div id="examSection" class="card hidden">
+      <div class="exam-topbar">
+        <div id="studentBanner"></div>
+        <div class="timer" id="timerDisplay">30:00</div>
+      </div>
+
+      <div id="questionCounter" style="font-size:14px; color:#475569; font-weight:700; margin-bottom:8px;"></div>
+      <div id="questionText" class="q-text"></div>
+      <div id="optionsContainer" class="options-list"></div>
+
+      <div class="exam-nav">
+        <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ પાછળ</button>
+        <button type="button" class="btn btn-primary" style="width:auto;" id="nextBtn" onclick="nextQuestion()">આગળ ➡</button>
+        <button type="button" class="btn btn-success hidden" id="submitBtn" onclick="submitExam()">પરીક્ષા સબમિટ કરો</button>
+      </div>
+
+      <div style="margin-top:16px; font-size:13px; color:#64748b; font-weight:600;">બધા પ્રશ્નો (નંબર પર ક્લિક કરીને જાઓ):</div>
+      <div id="questionPalette" class="q-palette"></div>
+    </div>
+
+    <!-- 3. Result Section -->
+    <div id="resultSection" class="card hidden">
+      <h2 class="card-title" style="text-align:center;">પરીક્ષા પરિણામ</h2>
+      <div class="result-score">
+        <div class="score-circle">
+          <span id="scoreText">0/0</span>
+        </div>
+        <h3 id="resultName" style="color:#0f3d7a;"></h3>
+        <p id="resultMeta" style="font-size:14px; color:#64748b; margin-top:4px;"></p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <strong id="totalQCount" style="color:#0f3d7a;">0</strong>
+          <span>કુલ પ્રશ્નો</span>
+        </div>
+        <div class="stat-box">
+          <strong id="correctCount" style="color:#16a34a;">0</strong>
+          <span>સાચા જવાબ</span>
+        </div>
+        <div class="stat-box">
+          <strong id="wrongCount" style="color:#dc2626;">0</strong>
+          <span>ખોટા/બાકી</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="location.reload()">નવી પરીક્ષા આપો</button>
+    </div>
+
+    <!-- 4. Admin Panel -->
+    <div id="adminSection" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 class="card-title" style="margin:0; border:none; padding:0;">એડમિન પેનલ (કુલ પ્રશ્નો: <span id="adminTotal">0</span>)</h2>
+        <button type="button" class="btn btn-secondary" style="padding:8px 14px;" onclick="closeAdmin()">બંધ કરો</button>
+      </div>
+
+      <div class="form-group">
+        <label>નવો પ્રશ્ન</label>
+        <textarea id="newQ" rows="2" placeholder="પ્રશ્ન અહીં લખો..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Option A</label>
+        <input type="text" id="optA" placeholder="વિકલ્પ A" />
+      </div>
+      <div class="form-group">
+        <label>Option B</label>
+        <input type="text" id="optB" placeholder="વિકલ્પ B" />
+      </div>
+      <div class="form-group">
+        <label>Option C</label>
+        <input type="text" id="optC" placeholder="વિકલ્પ C" />
+      </div>
+      <div class="form-group">
+        <label>Option D</label>
+        <input type="text" id="optD" placeholder="વિકલ્પ D" />
+      </div>
+      <div class="form-group">
+        <label>સાચો જવાબ પસંદ કરો</label>
+        <select id="correctOpt">
+          <option value="0">Option A</option>
+          <option value="1">Option B</option>
+          <option value="2">Option C</option>
+          <option value="3">Option D</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-success" style="width:100%; margin-bottom:16px;" onclick="addQuestion()">+ પ્રશ્ન ઉમેરો</button>
+
+      <h3 style="font-size:16px; margin-bottom:10px; color:#334155;">સેવ થયેલા પ્રશ્નોની યાદી</h3>
+      <div id="adminQuestionList"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const EXAM_PASSCODE = "CCC2026";
+    const ADMIN_PASSCODE = "CCCADMIN";
+
+    // અહીં તમે કાયમી CCC પ્રશ્નો ઉમેરી શકો છો (બધા વિદ્યાર્થીઓને આ પ્રશ્નો દેખાશે)
+    const defaultQuestions = [
+      {
+        q: "CCC નું પૂરું નામ શું છે?",
+        options: [
+          "Course on Computer Concepts",
+          "Course on Computer Coding",
+          "Certificate in Computer Course",
+          "Common Computer Concept"
+        ],
+        answer: 0
+      },
+      {
+        q: "CPU નું પૂરું નામ શું છે?",
+        options: [
+          "Central Program Unit",
+          "Central Processing Unit",
+          "Control Processing Unit",
+          "Computer Personal Unit"
+        ],
+        answer: 1
+      },
+      {
+        q: "RAM એ કેવા પ્રકારની મેમરી છે?",
+        options: [
+          "કાયમી (Non-Volatile)",
+          "અસ્થાયી (Volatile)",
+          "સેકન્ડરી મેમરી",
+          "હાર્ડ ડિસ્ક"
+        ],
+        answer: 1
+      },
+      {
+        q: "MS Word માં ફાઈલ સેવ કરવા માટેની શોર્ટકટ કી કઈ છે?",
+        options: ["Ctrl + O", "Ctrl + P", "Ctrl + S", "Ctrl + Z"],
+        answer: 2
+      },
+      {
+        q: "1 Byte એટલે કેટલા Bits થાય?",
+        options: ["4 Bits", "8 Bits", "16 Bits", "32 Bits"],
+        answer: 1
+      },
+      {
+        q: "MS Excel માં ફોર્મ્યુલાની શરૂઆત કયા ચિહ્નથી થાય છે?",
+        options: ["+", "-", "=", "*"],
+        answer: 2
+      },
+      {
+        q: "કોમ્પ્યુટરમાં 'Cut' કરવા માટેની શોર્ટકટ કી કઈ છે?",
+        options: ["Ctrl + C", "Ctrl + X", "Ctrl + V", "Ctrl + A"],
+        answer: 1
+      },
+      {
+        q: "નીચેનામાંથી કયું ઈનપુટ ડિવાઈસ (Input Device) છે?",
+        options: ["મોનિટર", "પ્રિન્ટર", "કીબોર્ડ", "સ્પીકર"],
+        answer: 2
+      },
+      {
+        q: "WWW નું પૂરું નામ શું છે?",
+        options: [
+          "World Wide Web",
+          "World Web Wide",
+          "Wide World Web",
+          "Web World Wide"
+        ],
+        answer: 0
+      },
+      {
+        q: "MS PowerPoint માં સ્લાઈડ શો શરૂ કરવા માટે કઈ ફંક્શન કી વપરાય છે?",
+        options: ["F2", "F5", "F7", "F12"],
+        answer: 1
+      }
+    ];
+
+    function getQuestions() {
+      const saved = localStorage.getItem("khodiyar_ccc_questions");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (e) {}
+      }
+      return [...defaultQuestions];
+    }
+
+    function saveQuestions(list) {
+      localStorage.setItem("khodiyar_ccc_questions", JSON.stringify(list));
+    }
+
+    let questions = getQuestions();
+    let currentIndex = 0;
+    let userAnswers = {};
+    let timerInterval = null;
+    let timeLeft = 30 * 60; // 30 મિનિટ
+
+    function startExam() {
+      const name = document.getElementById("studentName").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const roll = document.getElementById("rollNo").value.trim();
+      const branch = document.getElementById("branch").value;
+      const pass = document.getElementById("passcode").value.trim();
+
+      if (!name || !mobile || !roll || !pass) {
+        alert("કૃપા કરીને બધી માહિતી પૂરી ભરો.");
+        return;
+      }
+      if (pass !== EXAM_PASSCODE) {
+        alert("ખોટો પાસકોડ! સાચો પાસકોડ CCC2026 છે.");
+        return;
+      }
+
+      questions = getQuestions();
+      currentIndex = 0;
+      userAnswers = {};
+      timeLeft = 30 * 60;
+
+      document.getElementById("studentBanner").innerText = `${name} (${roll}) | ${branch}`;
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("adminSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("examSection").classList.remove("hidden");
+
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").innerText = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const qObj = questions[currentIndex];
+      document.getElementById("questionCounter").innerText = `પ્રશ્ન ${currentIndex + 1} / ${questions.length}`;
+      document.getElementById("questionText").innerText = `${currentIndex + 1}. ${qObj.q}`;
+
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+
+      qObj.options.forEach((opt, idx) => {
+        const div = document.createElement("div");
+        div.className = "option-item" + (userAnswers[currentIndex] === idx ? " selected" : "");
+        div.onclick = () => selectOption(idx);
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "option";
+        radio.checked = userAnswers[currentIndex] === idx;
+
+        const span = document.createElement("span");
+        span.innerText = opt;
+
+        div.appendChild(radio);
+        div.appendChild(span);
+        optContainer.appendChild(div);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const isLast = currentIndex === questions.length - 1;
+      document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+      document.getElementById("submitBtn").classList.toggle("hidden", !isLast);
+
+      renderPalette();
+    }
+
+    function selectOption(idx) {
+      userAnswers[currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById("questionPalette");
+      palette.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-dot";
+        if (idx === currentIndex) btn.classList.add("active");
+        else if (userAnswers[idx] !== undefined) btn.classList.add("answered");
+        btn.innerText = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
         };
-        let appSettings = { passcode: 'CCC2026', questionCount: 50 };
-        let customMedia = { trustLogo: '', kceLogo: '', directorPhoto: '' };
-        let bank = Array.from({ length: 105 }, (_, i) => ({
-            q: `CCC પ્રશ્ન ${i + 1}: કમ્પ્યુટરનું મગજ કયું છે?`,
-            opts: ["CPU", "Monitor", "Mouse", "Keyboard"],
-            ans: 0
-        }));
-        let exam = { qs: [], answers: {}, idx: 0, sec: 2700, timer: null, student: {} };
+        palette.appendChild(btn);
+      });
+    }
 
-        function applyMedia() {
-            const def = { trustLogo: 'logo_trust.jpeg', kceLogo: 'logo_kce.jpeg', directorPhoto: 'director_photo.jpeg' };
-            document.querySelectorAll('img[data-media]').forEach(img => {
-                const k = img.getAttribute('data-media');
-                img.src = (customMedia[k] && customMedia[k].startsWith('data:image')) ? customMedia[k] : def[k];
-            });
-        }
+    function submitExam() {
+      clearInterval(timerInterval);
+      let correct = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) correct++;
+      });
 
-        function handleImageUpload(e, key) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                customMedia[key] = ev.target.result;
-                try {
-                    localStorage.setItem(KEYS.MEDIA, JSON.stringify(customMedia));
-                    applyMedia();
-                    document.getElementById('mediaUploadStatus').textContent = '✅ ફોટો સેવ થઈ ગયો!';
-                } catch (err) {
-                    document.getElementById('mediaUploadStatus').textContent = '⚠️ ફોટાની સાઈઝ મોટી છે.';
-                }
-            };
-            reader.readAsDataURL(file);
-        }
+      const name = document.getElementById("studentName").value.trim();
+      const roll = document.getElementById("rollNo").value.trim();
+      const branch = document.getElementById("branch").value;
 
-        function handleExamModeChange() {
-            const cnt = parseInt(document.getElementById('examModeSelect').value, 10) || 50;
-            exam.sec = (cnt === 100 ? 90 : 45) * 60;
-        }
+      document.getElementById("examSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.remove("hidden");
 
-        function handleStartExam(e) {
-            e.preventDefault();
-            const code = document.getElementById('examPasscodeInput').value.trim().toUpperCase();
-            if (code !== appSettings.passcode.toUpperCase()) {
-                const el = document.getElementById('loginErrorMsg');
-                el.textContent = "❌ ખોટો પાસકોડ!";
-                el.classList.remove('hidden');
-                return;
-            }
-            const cnt = parseInt(document.getElementById('examModeSelect').value, 10) || 50;
-            exam.student = {
-                branch: document.getElementById('studentBranch').value,
-                name: document.getElementById('studentName').value.trim(),
-                roll: document.getElementById('studentRoll').value.trim().toUpperCase()
-            };
-            exam.qs = bank.slice(0, cnt);
-            exam.answers = {};
-            exam.idx = 0;
-            exam.sec = (cnt === 100 ? 90 : 45) * 60;
+      document.getElementById("scoreText").innerText = `${correct}/${questions.length}`;
+      document.getElementById("resultName").innerText = name;
+      document.getElementById("resultMeta").innerText = `રોલ નં.: ${roll} | ${branch}`;
+      document.getElementById("totalQCount").innerText = questions.length;
+      document.getElementById("correctCount").innerText = correct;
+      document.getElementById("wrongCount").innerText = questions.length - correct;
+    }
 
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('examScreen').classList.remove('hidden');
-            document.getElementById('activeStudentName').textContent = `${exam.student.name} [${exam.student.branch}]`;
-            document.getElementById('activeStudentRoll').textContent = exam.student.roll;
-            document.getElementById('totalQCount').textContent = exam.qs.length;
-            renderQ();
-            clearInterval(exam.timer);
-            exam.timer = setInterval(() => {
-                exam.sec--;
-                const m = Math.floor(exam.sec / 60), s = exam.sec % 60;
-                document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-                if (exam.sec <= 0) submitExam();
-            }, 1000);
-        }
+    function openAdmin() {
+      const p = prompt("એડમિન પાસકોડ નાખો (CCCADMIN):");
+      if (p !== ADMIN_PASSCODE) {
+        if (p !== null) alert("ખોટો એડમિન પાસકોડ!");
+        return;
+      }
+      questions = getQuestions();
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("examSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("adminSection").classList.remove("hidden");
+      renderAdminList();
+    }
 
-        function renderQ() {
-            const item = exam.qs[exam.idx];
-            document.getElementById('currentQNumber').textContent = exam.idx + 1;
-            document.getElementById('questionText').textContent = item.q;
-            const c = document.getElementById('optionsContainer');
-            c.innerHTML = '';
-            item.opts.forEach((op, i) => {
-                const sel = exam.answers[exam.idx] === i;
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = `w-full text-left p-3 rounded-xl border ${sel ? 'border-[#0f3d7a] bg-blue-50 font-bold' : 'border-slate-200'}`;
-                b.textContent = op;
-                b.onclick = () => { exam.answers[exam.idx] = i; renderQ(); };
-                c.appendChild(b);
-            });
-        }
+    function closeAdmin() {
+      document.getElementById("adminSection").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+    }
 
-        function prevQuestion() { if (exam.idx > 0) { exam.idx--; renderQ(); } }
-        function nextQuestion() { if (exam.idx < exam.qs.length - 1) { exam.idx++; renderQ(); } }
+    function addQuestion() {
+      const q = document.getElementById("newQ").value.trim();
+      const a = document.getElementById("optA").value.trim();
+      const b = document.getElementById("optB").value.trim();
+      const c = document.getElementById("optC").value.trim();
+      const d = document.getElementById("optD").value.trim();
+      const ans = parseInt(document.getElementById("correctOpt").value, 10);
 
-        function submitExam() {
-            clearInterval(exam.timer);
-            let ok = 0;
-            exam.qs.forEach((q, i) => { if (exam.answers[i] === q.ans) ok++; });
-            const pct = Math.round((ok / exam.qs.length) * 100);
-            const rec = {
-                date: new Date().toLocaleString('gu-IN'),
-                branch: exam.student.branch,
-                roll: exam.student.roll,
-                name: exam.student.name,
-                score: `${ok}/${exam.qs.length}`,
-                pct: `${pct}%`,
-                status: pct >= 50 ? 'PASS' : 'FAIL'
-            };
-            try {
-                const list = JSON.parse(localStorage.getItem(KEYS.RESULTS) || '[]');
-                list.unshift(rec);
-                localStorage.setItem(KEYS.RESULTS, JSON.stringify(list));
-            } catch (e) {}
+      if (!q || !a || !b || !c || !d) {
+        alert("પ્રશ્ન અને ચારેય વિકલ્પ ભરવા જરૂરી છે.");
+        return;
+      }
 
-            document.getElementById('resName').textContent = exam.student.name;
-            document.getElementById('resBranch').textContent = exam.student.branch;
-            document.getElementById('resRoll').textContent = exam.student.roll;
-            document.getElementById('resScore').textContent = rec.score;
-            document.getElementById('resPercent').textContent = rec.pct;
-            document.getElementById('resStatusText').textContent = rec.status;
-            document.getElementById('examScreen').classList.add('hidden');
-            document.getElementById('resultScreen').classList.remove('hidden');
-        }
+      questions.push({ q, options: [a, b, c, d], answer: ans });
+      saveQuestions(questions);
 
-        function resetToHome() {
-            document.getElementById('resultScreen').classList.add('hidden');
-            document.getElementById('loginScreen').classList.remove('hidden');
-        }
+      document.getElementById("newQ").value = "";
+      document.getElementById("optA").value = "";
+      document.getElementById("optB").value = "";
+      document.getElementById("optC").value = "";
+      document.getElementById("optD").value = "";
+      renderAdminList();
+    }
 
-        function openAdminModal() {
-            document.getElementById('adminModal').classList.remove('hidden');
-            document.getElementById('adminLoginGate').classList.remove('hidden');
-            document.getElementById('adminDashboardContent').classList.add('hidden');
-            document.getElementById('adminPasswordInput').value = '';
-            document.getElementById('adminPassError').classList.add('hidden');
-        }
+    function deleteQuestion(idx) {
+      if (questions.length <= 1) {
+        alert("ઓછામાં ઓછો 1 પ્રશ્ન રહેવો જરૂરી છે.");
+        return;
+      }
+      questions.splice(idx, 1);
+      saveQuestions(questions);
+      renderAdminList();
+    }
 
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-        }
-
-        function verifyAdminLogin() {
-            const val = document.getElementById('adminPasswordInput').value.trim();
-            if (val === 'admin123') {
-                document.getElementById('adminLoginGate').classList.add('hidden');
-                document.getElementById('adminDashboardContent').classList.remove('hidden');
-                switchAdminTab('results');
-                loadAdminDashboardData();
-            } else {
-                document.getElementById('adminPassError').classList.remove('hidden');
-            }
-        }
-
-        function switchAdminTab(tab) {
-            ['results', 'settings', 'questions'].forEach(t => {
-                document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.add('hidden');
-                document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}Btn`).className = 'bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold';
-            });
-            document.getElementById(`adminTab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove('hidden');
-            document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}Btn`).className = 'bg-[#0f3d7a] text-white px-4 py-2 rounded-xl text-sm font-bold';
-        }
-
-        function loadAdminDashboardData() {
-            const all = JSON.parse(localStorage.getItem(KEYS.RESULTS) || '[]');
-            const filter = document.getElementById('adminBranchFilter').value;
-            const rows = filter === 'ALL' ? all : all.filter(r => r.branch === filter);
-            document.getElementById('adminResultCount').textContent = all.length;
-            const tbody = document.getElementById('adminResultsTableBody');
-            tbody.innerHTML = rows.length ? '' : `<tr><td colspan="7" class="p-4 text-center text-slate-500">કોઈ રેકોર્ડ નથી.</td></tr>`;
-            rows.forEach(r => {
-                tbody.innerHTML += `<tr><td class="p-2.5 text-xs">${r.date}</td><td class="p-2.5 text-xs font-bold">${r.branch}</td><td class="p-2.5 font-bold">${r.roll}</td><td class="p-2.5">${r.name}</td><td class="p-2.5 font-bold">${r.score}</td><td class="p-2.5">${r.pct}</td><td class="p-2.5 font-bold">${r.status}</td></tr>`;
-            });
-            document.getElementById('settingPasscode').value = appSettings.passcode;
-            document.getElementById('settingQuestionCount').value = String(appSettings.questionCount);
-            document.getElementById('adminBankCount').textContent = bank.length;
-            document.getElementById('adminQuestionList').innerHTML = bank.map((item, i) => `<div class="p-2.5"><strong>${i + 1}.</strong> ${item.q}</div>`).join('');
-        }
-
-        function saveAdminSettings() {
-            appSettings.passcode = document.getElementById('settingPasscode').value.trim().toUpperCase() || 'CCC2026';
-            appSettings.questionCount = parseInt(document.getElementById('settingQuestionCount').value, 10) || 50;
-            localStorage.setItem(KEYS.SETTINGS, JSON.stringify(appSettings));
-            document.getElementById('hintPasscode').textContent = appSettings.passcode;
-            document.getElementById('examModeSelect').value = String(appSettings.questionCount);
-            document.getElementById('settingsSavedAlert').classList.remove('hidden');
-            setTimeout(() => document.getElementById('settingsSavedAlert').classList.add('hidden'), 2500);
-        }
-
-        function clearAllResults() {
-            localStorage.removeItem(KEYS.RESULTS);
-            loadAdminDashboardData();
-        }
-
-        window.onload = function() {
-            try {
-                const s = JSON.parse(localStorage.getItem(KEYS.SETTINGS));
-                if (s) appSettings = { ...appSettings, ...s };
-                const m = JSON.parse(localStorage.getItem(KEYS.MEDIA));
-                if (m) customMedia = { ...customMedia, ...m };
-            } catch (e) {}
-            document.getElementById('hintPasscode').textContent = appSettings.passcode;
-            document.getElementById('examModeSelect').value = String(appSettings.questionCount);
-            applyMedia();
-        };
-    </script>
+    function renderAdminList() {
+      document.getElementById("adminTotal").innerText = questions.length;
+      const listEl = document.getElementById("adminQuestionList");
+      listEl.innerHTML = "";
+      questions.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "admin-q-item";
+        div.innerHTML = `
+          <strong>${idx + 1}. ${item.q}</strong><br>
+          <span style="color:#475569;">A: ${item.options[0]} | B: ${item.options[1]} | C: ${item.options[2]} | D: ${item.options[3]}</span><br>
+          <span style="color:#16a34a; font-weight:600;">સાચો જવાબ: Option ${["A","B","C","D"][item.answer]}</span><br>
+          <button type="button" class="btn btn-danger" onclick="deleteQuestion(${idx})">ડિલીટ કરો</button>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+  </script>
 </body>
 </html>
