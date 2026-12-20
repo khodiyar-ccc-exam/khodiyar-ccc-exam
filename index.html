@@ -539,7 +539,12 @@
       logoKce: ["logo/logo_kce.jpeg", "logo_kce.jpeg"],
       logoTrust: ["logo/logo_trust.jpeg", "logo_trust.jpeg"],
       directorPhoto: ["logo/director_photo.jpeg", "director_photo.jpeg"],
-      paymentQr: ["logo/payment-qr.jpg", "payment-qr.jpg"]
+      paymentQr: [
+        "logo/payment-qr.jpeg",
+        "payment-qr.jpeg",
+        "logo/payment-qr.jpg",
+        "payment-qr.jpg"
+      ]
     };
 
     const COURSE_TARGETS = { BASIC: 50, MSOFFICE: 100, CCC: 100, TALLY: 100 };
@@ -930,74 +935,3 @@
 
     async function fetchResultPdfWithRetry(docId, resultToken, maxTries = 8) {
       const statusEl = document.getElementById("pdfStatusText");
-      for (let i = 0; i < maxTries; i++) {
-        try {
-          const res = await getResultPdfUrlFn({ docId, attemptToken: resultToken });
-          if (res.data?.ready && res.data?.url) {
-            applyReadyPdf(res.data.url, res.data.fileName);
-            return;
-          }
-          statusEl.textContent = `📄 PDF જનરેટ થઈ રહ્યું છે... (${i + 1}/${maxTries})`;
-        } catch (_) {}
-        await new Promise((r) => setTimeout(r, 2000));
-      }
-      statusEl.textContent = "⚠️ PDF હજુ તૈયાર નથી — તમે Print Card વાપરી શકો છો.";
-    }
-
-    document.getElementById("pdfPreviewBtn").addEventListener("click", () => {
-      const frame = document.getElementById("pdfFrame");
-      if (!currentPdfUrl) return;
-      if (frame.classList.contains("hidden")) {
-        frame.src = currentPdfUrl;
-        frame.classList.remove("hidden");
-      } else {
-        frame.classList.add("hidden");
-      }
-    });
-
-    document.getElementById("resendWaBtn").addEventListener("click", async () => {
-      if (!lastSubmitted) return;
-      setMsg("waStatusMsg", "WhatsApp પર મોકલાઈ રહ્યું છે...");
-      try {
-        await resendResultWhatsAppFn(lastSubmitted);
-        setMsg("waStatusMsg", "✅ WhatsApp પર PDF મોકલાઈ ગઈ છે.", "ok");
-      } catch (err) {
-        setMsg("waStatusMsg", err?.message || "WhatsApp મોકલવામાં ભૂલ આવી.", "err");
-      }
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      document.getElementById("adminLogoutBtn").classList.toggle("hidden", !user);
-      if (user) setMsg("adminAuthMsg", `Signed in: ${user.email}`, "ok");
-    });
-
-    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
-      try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("adminEmail").value.trim(),
-          document.getElementById("adminPass").value
-        );
-      } catch (err) {
-        setMsg("adminAuthMsg", err?.message || "Sign in નિષ્ફળ.", "err");
-      }
-    });
-
-    document.getElementById("adminLogoutBtn").addEventListener("click", () => signOut(auth));
-
-    document.getElementById("unlockBtn").addEventListener("click", async () => {
-      setMsg("unlockMsg", "Archive & Unlock થઈ રહ્યું છે...");
-      try {
-        const res = await adminUnlockAttemptFn({
-          course: document.getElementById("unlockCourse").value,
-          roll: document.getElementById("unlockRoll").value.trim().toUpperCase(),
-          reason: document.getElementById("unlockReason").value.trim() || "Manual admin unlock"
-        });
-        setMsg("unlockMsg", `✅ Unlocked! Archive ID: ${res.data.archiveId || "None"}`, "ok");
-      } catch (err) {
-        setMsg("unlockMsg", err?.message || "Unlock નિષ્ફળ.", "err");
-      }
-    });
-  </script>
-</body>
-</html>
