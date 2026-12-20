@@ -3,737 +3,946 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khodiyar CCC Exam Portal</title>
+  <title>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ — Portal</title>
   <style>
     :root {
-      --primary: #0f3d7a;
-      --primary-dark: #092954;
-      --accent: #facc15;
-      --success: #16a34a;
-      --danger: #dc2626;
+      --navy: #0f3d7a;
+      --blue: #1d4ed8;
       --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --err: #b91c1c;
+      --warn: #b45309;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 40px;
     }
-
-    .header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
       color: #fff;
+      padding: 18px 16px;
       text-align: center;
-      padding: 20px 14px 24px;
-      border-bottom: 4px solid var(--accent);
     }
-
-    .trust-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #111827;
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 6px 0 0; font-size: 13px; opacity: 0.92; }
+    .container { max-width: 960px; margin: 18px auto; padding: 0 14px 44px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 14px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 13px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      cursor: pointer;
     }
-
-    .header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      line-height: 1.3;
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-btn.locked { opacity: 0.55; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
-    .branch-info {
-      font-size: 13px;
-      color: #e2e8f0;
-      line-height: 1.5;
-      max-width: 680px;
-      margin: 0 auto 14px;
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .info-box {
+      border: 1px solid #dbeafe;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
     }
-
-    .branch-info strong { color: var(--accent); }
-
-    .header-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .info-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+    .info-box p { margin: 4px 0; font-size: 13px; color: var(--muted); }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      background: #fff;
     }
-
-    .btn-header {
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
     }
-
-    .btn-call { background: #16a34a; color: #fff; }
-    .btn-admin { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
-
-    .container {
-      max-width: 720px;
-      margin: 20px auto 0;
-      padding: 0 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 22px 18px;
-      box-shadow: 0 8px 24px rgba(15, 61, 122, 0.08);
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #334155; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 15px;
-      background: #fff;
-      color: var(--text);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e2e8f0; color: #1e293b; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-success { background: var(--ok); color: #fff; }
+    .btn-secondary { background: #334155; color: #fff; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .hidden { display: none !important; }
-
-    .exam-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 10px 14px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .timer {
-      background: #dc2626;
-      color: #fff;
-      padding: 4px 12px;
+    .msg { margin-top: 10px; font-size: 13px; font-weight: 600; }
+    .msg.err { color: var(--err); }
+    .msg.ok { color: var(--ok); }
+    .msg.warn { color: var(--warn); }
+    .badge-ok {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--ok);
+      border: 1px solid #86efac;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .q-text {
-      font-size: 18px;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 16px;
-      line-height: 1.5;
-      color: #0f172a;
+      margin-bottom: 10px;
     }
-
-    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-
-    .option-item {
+    .qr-wrap {
       display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 15px;
+      border: 2px dashed var(--navy);
+      border-radius: 14px;
+      padding: 16px;
       background: #f8fafc;
+      margin: 12px 0;
     }
-
-    .option-item.selected {
-      border-color: var(--primary);
-      background: #dbeafe;
-      font-weight: 600;
+    .qr-img {
+      width: 230px;
+      height: 290px;
+      object-fit: contain;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
     }
-
-    .option-item input { width: auto; }
-
-    .exam-nav {
+    .topbar {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .timer {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .q-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-top: 7px;
+      cursor: pointer;
+    }
+    .opt input { width: auto; margin: 0; }
+    .id-card {
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
       margin-top: 12px;
     }
-
-    .q-palette {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .q-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .q-dot.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .q-dot.answered { background: #16a34a; color: #fff; border-color: #16a34a; }
-
-    .result-score {
-      text-align: center;
-      padding: 20px 10px;
-    }
-
-    .score-circle {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: #eff6ff;
-      border: 6px solid var(--primary);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 16px 0;
-    }
-
-    .stat-box {
+    .pdf-box {
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .stat-box strong { display: block; font-size: 20px; margin-bottom: 4px; }
-
-    .admin-q-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       padding: 12px;
-      margin-bottom: 10px;
-      font-size: 14px;
+      margin: 14px 0;
     }
-
-    .admin-q-item button {
-      margin-top: 8px;
-      padding: 6px 12px;
-      font-size: 12px;
+    .pdf-status { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .pdf-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pdf-frame {
+      width: 100%;
+      height: 440px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 12px;
+      background: #fff;
+    }
+    @media print {
+      .no-print, header, .tabs { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; box-shadow: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="trust-badge">★ ખોડિયાર ચેરિટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત ★</div>
+  <header>
     <h1>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
-    <div class="branch-info">
-      <strong>કવાંટ શાખા:</strong> રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત ઓફિસ થી આગળ, સૈડીવાસણ રોડ, કવાંટ<br>
-      <strong>બોડેલી શાખા:</strong> First Floor, Gokul Traders, Halol Road, Opp. S.T. Depot, Bodeli
-    </div>
-    <div class="header-actions">
-      <a href="tel:9825622952" class="btn-header btn-call">📞 98256 22952</a>
-      <button type="button" class="btn-header btn-admin" onclick="openAdmin()">⚙️ એડમિન પેનલ</button>
-    </div>
+    <p>Managed by Khodiyar Charitable and Education Trust — કવાંટ &amp; બોડેલી</p>
   </header>
 
   <div class="container">
-
-    <!-- 1. Login Section -->
-    <div id="loginSection" class="card">
-      <h2 class="card-title">વિદ્યાર્થી પરીક્ષા લૉગિન</h2>
-      <div class="form-group">
-        <label>શાખા પસંદ કરો *</label>
-        <select id="branch">
-          <option value="કવાંટ શાખા (Kwant Branch)">કવાંટ શાખા (Kwant Branch)</option>
-          <option value="બોડેલી શાખા (Bodeli Branch)">બોડેલી શાખા (Bodeli Branch)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>વિદ્યાર્થીનું પૂરું નામ *</label>
-        <input type="text" id="studentName" placeholder="દા.ત. રાઠવા અજયભાઈ રમેશભાઈ" />
-      </div>
-      <div class="form-group">
-        <label>મોબાઈલ નંબર *</label>
-        <input type="tel" id="mobile" maxlength="10" placeholder="૧૦ અંકનો નંબર" />
-      </div>
-      <div class="form-group">
-        <label>રોલ નંબર *</label>
-        <input type="text" id="rollNo" placeholder="દા.ત. 101" />
-      </div>
-      <div class="form-group">
-        <label>પરીક્ષા પાસકોડ *</label>
-        <input type="password" id="passcode" placeholder="પાસકોડ નાખો (CCC2026)" />
-      </div>
-      <button type="button" class="btn btn-primary" onclick="startExam()">પરીક્ષા શરૂ કરો</button>
+    <div class="tabs no-print">
+      <button type="button" class="tab-btn active" data-tab="homeTab">🏠 Home</button>
+      <button type="button" class="tab-btn" data-tab="regTab">🧾 Registration</button>
+      <button type="button" class="tab-btn locked" data-tab="payTab" id="payTabBtn">🔒 QR Payment</button>
+      <button type="button" class="tab-btn locked" data-tab="examTab" id="examTabBtn">🔒 Exam Menu</button>
+      <button type="button" class="tab-btn locked" data-tab="cardTab" id="cardTabBtn">🔒 My Card</button>
+      <button type="button" class="tab-btn" data-tab="adminTab">🔐 Admin</button>
     </div>
 
-    <!-- 2. Exam Section -->
-    <div id="examSection" class="card hidden">
-      <div class="exam-topbar">
-        <div id="studentBanner"></div>
-        <div class="timer" id="timerDisplay">30:00</div>
-      </div>
-
-      <div id="questionCounter" style="font-size:14px; color:#475569; font-weight:700; margin-bottom:8px;"></div>
-      <div id="questionText" class="q-text"></div>
-      <div id="optionsContainer" class="options-list"></div>
-
-      <div class="exam-nav">
-        <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ પાછળ</button>
-        <button type="button" class="btn btn-primary" style="width:auto;" id="nextBtn" onclick="nextQuestion()">આગળ ➡</button>
-        <button type="button" class="btn btn-success hidden" id="submitBtn" onclick="submitExam()">પરીક્ષા સબમિટ કરો</button>
-      </div>
-
-      <div style="margin-top:16px; font-size:13px; color:#64748b; font-weight:600;">બધા પ્રશ્નો (નંબર પર ક્લિક કરીને જાઓ):</div>
-      <div id="questionPalette" class="q-palette"></div>
-    </div>
-
-    <!-- 3. Result Section -->
-    <div id="resultSection" class="card hidden">
-      <h2 class="card-title" style="text-align:center;">પરીક્ષા પરિણામ</h2>
-      <div class="result-score">
-        <div class="score-circle">
-          <span id="scoreText">0/0</span>
+    <!-- 1. HOME PAGE -->
+    <section id="homeTab" class="card">
+      <h2>ક્લાસની વિગતો અને કોર્સ માહિતી</h2>
+      <div class="grid">
+        <div class="info-box">
+          <h3>કવાંટ શાખા</h3>
+          <p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ</p>
+          <p><strong>Roll Prefix:</strong> KWT-101+</p>
         </div>
-        <h3 id="resultName" style="color:#0f3d7a;"></h3>
-        <p id="resultMeta" style="font-size:14px; color:#64748b; margin-top:4px;"></p>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat-box">
-          <strong id="totalQCount" style="color:#0f3d7a;">0</strong>
-          <span>કુલ પ્રશ્નો</span>
+        <div class="info-box">
+          <h3>બોડેલી શાખા</h3>
+          <p>First Floor, Gokul Traders, Halol Road, Opp. S.T. Depot, Bodeli</p>
+          <p><strong>Roll Prefix:</strong> BDL-101+</p>
         </div>
-        <div class="stat-box">
-          <strong id="correctCount" style="color:#16a34a;">0</strong>
-          <span>સાચા જવાબ</span>
-        </div>
-        <div class="stat-box">
-          <strong id="wrongCount" style="color:#dc2626;">0</strong>
-          <span>ખોટા/બાકી</span>
+        <div class="info-box">
+          <h3>કોર્સ અને સંપર્ક</h3>
+          <p>Basic Computer (50 Q / 30 min), MS Office (100 Q / 60 min), CCC (100 Q / 60 min), Tally Prime with GST (100 Q / 60 min)</p>
+          <p><strong>Phone:</strong> 98256 22952 / 98246 22952</p>
+          <p><strong>Email:</strong> khodiyarcomputereducationclass@gmail.com</p>
         </div>
       </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="goRegBtn" class="btn btn-primary">🧾 Registration માટે આગળ વધો</button>
+        <button type="button" id="goExamFromHomeBtn" class="btn btn-secondary" disabled>📝 Exam Menu (Payment પછી)</button>
+      </div>
+      <div id="homeStatusNote" class="msg warn">પહેલાં Registration → QR Payment પૂરું કરો — ત્યારબાદ Exam Menu ખુલશે.</div>
+    </section>
 
-      <button type="button" class="btn btn-primary" onclick="location.reload()">નવી પરીક્ષા આપો</button>
-    </div>
+    <!-- 2. REGISTRATION PAGE -->
+    <section id="regTab" class="card hidden">
+      <h2>Student Registration</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        રજિસ્ટ્રેશન કર્યા પછી PhonePe QR Payment સ્ક્રીન ખુલશે; પેમેન્ટ કન્ફર્મ થયા પછી જ Exam Menu active થશે.
+      </p>
+      <div class="grid">
+        <div>
+          <label for="regName">વિદ્યાર્થીનું પૂરું નામ</label>
+          <input id="regName" placeholder="નામ લખો" />
+        </div>
+        <div>
+          <label for="regMobile">મોબાઈલ નંબર (10 અંક)</label>
+          <input id="regMobile" inputmode="numeric" maxlength="10" placeholder="9825622952" />
+        </div>
+        <div>
+          <label for="regBranch">શાખા</label>
+          <select id="regBranch">
+            <option value="KWT">કવાંટ શાખા (KWT)</option>
+            <option value="BDL">બોડેલી શાખા (BDL)</option>
+          </select>
+        </div>
+        <div>
+          <label for="regCourse">કોર્સ</label>
+          <select id="regCourse">
+            <option value="BASIC">Basic Computer (50 Q / 30 min)</option>
+            <option value="MSOFFICE">MS Office (100 Q / 60 min)</option>
+            <option value="CCC" selected>CCC Course (100 Q / 60 min)</option>
+            <option value="TALLY">Tally Prime with GST (100 Q / 60 min)</option>
+          </select>
+        </div>
+        <div>
+          <label for="regPhotoUrl">Photo URL (વૈકલ્પિક)</label>
+          <input id="regPhotoUrl" placeholder="https://..." />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" id="submitRegBtn" class="btn btn-success">✅ Save Registration &amp; Go to QR Payment</button>
+      </div>
+      <div id="regMsg" class="msg"></div>
+      <div id="regReceipt" class="id-card hidden"></div>
+    </section>
 
-    <!-- 4. Admin Panel -->
-    <div id="adminSection" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 class="card-title" style="margin:0; border:none; padding:0;">એડમિન પેનલ (કુલ પ્રશ્નો: <span id="adminTotal">0</span>)</h2>
-        <button type="button" class="btn btn-secondary" style="padding:8px 14px;" onclick="closeAdmin()">બંધ કરો</button>
+    <!-- 3. QR PAYMENT PAGE -->
+    <section id="payTab" class="card hidden">
+      <div class="badge-ok">🧾 Registered — Complete PhonePe QR Payment to Unlock Exam</div>
+      <h2>PhonePe QR Code Payment (RATHVA HITESH KUMAR)</h2>
+      <div class="qr-wrap">
+        <img id="qrPreviewImg" class="qr-img" src="logo/payment-qr.jpg" alt="PhonePe Payment QR Code" />
+        <div style="flex:1;min-width:240px;">
+          <div id="paySummary" style="font-size:14px;line-height:1.65;"></div>
+          <div style="margin-top:10px;">
+            <label for="qrUploadInput">QR Code Image અપલોડ/બદલો (વૈકલ્પિક)</label>
+            <input id="qrUploadInput" type="file" accept="image/*" />
+          </div>
+          <div style="margin-top:10px;">
+            <label for="upiIdInput">UPI ID / Note (વૈકલ્પિક)</label>
+            <input id="upiIdInput" placeholder="PhonePe QR — RATHVA HITESH KUMAR" />
+          </div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label>નવો પ્રશ્ન</label>
-        <textarea id="newQ" rows="2" placeholder="પ્રશ્ન અહીં લખો..."></textarea>
+      <div class="grid">
+        <div>
+          <label for="utrInput">UTR / Transaction Ref No.</label>
+          <input id="utrInput" placeholder="e.g. 601234567890" />
+        </div>
       </div>
-      <div class="form-group">
-        <label>Option A</label>
-        <input type="text" id="optA" placeholder="વિકલ્પ A" />
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="confirmPayBtn" class="btn btn-success">💳 Payment Done — Unlock Exam Menu</button>
       </div>
-      <div class="form-group">
-        <label>Option B</label>
-        <input type="text" id="optB" placeholder="વિકલ્પ B" />
-      </div>
-      <div class="form-group">
-        <label>Option C</label>
-        <input type="text" id="optC" placeholder="વિકલ્પ C" />
-      </div>
-      <div class="form-group">
-        <label>Option D</label>
-        <input type="text" id="optD" placeholder="વિકલ્પ D" />
-      </div>
-      <div class="form-group">
-        <label>સાચો જવાબ પસંદ કરો</label>
-        <select id="correctOpt">
-          <option value="0">Option A</option>
-          <option value="1">Option B</option>
-          <option value="2">Option C</option>
-          <option value="3">Option D</option>
-        </select>
-      </div>
-      <button type="button" class="btn btn-success" style="width:100%; margin-bottom:16px;" onclick="addQuestion()">+ પ્રશ્ન ઉમેરો</button>
+      <div id="payMsg" class="msg"></div>
+    </section>
 
-      <h3 style="font-size:16px; margin-bottom:10px; color:#334155;">સેવ થયેલા પ્રશ્નોની યાદી</h3>
-      <div id="adminQuestionList"></div>
-    </div>
+    <!-- 4. EXAM MENU -->
+    <section id="examTab" class="card hidden">
+      <div class="badge-ok">✅ Registered &amp; Paid — Exam Menu Unlocked</div>
+      <div id="loginBox">
+        <h2>Paid Exam Login</h2>
+        <div class="grid">
+          <div>
+            <label for="examCourse">કોર્સ</label>
+            <select id="examCourse">
+              <option value="BASIC">Basic Computer (50 Q / 30 min)</option>
+              <option value="MSOFFICE">MS Office (100 Q / 60 min)</option>
+              <option value="CCC" selected>CCC Course (100 Q / 60 min)</option>
+              <option value="TALLY">Tally Prime with GST (100 Q / 60 min)</option>
+            </select>
+          </div>
+          <div>
+            <label for="examRoll">Roll No. (KWT-101 / BDL-101)</label>
+            <input id="examRoll" placeholder="KWT-101" />
+          </div>
+          <div>
+            <label for="examPin">4-Digit PIN</label>
+            <input id="examPin" type="password" maxlength="4" inputmode="numeric" placeholder="1234" />
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" id="startExamBtn" class="btn btn-primary">Start Exam</button>
+        </div>
+        <div id="loginMsg" class="msg"></div>
+      </div>
 
+      <div id="examRunner" class="hidden">
+        <div class="topbar">
+          <div>
+            <strong id="runnerTitle"></strong>
+            <div id="runnerMeta" style="font-size:13px;color:var(--muted);"></div>
+          </div>
+          <div id="timerBadge" class="timer">00:00</div>
+        </div>
+        <div id="questionsList"></div>
+        <div style="margin-top:14px;">
+          <button type="button" id="submitExamBtn" class="btn btn-success">Submit Exam</button>
+        </div>
+        <div id="examMsg" class="msg"></div>
+      </div>
+
+      <div id="resultSection" class="hidden">
+        <h2>પરીક્ષા પરિણામ (Result Card)</h2>
+        <div id="resultSummary" class="id-card"></div>
+        <div id="pdfBox" class="pdf-box no-print">
+          <div id="pdfStatusText" class="pdf-status">📄 PDF રિઝલ્ટ તૈયાર થઈ રહ્યું છે...</div>
+          <div class="pdf-btn-row">
+            <button type="button" id="pdfPreviewBtn" class="btn btn-primary" disabled>👁️ PDF Preview</button>
+            <a id="pdfDownloadBtn" class="btn btn-success" style="text-decoration:none;opacity:0.5;pointer-events:none;" download>⬇ PDF Download</a>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ Print Card</button>
+            <button type="button" id="resendWaBtn" class="btn btn-primary" disabled>📲 WhatsApp પર ફરી મોકલો</button>
+          </div>
+          <div id="waStatusMsg" class="msg"></div>
+          <iframe id="pdfFrame" class="pdf-frame hidden" title="Result PDF Preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY CARD -->
+    <section id="cardTab" class="card hidden">
+      <h2>My Registration Card</h2>
+      <div class="grid">
+        <div>
+          <label for="cardCourse">કોર્સ</label>
+          <select id="cardCourse">
+            <option value="BASIC">Basic Computer</option>
+            <option value="MSOFFICE">MS Office</option>
+            <option value="CCC" selected>CCC Course</option>
+            <option value="TALLY">Tally Prime with GST</option>
+          </select>
+        </div>
+        <div>
+          <label for="cardRoll">Roll No.</label>
+          <input id="cardRoll" placeholder="KWT-101" />
+        </div>
+        <div>
+          <label for="cardPin">4-Digit PIN</label>
+          <input id="cardPin" type="password" maxlength="4" inputmode="numeric" placeholder="1234" />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" id="verifyCardBtn" class="btn btn-primary">Verify My Card</button>
+      </div>
+      <div id="cardMsg" class="msg"></div>
+      <div id="cardOutput" class="id-card hidden"></div>
+    </section>
+
+    <!-- 6. ADMIN -->
+    <section id="adminTab" class="card hidden">
+      <h2>Admin Unlock &amp; Archive</h2>
+      <div id="adminAuthBox" class="grid" style="margin-bottom:14px;">
+        <div>
+          <label for="adminEmail">Admin Email</label>
+          <input id="adminEmail" type="email" placeholder="khodiyarcomputereducationclass@gmail.com" />
+        </div>
+        <div>
+          <label for="adminPass">Password</label>
+          <input id="adminPass" type="password" />
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <button type="button" id="adminLoginBtn" class="btn btn-primary">Sign In</button>
+          <button type="button" id="adminLogoutBtn" class="btn btn-secondary hidden">Sign Out</button>
+        </div>
+      </div>
+      <div id="adminAuthMsg" class="msg"></div>
+
+      <div class="grid" style="margin-top:14px;">
+        <div>
+          <label for="unlockCourse">કોર્સ</label>
+          <select id="unlockCourse">
+            <option value="BASIC">Basic Computer</option>
+            <option value="MSOFFICE">MS Office</option>
+            <option value="CCC" selected>CCC Course</option>
+            <option value="TALLY">Tally Prime with GST</option>
+          </select>
+        </div>
+        <div>
+          <label for="unlockRoll">Roll No.</label>
+          <input id="unlockRoll" placeholder="KWT-101" />
+        </div>
+        <div>
+          <label for="unlockReason">કારણ (Reason)</label>
+          <input id="unlockReason" placeholder="Re-exam approved" />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" id="unlockBtn" class="btn btn-success">Archive &amp; Unlock Attempt</button>
+      </div>
+      <div id="unlockMsg" class="msg"></div>
+    </section>
   </div>
 
-  <script>
-    const EXAM_PASSCODE = "CCC2026";
-    const ADMIN_PASSCODE = "CCCADMIN";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    // અહીં તમે કાયમી CCC પ્રશ્નો ઉમેરી શકો છો (બધા વિદ્યાર્થીઓને આ પ્રશ્નો દેખાશે)
-    const defaultQuestions = [
-      {
-        q: "CCC નું પૂરું નામ શું છે?",
-        options: [
-          "Course on Computer Concepts",
-          "Course on Computer Coding",
-          "Certificate in Computer Course",
-          "Common Computer Concept"
-        ],
-        answer: 0
-      },
-      {
-        q: "CPU નું પૂરું નામ શું છે?",
-        options: [
-          "Central Program Unit",
-          "Central Processing Unit",
-          "Control Processing Unit",
-          "Computer Personal Unit"
-        ],
-        answer: 1
-      },
-      {
-        q: "RAM એ કેવા પ્રકારની મેમરી છે?",
-        options: [
-          "કાયમી (Non-Volatile)",
-          "અસ્થાયી (Volatile)",
-          "સેકન્ડરી મેમરી",
-          "હાર્ડ ડિસ્ક"
-        ],
-        answer: 1
-      },
-      {
-        q: "MS Word માં ફાઈલ સેવ કરવા માટેની શોર્ટકટ કી કઈ છે?",
-        options: ["Ctrl + O", "Ctrl + P", "Ctrl + S", "Ctrl + Z"],
-        answer: 2
-      },
-      {
-        q: "1 Byte એટલે કેટલા Bits થાય?",
-        options: ["4 Bits", "8 Bits", "16 Bits", "32 Bits"],
-        answer: 1
-      },
-      {
-        q: "MS Excel માં ફોર્મ્યુલાની શરૂઆત કયા ચિહ્નથી થાય છે?",
-        options: ["+", "-", "=", "*"],
-        answer: 2
-      },
-      {
-        q: "કોમ્પ્યુટરમાં 'Cut' કરવા માટેની શોર્ટકટ કી કઈ છે?",
-        options: ["Ctrl + C", "Ctrl + X", "Ctrl + V", "Ctrl + A"],
-        answer: 1
-      },
-      {
-        q: "નીચેનામાંથી કયું ઈનપુટ ડિવાઈસ (Input Device) છે?",
-        options: ["મોનિટર", "પ્રિન્ટર", "કીબોર્ડ", "સ્પીકર"],
-        answer: 2
-      },
-      {
-        q: "WWW નું પૂરું નામ શું છે?",
-        options: [
-          "World Wide Web",
-          "World Web Wide",
-          "Wide World Web",
-          "Web World Wide"
-        ],
-        answer: 0
-      },
-      {
-        q: "MS PowerPoint માં સ્લાઈડ શો શરૂ કરવા માટે કઈ ફંક્શન કી વપરાય છે?",
-        options: ["F2", "F5", "F7", "F12"],
-        answer: 1
-      }
-    ];
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-    function getQuestions() {
-      const saved = localStorage.getItem("khodiyar_ccc_questions");
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        } catch (e) {}
-      }
-      return [...defaultQuestions];
-    }
+    const DEFAULT_QR_SRC = "logo/payment-qr.jpg";
+    const COURSE_TARGETS = { BASIC: 50, MSOFFICE: 100, CCC: 100, TALLY: 100 };
+    const COURSE_FEES = { BASIC: 199, MSOFFICE: 299, CCC: 299, TALLY: 299 };
 
-    function saveQuestions(list) {
-      localStorage.setItem("khodiyar_ccc_questions", JSON.stringify(list));
-    }
+    const COURSE_BASE_BANK = {
+      BASIC: [
+        { q: "CPU નું પૂરું નામ શું છે?", options: ["Central Processing Unit", "Control Program Unit", "Central Print Utility", "Computer Power Unit"] },
+        { q: "કયું ડિવાઈસ Output Device છે?", options: ["Keyboard", "Mouse", "Monitor", "Scanner"] },
+        { q: "1 KB બરાબર કેટલા Bytes થાય?", options: ["1000", "1024", "512", "2048"] },
+        { q: "RAM કયા પ્રકારની મેમરી છે?", options: ["Permanent", "Volatile", "Optical", "Magnetic"] },
+        { q: "Ctrl + C શોર્ટકટ શા માટે વપરાય છે?", options: ["Paste", "Copy", "Cut", "Undo"] }
+      ],
+      MSOFFICE: [
+        { q: "MS Word માં નવું ડોક્યુમેન્ટ ખોલવાની શોર્ટકટ કઈ છે?", options: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"] },
+        { q: "MS Excel માં ફોર્મ્યુલા કયા ચિહ્નથી શરૂ થાય છે?", options: ["#", "@", "=", "&"] },
+        { q: "PowerPoint માં Slide Show શરૂ કરવાની key કઈ છે?", options: ["F2", "F5", "F9", "F12"] },
+        { q: "MS Word માં Find & Replace ની શોર્ટકટ કઈ છે?", options: ["Ctrl + R", "Ctrl + H", "Ctrl + F", "Ctrl + L"] },
+        { q: "Excel માં Row અને Column ના છેદને શું કહેવાય?", options: ["Sheet", "Cell", "Range", "Tab"] }
+      ],
+      CCC: [
+        { q: "HTTP નું પૂરું નામ શું છે?", options: ["HyperText Transfer Protocol", "High Transfer Text Program", "Host Transfer Type Protocol", "Hyperlink Text Tool"] },
+        { q: "Email માં CC નો અર્થ શું થાય?", options: ["Carbon Copy", "Client Copy", "Closed Copy", "Central Copy"] },
+        { q: "UPI કોના દ્વારા વિકસાવવામાં આવ્યું છે?", options: ["RBI", "NPCI", "SEBI", "IRDAI"] },
+        { q: "PDF ફાઈલનું પૂરું નામ શું છે?", options: ["Portable Document Format", "Public Data File", "Print Document Folder", "Page Design Format"] },
+        { q: "Firewall શા માટે વપરાય છે?", options: ["Network Security", "Photo Editing", "File Compression", "Typing Speed"] }
+      ],
+      TALLY: [
+        { q: "TallyPrime માં Company Create કરવાની શોર્ટકટ કઈ છે?", options: ["Alt + K", "Alt + F3", "Ctrl + C", "Alt + G"] },
+        { q: "GST માં HSN કોડ શાના માટે વપરાય છે?", options: ["Goods Classification", "Bank IFSC", "PAN Format", "TDS Rate"] },
+        { q: "Purchase Voucher ની શોર્ટકટ કઈ છે?", options: ["F8", "F9", "F5", "F6"] },
+        { q: "Receipt Voucher ની શોર્ટકટ કઈ છે?", options: ["F6", "F7", "F4", "F9"] },
+        { q: "Balance Sheet માં Assets કઈ બાજુ આવે છે?", options: ["Left", "Right", "Top", "Bottom"] }
+      ]
+    };
 
-    let questions = getQuestions();
-    let currentIndex = 0;
-    let userAnswers = {};
+    const REG_KEY = "khodiyar_reg_v3";
+    const QR_KEY = "khodiyar_qr_img_v1";
+    const UPI_KEY = "khodiyar_upi_id_v1";
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const functions = getFunctions(app, "asia-south1");
+    const auth = getAuth(app);
+
+    const registerStudentFn = httpsCallable(functions, "registerStudent");
+    const verifyMyCardFn = httpsCallable(functions, "verifyMyCard");
+    const startPaidExamFn = httpsCallable(functions, "startPaidExam");
+    const submitPaidExamFn = httpsCallable(functions, "submitPaidExam");
+    const getResultPdfUrlFn = httpsCallable(functions, "getResultPdfUrl");
+    const resendResultWhatsAppFn = httpsCallable(functions, "resendResultWhatsApp");
+    const adminUnlockAttemptFn = httpsCallable(functions, "adminUnlockAttempt");
+
+    let activeReg = null;
+    let examSession = null;
+    let answersByQid = {};
     let timerInterval = null;
-    let timeLeft = 30 * 60; // 30 મિનિટ
+    let currentPdfUrl = "";
+    let lastSubmitted = null;
 
-    function startExam() {
-      const name = document.getElementById("studentName").value.trim();
-      const mobile = document.getElementById("mobile").value.trim();
-      const roll = document.getElementById("rollNo").value.trim();
-      const branch = document.getElementById("branch").value;
-      const pass = document.getElementById("passcode").value.trim();
-
-      if (!name || !mobile || !roll || !pass) {
-        alert("કૃપા કરીને બધી માહિતી પૂરી ભરો.");
-        return;
-      }
-      if (pass !== EXAM_PASSCODE) {
-        alert("ખોટો પાસકોડ! સાચો પાસકોડ CCC2026 છે.");
-        return;
-      }
-
-      questions = getQuestions();
-      currentIndex = 0;
-      userAnswers = {};
-      timeLeft = 30 * 60;
-
-      document.getElementById("studentBanner").innerText = `${name} (${roll}) | ${branch}`;
-      document.getElementById("loginSection").classList.add("hidden");
-      document.getElementById("adminSection").classList.add("hidden");
-      document.getElementById("resultSection").classList.add("hidden");
-      document.getElementById("examSection").classList.remove("hidden");
-
-      renderQuestion();
-      startTimer();
+    function setMsg(id, text, type = "") {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = `msg ${type}`.trim();
     }
 
-    function startTimer() {
-      clearInterval(timerInterval);
-      updateTimerDisplay();
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        updateTimerDisplay();
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          submitExam();
+    function loadQrUI() {
+      const savedQr = localStorage.getItem(QR_KEY);
+      const savedUpi = localStorage.getItem(UPI_KEY) || "PhonePe QR — RATHVA HITESH KUMAR";
+      const img = document.getElementById("qrPreviewImg");
+      img.onerror = () => {
+        if (!img.src.endsWith("/" + DEFAULT_QR_SRC) && !img.src.startsWith("data:")) {
+          img.src = DEFAULT_QR_SRC;
         }
-      }, 1000);
+      };
+      img.src = savedQr || DEFAULT_QR_SRC;
+      document.getElementById("upiIdInput").value = savedUpi;
     }
 
-    function updateTimerDisplay() {
-      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-      const s = String(timeLeft % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").innerText = `${m}:${s}`;
-    }
+    function syncFlowUI() {
+      const hasReg = Boolean(activeReg);
+      const isPaid = Boolean(activeReg && activeReg.paid && activeReg.utr);
 
-    function renderQuestion() {
-      const qObj = questions[currentIndex];
-      document.getElementById("questionCounter").innerText = `પ્રશ્ન ${currentIndex + 1} / ${questions.length}`;
-      document.getElementById("questionText").innerText = `${currentIndex + 1}. ${qObj.q}`;
+      const payBtn = document.getElementById("payTabBtn");
+      const examBtn = document.getElementById("examTabBtn");
+      const cardBtn = document.getElementById("cardTabBtn");
+      const homeExamBtn = document.getElementById("goExamFromHomeBtn");
 
-      const optContainer = document.getElementById("optionsContainer");
-      optContainer.innerHTML = "";
+      payBtn.classList.toggle("locked", !hasReg);
+      payBtn.textContent = hasReg ? (isPaid ? "✅ QR Payment" : "💳 QR Payment") : "🔒 QR Payment";
 
-      qObj.options.forEach((opt, idx) => {
-        const div = document.createElement("div");
-        div.className = "option-item" + (userAnswers[currentIndex] === idx ? " selected" : "");
-        div.onclick = () => selectOption(idx);
+      examBtn.classList.toggle("locked", !isPaid);
+      examBtn.textContent = isPaid ? "📝 Exam Menu" : "🔒 Exam Menu";
 
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = "option";
-        radio.checked = userAnswers[currentIndex] === idx;
+      cardBtn.classList.toggle("locked", !isPaid);
+      cardBtn.textContent = isPaid ? "🪪 My Card" : "🔒 My Card";
 
-        const span = document.createElement("span");
-        span.innerText = opt;
+      homeExamBtn.disabled = !isPaid;
 
-        div.appendChild(radio);
-        div.appendChild(span);
-        optContainer.appendChild(div);
-      });
-
-      document.getElementById("prevBtn").disabled = currentIndex === 0;
-      const isLast = currentIndex === questions.length - 1;
-      document.getElementById("nextBtn").classList.toggle("hidden", isLast);
-      document.getElementById("submitBtn").classList.toggle("hidden", !isLast);
-
-      renderPalette();
-    }
-
-    function selectOption(idx) {
-      userAnswers[currentIndex] = idx;
-      renderQuestion();
-    }
-
-    function nextQuestion() {
-      if (currentIndex < questions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      }
-    }
-
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    }
-
-    function renderPalette() {
-      const palette = document.getElementById("questionPalette");
-      palette.innerHTML = "";
-      questions.forEach((_, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "q-dot";
-        if (idx === currentIndex) btn.classList.add("active");
-        else if (userAnswers[idx] !== undefined) btn.classList.add("answered");
-        btn.innerText = idx + 1;
-        btn.onclick = () => {
-          currentIndex = idx;
-          renderQuestion();
-        };
-        palette.appendChild(btn);
-      });
-    }
-
-    function submitExam() {
-      clearInterval(timerInterval);
-      let correct = 0;
-      questions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.answer) correct++;
-      });
-
-      const name = document.getElementById("studentName").value.trim();
-      const roll = document.getElementById("rollNo").value.trim();
-      const branch = document.getElementById("branch").value;
-
-      document.getElementById("examSection").classList.add("hidden");
-      document.getElementById("resultSection").classList.remove("hidden");
-
-      document.getElementById("scoreText").innerText = `${correct}/${questions.length}`;
-      document.getElementById("resultName").innerText = name;
-      document.getElementById("resultMeta").innerText = `રોલ નં.: ${roll} | ${branch}`;
-      document.getElementById("totalQCount").innerText = questions.length;
-      document.getElementById("correctCount").innerText = correct;
-      document.getElementById("wrongCount").innerText = questions.length - correct;
-    }
-
-    function openAdmin() {
-      const p = prompt("એડમિન પાસકોડ નાખો (CCCADMIN):");
-      if (p !== ADMIN_PASSCODE) {
-        if (p !== null) alert("ખોટો એડમિન પાસકોડ!");
-        return;
-      }
-      questions = getQuestions();
-      document.getElementById("loginSection").classList.add("hidden");
-      document.getElementById("examSection").classList.add("hidden");
-      document.getElementById("resultSection").classList.add("hidden");
-      document.getElementById("adminSection").classList.remove("hidden");
-      renderAdminList();
-    }
-
-    function closeAdmin() {
-      document.getElementById("adminSection").classList.add("hidden");
-      document.getElementById("loginSection").classList.remove("hidden");
-    }
-
-    function addQuestion() {
-      const q = document.getElementById("newQ").value.trim();
-      const a = document.getElementById("optA").value.trim();
-      const b = document.getElementById("optB").value.trim();
-      const c = document.getElementById("optC").value.trim();
-      const d = document.getElementById("optD").value.trim();
-      const ans = parseInt(document.getElementById("correctOpt").value, 10);
-
-      if (!q || !a || !b || !c || !d) {
-        alert("પ્રશ્ન અને ચારેય વિકલ્પ ભરવા જરૂરી છે.");
-        return;
+      const note = document.getElementById("homeStatusNote");
+      if (isPaid) {
+        note.textContent = `Active: ${activeReg.roll} (${activeReg.course}) | UTR: ${activeReg.utr} — Exam Menu ખુલ્લું છે.`;
+        note.className = "msg ok";
+      } else if (hasReg) {
+        note.textContent = `Registration થયું (${activeReg.roll}) — હવે QR Payment પૂરું કરો.`;
+        note.className = "msg warn";
+      } else {
+        note.textContent = "પહેલાં Registration → QR Payment પૂરું કરો — ત્યારબાદ Exam Menu ખુલશે.";
+        note.className = "msg warn";
       }
 
-      questions.push({ q, options: [a, b, c, d], answer: ans });
-      saveQuestions(questions);
-
-      document.getElementById("newQ").value = "";
-      document.getElementById("optA").value = "";
-      document.getElementById("optB").value = "";
-      document.getElementById("optC").value = "";
-      document.getElementById("optD").value = "";
-      renderAdminList();
-    }
-
-    function deleteQuestion(idx) {
-      if (questions.length <= 1) {
-        alert("ઓછામાં ઓછો 1 પ્રશ્ન રહેવો જરૂરી છે.");
-        return;
-      }
-      questions.splice(idx, 1);
-      saveQuestions(questions);
-      renderAdminList();
-    }
-
-    function renderAdminList() {
-      document.getElementById("adminTotal").innerText = questions.length;
-      const listEl = document.getElementById("adminQuestionList");
-      listEl.innerHTML = "";
-      questions.forEach((item, idx) => {
-        const div = document.createElement("div");
-        div.className = "admin-q-item";
-        div.innerHTML = `
-          <strong>${idx + 1}. ${item.q}</strong><br>
-          <span style="color:#475569;">A: ${item.options[0]} | B: ${item.options[1]} | C: ${item.options[2]} | D: ${item.options[3]}</span><br>
-          <span style="color:#16a34a; font-weight:600;">સાચો જવાબ: Option ${["A","B","C","D"][item.answer]}</span><br>
-          <button type="button" class="btn btn-danger" onclick="deleteQuestion(${idx})">ડિલીટ કરો</button>
+      if (hasReg) {
+        const fee = COURSE_FEES[activeReg.course] || 299;
+        const targetQ = COURSE_TARGETS[activeReg.course] || 50;
+        const upi = localStorage.getItem(UPI_KEY) || "PhonePe QR — RATHVA HITESH KUMAR";
+        document.getElementById("paySummary").innerHTML = `
+          <div><strong>નામ:</strong> ${activeReg.name}</div>
+          <div><strong>Roll No.:</strong> ${activeReg.roll} | <strong>PIN:</strong> ${activeReg.pin || "-"}</div>
+          <div><strong>કોર્સ:</strong> ${activeReg.course} (${targetQ} Q) | <strong>ફી:</strong> ₹${fee}</div>
+          <div><strong>UPI:</strong> ${upi}</div>
         `;
-        listEl.appendChild(div);
+        document.getElementById("examCourse").value = activeReg.course;
+        document.getElementById("examRoll").value = activeReg.roll;
+        if (activeReg.pin) document.getElementById("examPin").value = activeReg.pin;
+        document.getElementById("cardCourse").value = activeReg.course;
+        document.getElementById("cardRoll").value = activeReg.roll;
+        if (activeReg.pin) document.getElementById("cardPin").value = activeReg.pin;
+        if (activeReg.utr) document.getElementById("utrInput").value = activeReg.utr;
+      }
+    }
+
+    function openTab(target) {
+      const hasReg = Boolean(activeReg);
+      const isPaid = Boolean(activeReg && activeReg.paid && activeReg.utr);
+
+      if (target === "payTab" && !hasReg) {
+        openTab("regTab");
+        setMsg("regMsg", "પહેલાં Registration પૂરું કરો.", "warn");
+        return;
+      }
+      if ((target === "examTab" || target === "cardTab") && !isPaid) {
+        openTab(hasReg ? "payTab" : "regTab");
+        setMsg(hasReg ? "payMsg" : "regMsg", "Exam Menu ખોલવા પહેલાં QR Payment અને UTR confirm કરો.", "warn");
+        return;
+      }
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      ["homeTab", "regTab", "payTab", "examTab", "cardTab", "adminTab"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== target);
       });
     }
+
+    try {
+      const saved = localStorage.getItem(REG_KEY);
+      if (saved) activeReg = JSON.parse(saved);
+    } catch (_) {}
+    loadQrUI();
+    syncFlowUI();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+    document.getElementById("goRegBtn").addEventListener("click", () => openTab("regTab"));
+    document.getElementById("goExamFromHomeBtn").addEventListener("click", () => openTab("examTab"));
+
+    document.getElementById("qrUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(QR_KEY, String(reader.result));
+        loadQrUI();
+        setMsg("payMsg", "✅ QR Code image save થઈ ગઈ.", "ok");
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("upiIdInput").addEventListener("change", (e) => {
+      localStorage.setItem(UPI_KEY, e.target.value.trim());
+      syncFlowUI();
+    });
+
+    document.getElementById("submitRegBtn").addEventListener("click", async () => {
+      const name = document.getElementById("regName").value.trim();
+      const mobile = document.getElementById("regMobile").value.replace(/\D/g, "").slice(-10);
+      const branch = document.getElementById("regBranch").value;
+      const course = document.getElementById("regCourse").value;
+      const photoUrl = document.getElementById("regPhotoUrl").value.trim();
+
+      if (!name || mobile.length !== 10) {
+        setMsg("regMsg", "કૃપા કરીને સાચું નામ અને 10 અંકનો મોબાઈલ નંબર નાખો.", "err");
+        return;
+      }
+
+      setMsg("regMsg", "Registration થઈ રહ્યું છે...");
+      let regData;
+      try {
+        const res = await registerStudentFn({ name, mobile, branch, course, photoUrl });
+        regData = res.data;
+      } catch (_) {
+        regData = {
+          name,
+          mobile,
+          branch,
+          course,
+          roll: `${branch}-${Math.floor(101 + Math.random() * 899)}`,
+          pin: String(Math.floor(1000 + Math.random() * 9000)),
+          paid: false,
+          utr: ""
+        };
+      }
+
+      activeReg = { ...regData, paid: false, utr: "" };
+      localStorage.setItem(REG_KEY, JSON.stringify(activeReg));
+      syncFlowUI();
+
+      const receipt = document.getElementById("regReceipt");
+      receipt.innerHTML = `
+        <h3>Registration Saved</h3>
+        <div><strong>નામ:</strong> ${activeReg.name}</div>
+        <div><strong>Roll No.:</strong> ${activeReg.roll} | <strong>PIN:</strong> ${activeReg.pin}</div>
+        <div style="margin-top:10px;">
+          <button type="button" id="goPayNowBtn" class="btn btn-primary">💳 Proceed to PhonePe QR Payment</button>
+        </div>
+      `;
+      receipt.classList.remove("hidden");
+      document.getElementById("goPayNowBtn").addEventListener("click", () => openTab("payTab"));
+      setMsg("regMsg", "✅ Registration પૂર્ણ! હવે QR Payment કરો.", "ok");
+    });
+
+    document.getElementById("confirmPayBtn").addEventListener("click", () => {
+      if (!activeReg) return;
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 6) {
+        setMsg("payMsg", "કૃપા કરીને સાચો UTR / Transaction Ref No. નાખો.", "err");
+        return;
+      }
+      activeReg = { ...activeReg, paid: true, utr, paidAt: Date.now() };
+      localStorage.setItem(REG_KEY, JSON.stringify(activeReg));
+      syncFlowUI();
+      setMsg("payMsg", "✅ Payment confirm થયું! Exam Menu unlock થઈ ગયું છે.", "ok");
+      openTab("examTab");
+    });
+
+    function buildCourseQuestions(course, serverQuestions) {
+      const target = COURSE_TARGETS[course] || 50;
+      const list = Array.isArray(serverQuestions) ? [...serverQuestions] : [];
+      const serverCount = list.length;
+
+      if (list.length < target) {
+        const base = COURSE_BASE_BANK[course] || COURSE_BASE_BANK.BASIC;
+        let idx = 0;
+        while (list.length < target) {
+          const item = base[idx % base.length];
+          const setNo = Math.floor(idx / base.length) + 1;
+          list.push({
+            qid: `fb-${course.toLowerCase()}-${list.length + 1}`,
+            q: setNo === 1 ? item.q : `[Set ${setNo}] ${item.q}`,
+            options: item.options,
+            isFallback: true
+          });
+          idx++;
+        }
+      }
+      return { questions: list.slice(0, target), serverCount, target };
+    }
+
+    function startTimer(expiresAt) {
+      clearInterval(timerInterval);
+      const badge = document.getElementById("timerBadge");
+      const tick = () => {
+        const leftMs = Math.max(0, expiresAt - Date.now());
+        const totalSec = Math.floor(leftMs / 1000);
+        badge.textContent = `${String(Math.floor(totalSec / 60)).padStart(2, "0")}:${String(totalSec % 60).padStart(2, "0")}`;
+        if (leftMs <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function renderQuestions(questions) {
+      const list = document.getElementById("questionsList");
+      list.innerHTML = "";
+      questions.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "q-box";
+        box.innerHTML = `<div><strong>Q${idx + 1}.</strong> ${item.q}</div>`;
+        (item.options || []).forEach((optText, optIdx) => {
+          const lbl = document.createElement("label");
+          lbl.className = "opt";
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q_${item.qid}`;
+          radio.value = String(optIdx);
+          radio.addEventListener("change", () => { answersByQid[item.qid] = optIdx; });
+          lbl.appendChild(radio);
+          lbl.appendChild(document.createTextNode(optText));
+          box.appendChild(lbl);
+        });
+        list.appendChild(box);
+      });
+    }
+
+    document.getElementById("startExamBtn").addEventListener("click", async () => {
+      setMsg("loginMsg", "Exam શરૂ થઈ રહી છે...");
+      try {
+        const course = document.getElementById("examCourse").value;
+        const roll = document.getElementById("examRoll").value.trim().toUpperCase();
+        const pin = document.getElementById("examPin").value.trim();
+
+        const res = await startPaidExamFn({ course, roll, pin });
+        examSession = res.data;
+        answersByQid = {};
+
+        const built = buildCourseQuestions(course, examSession.questions);
+        examSession.questions = built.questions;
+
+        const mins = course === "BASIC" ? 30 : 60;
+        const expiresAt = examSession.expiresAt || (Date.now() + mins * 60 * 1000);
+
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("resultSection").classList.add("hidden");
+        document.getElementById("examRunner").classList.remove("hidden");
+        document.getElementById("runnerTitle").textContent = `${examSession.courseLabel || course} — ${examSession.roll || roll}`;
+        document.getElementById("runnerMeta").textContent = `નામ: ${examSession.name || activeReg?.name || "-"} | ${examSession.branch || ""}`;
+
+        if (built.serverCount < built.target) {
+          setMsg(
+            "examMsg",
+            `નોંધ: Server questionItems માં ${built.serverCount}/${built.target} પ્રશ્નો છે; ${built.target} પ્રશ્નો પૂરા કરવા fallback sets ઉમેરાયા છે.`,
+            "warn"
+          );
+        } else {
+          setMsg("examMsg", "");
+        }
+
+        renderQuestions(examSession.questions || []);
+        startTimer(expiresAt);
+        setMsg("loginMsg", "");
+      } catch (err) {
+        const code = err?.code ? `[${err.code}] ` : "";
+        setMsg("loginMsg", `${code}${err?.message || "Exam શરૂ થઈ શકી નથી."}`, "err");
+      }
+    });
+
+    async function submitExam(isAuto = false) {
+      if (!examSession) return;
+      const btn = document.getElementById("submitExamBtn");
+      btn.disabled = true;
+      clearInterval(timerInterval);
+      setMsg("examMsg", isAuto ? "સમય પૂરો — Auto Submit..." : "Submit થઈ રહ્યું છે...");
+
+      try {
+        const res = await submitPaidExamFn({
+          docId: examSession.docId,
+          attemptToken: examSession.attemptToken,
+          answersByQid
+        });
+        lastSubmitted = { docId: res.data.docId, resultToken: res.data.resultToken };
+
+        document.getElementById("examRunner").classList.add("hidden");
+        document.getElementById("resultSection").classList.remove("hidden");
+        document.getElementById("resultSummary").innerHTML = `
+          <div><strong>નામ:</strong> ${examSession.name || activeReg?.name || "-"}</div>
+          <div><strong>Roll No.:</strong> ${examSession.roll || "-"}</div>
+          <div><strong>કોર્સ:</strong> ${examSession.courseLabel || "-"}</div>
+          <div><strong>સ્કોર:</strong> ${res.data.score} / ${res.data.total} (${res.data.pct}%)</div>
+          <div><strong>સ્થિતિ:</strong> ${res.data.pct >= 50 ? "PASS" : "NEEDS IMPROVEMENT"}</div>
+        `;
+        document.getElementById("resendWaBtn").disabled = false;
+        fetchResultPdfWithRetry(lastSubmitted.docId, lastSubmitted.resultToken);
+      } catch (err) {
+        btn.disabled = false;
+        setMsg("examMsg", err?.message || "Submit માં ભૂલ આવી.", "err");
+      }
+    }
+
+    document.getElementById("submitExamBtn").addEventListener("click", () => submitExam(false));
+
+    function applyReadyPdf(url, fileName) {
+      currentPdfUrl = url;
+      document.getElementById("pdfStatusText").textContent = "✅ PDF રિઝલ્ટ તૈયાર છે.";
+      document.getElementById("pdfPreviewBtn").disabled = false;
+      const dlBtn = document.getElementById("pdfDownloadBtn");
+      dlBtn.href = url;
+      dlBtn.download = fileName || "result.pdf";
+      dlBtn.target = "_blank";
+      dlBtn.rel = "noopener";
+      dlBtn.style.opacity = "1";
+      dlBtn.style.pointerEvents = "auto";
+    }
+
+    async function fetchResultPdfWithRetry(docId, resultToken, maxTries = 8) {
+      const statusEl = document.getElementById("pdfStatusText");
+      for (let i = 0; i < maxTries; i++) {
+        try {
+          const res = await getResultPdfUrlFn({ docId, attemptToken: resultToken });
+          if (res.data?.ready && res.data?.url) {
+            applyReadyPdf(res.data.url, res.data.fileName);
+            return;
+          }
+          statusEl.textContent = `📄 PDF જનરેટ થઈ રહ્યું છે... (${i + 1}/${maxTries})`;
+        } catch (_) {}
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      statusEl.textContent = "⚠️ PDF હજુ તૈયાર નથી — તમે Print Card વાપરી શકો છો.";
+    }
+
+    document.getElementById("pdfPreviewBtn").addEventListener("click", () => {
+      const frame = document.getElementById("pdfFrame");
+      if (!currentPdfUrl) return;
+      if (frame.classList.contains("hidden")) {
+        frame.src = currentPdfUrl;
+        frame.classList.remove("hidden");
+      } else {
+        frame.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("resendWaBtn").addEventListener("click", async () => {
+      if (!lastSubmitted) return;
+      setMsg("waStatusMsg", "WhatsApp પર મોકલાઈ રહ્યું છે...");
+      try {
+        await resendResultWhatsAppFn(lastSubmitted);
+        setMsg("waStatusMsg", "✅ WhatsApp પર PDF મોકલાઈ ગઈ છે.", "ok");
+      } catch (err) {
+        setMsg("waStatusMsg", err?.message || "WhatsApp મોકલવામાં ભૂલ આવી.", "err");
+      }
+    });
+
+    document.getElementById("verifyCardBtn").addEventListener("click", async () => {
+      setMsg("cardMsg", "ચકાસાઈ રહ્યું છે...");
+      const out = document.getElementById("cardOutput");
+      out.classList.add("hidden");
+      try {
+        const res = await verifyMyCardFn({
+          course: document.getElementById("cardCourse").value,
+          roll: document.getElementById("cardRoll").value.trim().toUpperCase(),
+          pin: document.getElementById("cardPin").value.trim()
+        });
+        const d = res.data;
+        out.innerHTML = `
+          <h3>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h3>
+          <div><strong>નામ:</strong> ${d.name || "-"}</div>
+          <div><strong>Roll No.:</strong> ${d.roll}</div>
+          <div><strong>કોર્સ:</strong> ${d.courseLabel}</div>
+          <div><strong>શાખા:</strong> ${d.branch || "-"}</div>
+          <div><strong>Exam Status:</strong> ${d.used ? "Completed / Locked" : "Ready for Exam"}</div>
+        `;
+        out.classList.remove("hidden");
+        setMsg("cardMsg", "✅ Card verify થયું.", "ok");
+      } catch (err) {
+        setMsg("cardMsg", err?.message || "Card verify થઈ શક્યું નથી.", "err");
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("adminLogoutBtn").classList.toggle("hidden", !user);
+      if (user) setMsg("adminAuthMsg", `Signed in: ${user.email}`, "ok");
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPass").value
+        );
+      } catch (err) {
+        setMsg("adminAuthMsg", err?.message || "Sign in નિષ્ફળ.", "err");
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => signOut(auth));
+
+    document.getElementById("unlockBtn").addEventListener("click", async () => {
+      setMsg("unlockMsg", "Archive & Unlock થઈ રહ્યું છે...");
+      try {
+        const res = await adminUnlockAttemptFn({
+          course: document.getElementById("unlockCourse").value,
+          roll: document.getElementById("unlockRoll").value.trim().toUpperCase(),
+          reason: document.getElementById("unlockReason").value.trim() || "Manual admin unlock"
+        });
+        setMsg("unlockMsg", `✅ Unlocked! Archive ID: ${res.data.archiveId || "None"}`, "ok");
+      } catch (err) {
+        setMsg("unlockMsg", err?.message || "Unlock નિષ્ફળ.", "err");
+      }
+    });
   </script>
 </body>
 </html>
