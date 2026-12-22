@@ -165,6 +165,7 @@
     }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-success { background: var(--ok); color: #fff; }
+    .btn-phonepe { background: #5f259f; color: #fff; }
     .btn-secondary { background: #334155; color: #fff; }
     .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -184,27 +185,79 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
+
     .qr-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
       align-items: center;
       border: 2px dashed var(--navy);
       border-radius: 14px;
-      padding: 16px;
+      padding: 18px;
       background: #f8fafc;
       margin: 12px 0;
     }
-    .qr-img {
-      width: 240px;
-      height: 300px;
-      object-fit: contain;
-      background: #0b0f19;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px;
+    .phonepe-card {
+      width: 265px;
+      background: #141418;
       color: #fff;
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+      border: 2px solid #5f259f;
     }
+    .pp-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .pp-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #5f259f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .pp-accepted {
+      color: #a78bfa;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin: 6px 0 2px;
+    }
+    .pp-sub { font-size: 11px; color: #cbd5e1; margin-bottom: 10px; }
+    .pp-qr-box {
+      background: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .pp-qr-box img {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+    .pp-name {
+      margin-top: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+    }
+    .pp-upi {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #fde047;
+      font-weight: 700;
+    }
+
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -528,10 +581,10 @@
         <div>
           <label for="regCourse">કોર્સ પસંદ કરો</label>
           <select id="regCourse">
-            <option value="BASIC">Basic Computer (૫૦ પ્રશ્નો / ૩૦ મિનિટ — ₹199)</option>
-            <option value="MSOFFICE">MS Office (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹299)</option>
-            <option value="CCC" selected>CCC Course (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹299)</option>
-            <option value="TALLY">Tally Prime with GST (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹299)</option>
+            <option value="BASIC">Basic Computer (૫૦ પ્રશ્નો / ૩૦ મિનિટ — ₹1000)</option>
+            <option value="MSOFFICE">MS Office (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹1200)</option>
+            <option value="CCC" selected>CCC Course (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹2500)</option>
+            <option value="TALLY">Tally Prime with GST (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹3500)</option>
           </select>
         </div>
       </div>
@@ -555,11 +608,25 @@
       <div class="badge-ok">🧾 રજિસ્ટ્રેશન થયું — પરીક્ષા ખોલવા માટે PhonePe QR થી ફી ચૂકવો</div>
       <h2>PhonePe QR Code પેમેન્ટ — KHODIYAR COMPUTER AND EDUCATION</h2>
       <div class="qr-wrap">
-        <img id="qrPreviewImg" class="qr-img" alt="PhonePe Payment QR Code" />
+        <div class="phonepe-card">
+          <div class="pp-brand"><span class="pp-icon">पे</span> PhonePe</div>
+          <div class="pp-accepted">ACCEPTED HERE</div>
+          <div class="pp-sub">Scan &amp; Pay Using Any UPI App</div>
+          <div class="pp-qr-box">
+            <img id="qrPreviewImg" alt="PhonePe Payment QR Code" />
+          </div>
+          <div class="pp-name">RATHVA HITESH KUMAR</div>
+          <div class="pp-upi">UPI: 9825622952@ibl</div>
+        </div>
+
         <div style="flex:1;min-width:240px;">
-          <div id="paySummary" style="font-size:14px;line-height:1.75;"></div>
+          <div id="paySummary" style="font-size:14px;line-height:1.8;"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a id="upiDeepLinkBtn" class="btn btn-phonepe" href="upi://pay?pa=9825622952@ibl&pn=RATHVA%20HITESH%20KUMAR&cu=INR">📱 PhonePe / UPI App માં સીધું પેમેન્ટ કરો</a>
+            <button type="button" id="copyUpiBtn" class="btn btn-outline">📋 UPI ID કોપી કરો</button>
+          </div>
           <p style="font-size:13px;color:var(--muted);margin-top:10px;">
-            ઉપરનો PhonePe QR સ્કેન કરીને ફી ચૂકવો અને નીચે UTR / Transaction Ref No. નાખીને કન્ફર્મ કરો.
+            ઉપરનો QR સ્કેન કરીને (અથવા સીધું UPI બટન દબાવીને) ફી ચૂકવો અને નીચે UTR / Transaction Ref No. નાખીને કન્ફર્મ કરો.
           </p>
         </div>
       </div>
@@ -706,6 +773,9 @@
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+    const UPI_ID = "9825622952@ibl";
+    const UPI_PAYEE_NAME = "RATHVA HITESH KUMAR";
+
     const FIREBASE_CONFIG = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -718,12 +788,11 @@
     const ASSET_PATHS = {
       logoKce: ["logo/logo_kce.jpeg", "logo_kce.jpeg", "logo/logo_kce.jpg", "logo_kce.jpg", "logo/logo_kce.png", "logo_kce.png"],
       logoTrust: ["logo/logo_trust.jpeg", "logo_trust.jpeg", "logo/logo_trust.jpg", "logo_trust.jpg", "logo/logo_trust.png", "logo_trust.png"],
-      directorPhoto: ["logo/director_photo.png", "director_photo.png", "logo/director_photo.jpeg", "director_photo.jpeg", "logo/director_photo.jpg", "director_photo.jpg"],
-      paymentQr: ["logo/payment-qr_2.jpeg", "payment-qr_2.jpeg", "logo/payment-qr.jpeg", "payment-qr.jpeg", "logo/payment-qr.jpg", "payment-qr.jpg", "logo/payment-qr.png", "payment-qr.png"]
+      directorPhoto: ["logo/director_photo.png", "director_photo.png", "logo/director_photo.jpeg", "director_photo.jpeg", "logo/director_photo.jpg", "director_photo.jpg"]
     };
 
     const COURSE_TARGETS = { BASIC: 50, MSOFFICE: 100, CCC: 100, TALLY: 100 };
-    const COURSE_FEES = { BASIC: 199, MSOFFICE: 299, CCC: 299, TALLY: 299 };
+    const COURSE_FEES = { BASIC: 1000, MSOFFICE: 1200, CCC: 2500, TALLY: 3500 };
     const COURSE_NAMES_GU = {
       BASIC: "Basic Computer (બેઝિક કોમ્પ્યુટર)",
       MSOFFICE: "MS Office (એમ.એસ. ઓફિસ)",
@@ -787,7 +856,7 @@
       ]
     };
 
-    const REG_KEY = "khodiyar_reg_final_v6";
+    const REG_KEY = "khodiyar_reg_final_v8";
 
     function loadWithFallback(imgEl, candidates) {
       if (!imgEl || !candidates?.length) return;
@@ -803,7 +872,32 @@
     loadWithFallback(document.getElementById("logoTrust"), ASSET_PATHS.logoTrust);
     loadWithFallback(document.getElementById("directorHeaderImg"), ASSET_PATHS.directorPhoto);
     loadWithFallback(document.getElementById("directorHomeImg"), ASSET_PATHS.directorPhoto);
-    loadWithFallback(document.getElementById("qrPreviewImg"), ASSET_PATHS.paymentQr);
+
+    function buildUpiUri(amount, note) {
+      const params = new URLSearchParams({
+        pa: UPI_ID,
+        pn: UPI_PAYEE_NAME,
+        cu: "INR"
+      });
+      if (amount) params.set("am", String(amount));
+      if (note) params.set("tn", note);
+      return `upi://pay?${params.toString()}`;
+    }
+
+    function updateDynamicUpiQr(amount = "", note = "Khodiyar Exam Fee") {
+      const upiUri = buildUpiUri(amount, note);
+      const qrImg = document.getElementById("qrPreviewImg");
+      const deepLink = document.getElementById("upiDeepLinkBtn");
+      const encoded = encodeURIComponent(upiUri);
+      const primaryUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encoded}`;
+      const backupUrl = `https://quickchart.io/qr?size=240&margin=1&text=${encoded}`;
+
+      qrImg.onerror = () => {
+        if (qrImg.src !== backupUrl) qrImg.src = backupUrl;
+      };
+      qrImg.src = primaryUrl;
+      deepLink.href = upiUri;
+    }
 
     const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
     let app = null, functions = null, auth = null;
@@ -914,14 +1008,15 @@
       }
 
       if (hasReg) {
-        const fee = COURSE_FEES[activeReg.course] || 299;
+        const fee = COURSE_FEES[activeReg.course] || 2500;
         const targetQ = COURSE_TARGETS[activeReg.course] || 50;
+        updateDynamicUpiQr(fee, `${activeReg.roll} ${activeReg.course} Fee`);
         document.getElementById("paySummary").innerHTML = `
           <div><strong>વિદ્યાર્થીનું નામ:</strong> ${activeReg.name}</div>
           <div><strong>રોલ નંબર:</strong> ${activeReg.roll}</div>
           <div><strong>કોર્સ:</strong> ${COURSE_NAMES_GU[activeReg.course] || activeReg.course} (${targetQ} પ્રશ્નો)</div>
           <div><strong>કુલ ફી:</strong> ₹${fee}/-</div>
-          <div><strong>પેમેન્ટ નામ:</strong> RATHVA HITESH KUMAR (PhonePe QR)</div>
+          <div><strong>પેમેન્ટ નામ:</strong> ${UPI_PAYEE_NAME} (${UPI_ID})</div>
         `;
         document.getElementById("examCourse").value = activeReg.course;
         document.getElementById("examRoll").value = activeReg.roll;
@@ -931,8 +1026,9 @@
           document.getElementById("regPhotoPreview").src = activeReg.photoDataUrl;
         }
       } else {
+        updateDynamicUpiQr("", "Khodiyar Computer Exam Fee");
         document.getElementById("paySummary").innerHTML = `
-          <div>પહેલાં <strong>રજિસ્ટ્રેશન</strong> ટેબમાં વિદ્યાર્થીની વિગતો ભરો, ત્યારબાદ અહીં ફીની વિગત દેખાશે.</div>
+          <div>પહેલાં <strong>રજિસ્ટ્રેશન</strong> ટેબમાં વિદ્યાર્થીની વિગતો ભરો, ત્યારબાદ અહીં ફીની વિગત અને રકમ સાથેનો QR દેખાશે.</div>
         `;
       }
     }
@@ -942,6 +1038,15 @@
       if (saved) activeReg = JSON.parse(saved);
     } catch (_) {}
     syncFlowUI();
+
+    document.getElementById("copyUpiBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(UPI_ID);
+        setMsg("payMsg", `✅ UPI ID કોપી થઈ ગઈ છે: ${UPI_ID}`, "ok");
+      } catch (_) {
+        setMsg("payMsg", `UPI ID: ${UPI_ID}`, "ok");
+      }
+    });
 
     document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
     document.getElementById("goRegBtn").addEventListener("click", () => openTab("regTab"));
