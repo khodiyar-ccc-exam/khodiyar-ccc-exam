@@ -292,30 +292,16 @@
     .jump-row select { width: auto; min-width: 150px; padding: 7px 10px; }
 
     .cert-card { position: relative; border: 4px double var(--navy); border-radius: 18px; padding: 22px; background: linear-gradient(180deg, #fffdf7 0%, #ffffff 42%, #f8fafc 100%); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); overflow: hidden; }
-    .cert-card::before { content: ""; position: absolute; inset: 8px; border: 1.5px solid rgba(217, 119, 6, 0.55); border-radius: 12px; pointer-events: none; }
     .cert-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .cert-logos { display: flex; gap: 8px; }
-    .cert-logos img { width: 50px; height: 50px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--navy); background: #fff; }
     .cert-title-wrap { text-align: center; flex: 1; min-width: 220px; }
     .cert-trust { font-size: 12px; font-weight: 800; color: var(--gold); }
     .cert-org { font-size: 20px; font-weight: 900; color: var(--navy); margin-top: 2px; }
-    .cert-sub { font-size: 12px; color: var(--muted); }
-    .cert-body { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
-    .cert-photo { width: 112px; height: 132px; object-fit: cover; border-radius: 12px; border: 3px solid var(--navy); background: #fff; }
-    .cert-grid { flex: 1; min-width: 240px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-    .cert-field { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; }
-    .cert-field span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
-    .cert-field strong { font-size: 14px; color: var(--text); }
     .cert-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .stat-pill { flex: 1; min-width: 140px; text-align: center; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; }
     .stat-pill .num { font-size: 20px; font-weight: 900; color: var(--navy); }
     .stat-pill .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
     .stamp-pass { display: inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 900; font-size: 13px; background: #dcfce7; color: var(--ok); border: 2px solid var(--ok); }
     .stamp-fail { display: inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 900; font-size: 13px; background: #fef3c7; color: #92400e; border: 2px solid #d97706; }
-    .cert-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; padding-top: 12px; border-top: 1px dashed #cbd5e1; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-    .sig-box { text-align: center; min-width: 220px; }
-    .sig-svg { width: 190px; height: 46px; display: block; margin: 0 auto 2px; }
-    .sig-line { border-top: 1.5px solid var(--navy); padding-top: 4px; font-weight: 800; color: var(--navy); }
 
     .notice-box { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; font-size: 13px; color: #78350f; line-height: 1.7; }
     .pdf-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; margin: 14px 0; }
@@ -505,7 +491,7 @@
         <div style="flex:1;min-width:240px;">
           <div id="paySummary" style="font-size:14px;line-height:1.8;"></div>
           <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <a id="upiDeepLinkBtn" class="btn btn-phonepe" href="upi://pay?pa=9825622952@ibl&pn=RATHVA%20HITESH%20KUMAR&cu=INR">📱 PhonePe / UPI App માં સીધું પેમેન્ટ કરો</a>
+            <a id="upiDeepLinkBtn" class="btn btn-phonepe" href="intent://pay?pa=9825622952@ibl&pn=RATHVA%20HITESH%20KUMAR&cu=INR#Intent;scheme=upi;end">📱 PhonePe / GPay / UPI માં સીધું પેમેન્ટ કરો</a>
             <button type="button" id="copyUpiBtn" class="btn btn-outline">📋 UPI ID કોપી કરો</button>
             <button type="button" id="printQrSlipBtn" class="btn btn-outline">🖨️ QR પેમેન્ટ સ્લિપ પ્રિન્ટ કરો</button>
           </div>
@@ -609,7 +595,7 @@
     </section>
 
     <section id="adminTab" class="card hidden">
-      <h2>🔐 એડમિન પેનલ (રી-એક્ઝામ અનલોક)</h2>
+      <h2>🔐 એડમિન પેનલ (રી-એક્ઝામ અનલોક અને વિદ્યાર્થી યાદી)</h2>
       <div id="adminAuthBox" class="grid" style="margin-bottom:14px;">
         <div>
           <label for="adminEmail">એડમિન ઈમેલ</label>
@@ -649,6 +635,46 @@
         <button type="button" id="unlockBtn" class="btn btn-success">🔓 પરીક્ષા અનલોક કરો</button>
       </div>
       <div id="unlockMsg" class="msg"></div>
+
+      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h3 style="margin:0;color:var(--navy);">📋 વિદ્યાર્થી સ્થિતિ યાદી (Firestore Live Table)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="filterBranch" style="width:auto;padding:7px 10px;">
+            <option value="ALL">બધી શાખા</option>
+            <option value="KWT">કવાંટ (KWT)</option>
+            <option value="BDL">બોડેલી (BDL)</option>
+          </select>
+          <select id="filterStatus" style="width:auto;padding:7px 10px;">
+            <option value="ALL">બધી સ્થિતિ</option>
+            <option value="PENDING_PAY">Payment Pending</option>
+            <option value="PAID_PENDING_EXAM">Paid - Exam Pending</option>
+            <option value="PASS">PASS</option>
+            <option value="FAIL">FAIL</option>
+          </select>
+          <button type="button" id="refreshStudentsBtn" class="btn btn-outline">🔄 Refresh</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary">⬇ CSV</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;margin-top:12px;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="background:#f1f5f9;color:var(--navy);text-align:left;">
+              <th style="padding:9px;border:1px solid var(--border);">Roll No</th>
+              <th style="padding:9px;border:1px solid var(--border);">નામ</th>
+              <th style="padding:9px;border:1px solid var(--border);">કોર્સ</th>
+              <th style="padding:9px;border:1px solid var(--border);">UTR</th>
+              <th style="padding:9px;border:1px solid var(--border);">સ્થિતિ</th>
+              <th style="padding:9px;border:1px solid var(--border);">સ્કોર</th>
+              <th style="padding:9px;border:1px solid var(--border);">તારીખ</th>
+            </tr>
+          </thead>
+          <tbody id="adminStudentsTbody">
+            <tr><td colspan="7" style="padding:12px;text-align:center;color:var(--muted);">Admin Login કર્યા બાદ ડેટા દેખાશે.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </div>
 
@@ -658,6 +684,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, collection, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const UPI_ID = "9825622952@ibl";
     const UPI_PAYEE_NAME = "RATHVA HITESH KUMAR";
@@ -692,33 +719,22 @@
         { q: "નીચેનામાંથી કયું ડિવાઈસ Output Device છે?", options: ["Keyboard", "Mouse", "Monitor", "Scanner"], ans: 2 },
         { q: "1 KB બરાબર કેટલા Bytes થાય?", options: ["1000", "1024", "512", "2048"], ans: 1 },
         { q: "RAM કયા પ્રકારની મેમરી છે?", options: ["Permanent", "Volatile (અસ્થાયી)", "Optical", "Magnetic"], ans: 1 },
-        { q: "Ctrl + C શોર્ટકટ શા માટે વપરાય છે?", options: ["Paste", "Copy", "Cut", "Undo"], ans: 1 },
-        { q: "કોમ્પ્યુટરનું મગજ કોને કહેવામાં આવે છે?", options: ["Monitor", "CPU", "Keyboard", "UPS"], ans: 1 },
-        { q: "Ctrl + V શોર્ટકટ કી નો ઉપયોગ શું છે?", options: ["Copy", "Cut", "Paste", "Save"], ans: 2 },
-        { q: "નીચેનામાંથી કયું Input Device છે?", options: ["Printer", "Speaker", "Keyboard", "Projector"], ans: 2 },
-        { q: "ફાઈલ સેવ કરવા માટે કઈ શોર્ટકટ કી વપરાય છે?", options: ["Ctrl + S", "Ctrl + P", "Ctrl + O", "Ctrl + N"], ans: 0 },
-        { q: "Windows માં Delete કરેલી ફાઈલ ક્યાં જાય છે?", options: ["My Computer", "Recycle Bin", "Control Panel", "Desktop"], ans: 1 }
+        { q: "Ctrl + C શોર્ટકટ શા માટે વપરાય છે?", options: ["Paste", "Copy", "Cut", "Undo"], ans: 1 }
       ],
       MSOFFICE: [
         { q: "MS Word માં નવું ડોક્યુમેન્ટ ખોલવાની શોર્ટકટ કઈ છે?", options: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"], ans: 0 },
         { q: "MS Excel માં ફોર્મ્યુલા કયા ચિહ્નથી શરૂ થાય છે?", options: ["#", "@", "=", "&"], ans: 2 },
-        { q: "PowerPoint માં Slide Show શરૂ કરવાની key કઈ છે?", options: ["F2", "F5", "F9", "F12"], ans: 1 },
-        { q: "MS Word માં Find & Replace ની શોર્ટકટ કઈ છે?", options: ["Ctrl + R", "Ctrl + H", "Ctrl + F", "Ctrl + L"], ans: 1 },
-        { q: "Excel માં Row અને Column ના છેદને શું કહેવાય?", options: ["Sheet", "Cell", "Range", "Tab"], ans: 1 }
+        { q: "PowerPoint માં Slide Show શરૂ કરવાની key કઈ છે?", options: ["F2", "F5", "F9", "F12"], ans: 1 }
       ],
       CCC: [
         { q: "HTTP નું પૂરું નામ શું છે?", options: ["HyperText Transfer Protocol", "High Transfer Text Program", "Host Transfer Type Protocol", "Hyperlink Text Tool"], ans: 0 },
-        { q: "Email માં CC નો અર્થ શું થાય?", options: ["Carbon Copy", "Client Copy", "Closed Copy", "Central Copy"], ans: 0 },
         { q: "UPI કોના દ્વારા વિકસાવવામાં આવ્યું છે?", options: ["RBI", "NPCI", "SEBI", "IRDAI"], ans: 1 },
-        { q: "PDF ફાઈલનું પૂરું નામ શું છે?", options: ["Portable Document Format", "Public Data File", "Print Document Folder", "Page Design Format"], ans: 0 },
-        { q: "Firewall શા માટે વપરાય છે?", options: ["Network Security", "Photo Editing", "File Compression", "Typing Speed"], ans: 0 }
+        { q: "PDF ફાઈલનું પૂરું નામ શું છે?", options: ["Portable Document Format", "Public Data File", "Print Document Folder", "Page Design Format"], ans: 0 }
       ],
       TALLY: [
         { q: "TallyPrime માં Company Create/Alter મેનુની શોર્ટકટ કઈ છે?", options: ["Alt + K", "Alt + F3", "Ctrl + C", "Alt + G"], ans: 0 },
         { q: "GST માં HSN કોડ શાના માટે વપરાય છે?", options: ["Goods Classification", "Bank IFSC", "PAN Format", "TDS Rate"], ans: 0 },
-        { q: "Purchase Voucher ની શોર્ટકટ કઈ છે?", options: ["F8", "F9", "F5", "F6"], ans: 1 },
-        { q: "Receipt Voucher ની શોર્ટકટ કઈ છે?", options: ["F6", "F7", "F4", "F9"], ans: 0 },
-        { q: "Sales Voucher ની શોર્ટકટ કી કઈ છે?", options: ["F5", "F6", "F8", "F9"], ans: 2 }
+        { q: "Purchase Voucher ની શોર્ટકટ કઈ છે?", options: ["F8", "F9", "F5", "F6"], ans: 1 }
       ]
     };
 
@@ -733,7 +749,7 @@
     COURSE_BASE_BANK.CCC = [...COURSE_BASE_BANK.CCC, ...makeExtra("CCC", COURSE_BASE_BANK.CCC)];
     COURSE_BASE_BANK.TALLY = [...COURSE_BASE_BANK.TALLY, ...makeExtra("TALLY", COURSE_BASE_BANK.TALLY)];
 
-    const REG_KEY = "khodiyar_reg_final_v11";
+    const REG_KEY = "khodiyar_reg_final_v15";
 
     function escapeHtml(val) {
       return String(val ?? "")
@@ -765,8 +781,17 @@
       return `upi://pay?${params.toString()}`;
     }
 
+    function buildAndroidUpiIntent(amount, note, pkg = "") {
+      const params = new URLSearchParams({ pa: UPI_ID, pn: UPI_PAYEE_NAME, cu: "INR" });
+      if (amount) params.set("am", String(amount));
+      if (note) params.set("tn", note);
+      const pkgPart = pkg ? `package=${pkg};` : "";
+      return `intent://pay?${params.toString()}#Intent;scheme=upi;${pkgPart}end`;
+    }
+
     function updateDynamicUpiQr(amount = "", note = "Khodiyar Exam Fee") {
       const upiUri = buildUpiUri(amount, note);
+      const intentUri = buildAndroidUpiIntent(amount, note);
       const qrImg = document.getElementById("qrPreviewImg");
       const deepLink = document.getElementById("upiDeepLinkBtn");
       const encoded = encodeURIComponent(upiUri);
@@ -775,19 +800,21 @@
 
       qrImg.onerror = () => { if (qrImg.src !== backupUrl) qrImg.src = backupUrl; };
       qrImg.src = primaryUrl;
-      deepLink.href = upiUri;
+      deepLink.href = /Android/i.test(navigator.userAgent || "") ? intentUri : upiUri;
     }
 
     const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
-    let app = null, functions = null, auth = null;
+    let app = null, functions = null, auth = null, db = null;
     let registerStudentFn = null, startPaidExamFn = null, submitPaidExamFn = null;
     let getResultPdfUrlFn = null, resendResultWhatsAppFn = null, adminUnlockAttemptFn = null, sendPinWhatsAppFn = null;
+    let adminRowsCache = [];
 
     if (isFirebaseConfigured) {
       try {
         app = initializeApp(FIREBASE_CONFIG);
         functions = getFunctions(app, "asia-south1");
         auth = getAuth(app);
+        db = getFirestore(app);
         registerStudentFn = httpsCallable(functions, "registerStudent");
         startPaidExamFn = httpsCallable(functions, "startPaidExam");
         submitPaidExamFn = httpsCallable(functions, "submitPaidExam");
@@ -796,6 +823,21 @@
         adminUnlockAttemptFn = httpsCallable(functions, "adminUnlockAttempt");
         sendPinWhatsAppFn = httpsCallable(functions, "sendPinWhatsApp");
       } catch (e) { console.warn("Firebase init skipped:", e); }
+    }
+
+    async function saveStudentFirestore(roll, payload) {
+      if (!db || !roll) return false;
+      try {
+        await setDoc(
+          doc(db, "students", String(roll).trim().toUpperCase()),
+          { ...payload, roll: String(roll).trim().toUpperCase(), updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+        return true;
+      } catch (err) {
+        console.warn("Firestore save failed:", err);
+        return false;
+      }
     }
 
     let activeReg = null;
@@ -847,9 +889,7 @@
       return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
     }
 
-    function generate4DigitPin() {
-      return String(Math.floor(1000 + Math.random() * 9000));
-    }
+    function generate4DigitPin() { return String(Math.floor(1000 + Math.random() * 9000)); }
 
     function buildPinWhatsAppUrl(reg) {
       const phone = `91${String(reg.mobile || "").replace(/\D/g, "").slice(-10)}`;
@@ -884,11 +924,8 @@
       const courseText = COURSE_NAMES_GU[reg.course] || reg.course;
       const kceSrc = document.getElementById("logoKce")?.currentSrc || document.getElementById("logoKce")?.src || "";
       const trustSrc = document.getElementById("logoTrust")?.currentSrc || document.getElementById("logoTrust")?.src || "";
-
-      const logoKceEl = document.getElementById("idCardLogoKce");
-      const logoTrustEl = document.getElementById("idCardLogoTrust");
-      if (logoKceEl && kceSrc) logoKceEl.src = kceSrc;
-      if (logoTrustEl && trustSrc) logoTrustEl.src = trustSrc;
+      if (kceSrc) document.getElementById("idCardLogoKce").src = kceSrc;
+      if (trustSrc) document.getElementById("idCardLogoTrust").src = trustSrc;
 
       body.innerHTML = `
         ${buildStudentPhotoBox(reg.photoDataUrl, reg.name)}
@@ -905,17 +942,16 @@
       const cardMarkup = document.getElementById("studentIdCard")?.outerHTML || "";
       const standaloneHtml = `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><title>ID Card - ${escapeHtml(reg.roll)}</title>
         <style>body{margin:0;padding:24px;font-family:"Noto Sans Gujarati",sans-serif;background:#f8fafc;display:flex;justify-content:center;}</style></head><body>${cardMarkup}</body></html>`;
-
       if (lastIdCardDownloadUrl) URL.revokeObjectURL(lastIdCardDownloadUrl);
       const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
       lastIdCardDownloadUrl = URL.createObjectURL(blob);
       const dlBtn = document.getElementById("downloadIdCardBtn");
-      if (dlBtn) { dlBtn.href = lastIdCardDownloadUrl; dlBtn.download = `Student_ID_${reg.roll}.html`; }
+      dlBtn.href = lastIdCardDownloadUrl;
+      dlBtn.download = `Student_ID_${reg.roll}.html`;
     }
 
     function printViaPortal(mode, htmlContent) {
       const portal = document.getElementById("printPortal");
-      if (!portal) return;
       portal.innerHTML = htmlContent;
       document.body.classList.remove("print-id-only", "print-qr-only");
       document.body.classList.add(mode);
@@ -940,7 +976,6 @@
       const hasReg = Boolean(activeReg);
       const isPaid = Boolean(activeReg && activeReg.paid && activeReg.utr);
       const note = document.getElementById("homeStatusNote");
-
       if (isPaid) {
         note.textContent = `✅ સક્રિય વિદ્યાર્થી: ${activeReg.name} | Roll No: ${activeReg.roll} (${activeReg.course}) | UTR: ${activeReg.utr}`;
         note.className = "msg ok";
@@ -951,7 +986,6 @@
         note.textContent = "પહેલાં રજિસ્ટ્રેશન → QR પેમેન્ટ પૂરું કરો — ત્યારબાદ પરીક્ષા શરૂ કરી શકાશે.";
         note.className = "msg warn";
       }
-
       if (hasReg) {
         const fee = COURSE_FEES[activeReg.course] || 2500;
         const targetQ = COURSE_TARGETS[activeReg.course] || 50;
@@ -980,6 +1014,30 @@
     try { const saved = localStorage.getItem(REG_KEY); if (saved) activeReg = JSON.parse(saved); } catch (_) {}
     syncFlowUI();
 
+    document.getElementById("upiDeepLinkBtn").addEventListener("click", (e) => {
+      const isAndroid = /Android/i.test(navigator.userAgent || "");
+      const fee = activeReg ? (COURSE_FEES[activeReg.course] || 2500) : "";
+      const note = activeReg ? `${activeReg.roll} ${activeReg.course} Fee` : "Khodiyar Exam Fee";
+      const upiUri = buildUpiUri(fee, note);
+
+      if (isAndroid) {
+        e.preventDefault();
+        window.location.href = buildAndroidUpiIntent(fee, note);
+        setTimeout(() => {
+          if (document.visibilityState === "visible") {
+            window.location.href = buildAndroidUpiIntent(fee, note, "com.phonepe.app");
+          }
+        }, 800);
+        setTimeout(() => {
+          if (document.visibilityState === "visible") {
+            setMsg("payMsg", `UPI app ન ખુલે તો બાજુનો QR સ્કેન કરો અથવા UPI ID (${UPI_ID}) કોપી કરીને પેમેન્ટ કરો.`, "warn");
+          }
+        }, 1800);
+      } else {
+        e.currentTarget.href = upiUri;
+      }
+    });
+
     document.getElementById("copyUpiBtn").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(UPI_ID); setMsg("payMsg", `✅ UPI ID કોપી થઈ ગઈ છે: ${UPI_ID}`, "ok"); }
       catch (_) { setMsg("payMsg", `UPI ID: ${UPI_ID}`, "ok"); }
@@ -998,7 +1056,7 @@
       const name = activeReg?.name || "વિદ્યાર્થી";
       const course = activeReg ? (COURSE_NAMES_GU[activeReg.course] || activeReg.course) : "—";
       const qrSrc = document.getElementById("qrPreviewImg")?.src || "";
-      const slipHtml = `
+      printViaPortal("print-qr-only", `
         <div class="id-card-pro" style="max-width:420px;text-align:center;">
           <div class="id-card-hdr"><div style="width:100%;text-align:center;"><strong>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</strong><br/><span style="font-size:12px;">QR ફી પેમેન્ટ સ્લિપ</span></div></div>
           <div style="padding:14px;">
@@ -1011,8 +1069,7 @@
             ${qrSrc ? `<img src="${escapeHtml(qrSrc)}" alt="QR Code" style="width:210px;height:210px;border:2px solid #0f3d7a;border-radius:12px;padding:6px;background:#fff;" />` : ""}
             <div style="margin-top:8px;font-weight:800;color:#0f3d7a;font-size:12px;">UPI: ${escapeHtml(UPI_ID)} (${escapeHtml(UPI_PAYEE_NAME)})</div>
           </div>
-        </div>`;
-      printViaPortal("print-qr-only", slipHtml);
+        </div>`);
     });
 
     document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
@@ -1056,36 +1113,32 @@
       const mobile = document.getElementById("regMobile").value.replace(/\D/g, "").slice(-10);
       const branch = document.getElementById("regBranch").value;
       const course = document.getElementById("regCourse").value;
-
       if (!name || mobile.length !== 10) return setMsg("regMsg", "કૃપા કરીને વિદ્યાર્થીનું પૂરું નામ અને ૧૦ અંકનો મોબાઈલ નંબર નાખો.", "err");
 
       submitBtn.disabled = true;
       setMsg("regMsg", "રજિસ્ટ્રેશન થઈ રહ્યું છે...");
-
       try {
         let regData = null;
         if (registerStudentFn) {
-          try {
-            const res = await callWithTimeout(registerStudentFn({ name, mobile, branch, course }), 4500);
-            regData = res?.data || null;
-          } catch (_) {}
+          try { const res = await callWithTimeout(registerStudentFn({ name, mobile, branch, course }), 4500); regData = res?.data || null; } catch (_) {}
         }
         if (!regData || !regData.roll) {
           regData = { name, mobile, branch, course, roll: `${branch}-${Math.floor(101 + Math.random() * 899)}`, localMode: true };
         }
         const examPin = regData.examPin || generate4DigitPin();
         activeReg = {
-          ...regData,
-          examPin,
-          name: regData.name || name,
-          mobile: regData.mobile || mobile,
-          branch: regData.branch || branch,
-          course: regData.course || course,
+          ...regData, examPin,
+          name: regData.name || name, mobile: regData.mobile || mobile,
+          branch: regData.branch || branch, course: regData.course || course,
           photoDataUrl: uploadedStudentPhoto || activeReg?.photoDataUrl || "",
-          paid: false,
-          utr: ""
+          paid: false, utr: ""
         };
         saveRegSafe(activeReg);
+        await saveStudentFirestore(activeReg.roll, {
+          name: activeReg.name, mobile: activeReg.mobile, branch: activeReg.branch,
+          course: activeReg.course, examPin: activeReg.examPin,
+          paid: false, status: "PENDING_PAY", registeredAt: serverTimestamp()
+        });
         syncFlowUI();
 
         const receipt = document.getElementById("regReceipt");
@@ -1116,12 +1169,13 @@
       } finally { submitBtn.disabled = false; }
     });
 
-    document.getElementById("confirmPayBtn").addEventListener("click", () => {
+    document.getElementById("confirmPayBtn").addEventListener("click", async () => {
       if (!activeReg) return setMsg("payMsg", "પહેલાં રજિસ્ટ્રેશન પૂરું કરો.", "err");
       const utr = document.getElementById("utrInput").value.trim();
       if (utr.length < 6) return setMsg("payMsg", "કૃપા કરીને સાચો UTR / Transaction Ref No. નાખો.", "err");
       activeReg = { ...activeReg, paid: true, utr, paidAt: Date.now() };
       saveRegSafe(activeReg);
+      await saveStudentFirestore(activeReg.roll, { paid: true, utr, status: "PAID_PENDING_EXAM", paidAt: serverTimestamp() });
       syncFlowUI();
       setMsg("payMsg", "✅ પેમેન્ટ કન્ફર્મ થઈ ગયું છે! હવે પરીક્ષા શરૂ કરો.", "ok");
       openTab("examTab");
@@ -1204,14 +1258,9 @@
         const lbl = document.createElement("label");
         lbl.className = `opt ${chosen === optIdx ? "selected" : ""}`;
         const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = `q_${item.qid}`;
-        radio.value = String(optIdx);
-        radio.checked = chosen === optIdx;
+        radio.type = "radio"; radio.name = `q_${item.qid}`; radio.value = String(optIdx); radio.checked = chosen === optIdx;
         radio.addEventListener("change", () => { answersByQid[item.qid] = optIdx; renderSingleQuestion(); });
-        lbl.appendChild(radio);
-        lbl.appendChild(document.createTextNode(optText));
-        box.appendChild(lbl);
+        lbl.appendChild(radio); lbl.appendChild(document.createTextNode(optText)); box.appendChild(lbl);
       });
       document.getElementById("prevQBtn").disabled = currentQIndex === 0;
       document.getElementById("nextQBtn").disabled = currentQIndex >= total - 1;
@@ -1226,7 +1275,6 @@
       const course = document.getElementById("examCourse").value;
       const roll = document.getElementById("examRoll").value.trim().toUpperCase();
       const pin = document.getElementById("examPin").value.trim();
-
       if (!roll) return setMsg("loginMsg", "કૃપા કરીને રોલ નંબર નાખો (દા.ત. KWT-101).", "err");
       if (pin.length !== 4) return setMsg("loginMsg", "કૃપા કરીને ૪ અંકનો PIN નાખો.", "err");
       if (activeReg && activeReg.roll === roll && activeReg.examPin && pin !== activeReg.examPin) {
@@ -1247,8 +1295,7 @@
           courseLabel: COURSE_NAMES_GU[course] || course, name: activeReg?.name || "વિદ્યાર્થી",
           branch: branchLabel, expiresAt: Date.now() + mins * 60 * 1000, questions: [], isOffline: true
         };
-        answersByQid = {};
-        currentQIndex = 0;
+        answersByQid = {}; currentQIndex = 0;
         examSession.questions = buildCourseQuestions(course, examSession.questions);
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("resultSection").classList.add("hidden");
@@ -1258,7 +1305,6 @@
         else { runnerPhoto.classList.add("hidden"); }
         document.getElementById("runnerTitle").textContent = `${COURSE_NAMES_GU[course] || course} — ${roll}`;
         document.getElementById("runnerMeta").textContent = `વિદ્યાર્થી: ${examSession.name || activeReg?.name || "-"} | ${examSession.branch || branchLabel} | કુલ પ્રશ્નો: ${examSession.questions.length}`;
-        setMsg("examMsg", "નોંધ: ફક્ત આ જ કોર્સના અલગ-અલગ પ્રશ્નો લોડ થયા છે.", "ok");
         populateJumpDropdown(examSession.questions.length);
         renderSingleQuestion();
         startTimer(examSession.expiresAt || (Date.now() + mins * 60 * 1000));
@@ -1287,18 +1333,15 @@
       if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
       currentPdfUrl = URL.createObjectURL(blob);
       const dlBtn = document.getElementById("pdfDownloadBtn");
-      dlBtn.href = currentPdfUrl;
-      dlBtn.download = `Result_${meta.roll}.html`;
-      dlBtn.style.opacity = "1";
-      dlBtn.style.pointerEvents = "auto";
+      dlBtn.href = currentPdfUrl; dlBtn.download = `Result_${meta.roll}.html`;
+      dlBtn.style.opacity = "1"; dlBtn.style.pointerEvents = "auto";
       document.getElementById("pdfPreviewBtn").disabled = false;
     }
 
     async function submitExam(isAuto = false) {
       if (!examSession) return;
       const btn = document.getElementById("submitExamBtn");
-      btn.disabled = true;
-      clearInterval(timerInterval);
+      btn.disabled = true; clearInterval(timerInterval);
       setMsg("examMsg", isAuto ? "સમય પૂરો થયો — ઓટો સબમિટ..." : "પરિણામ તૈયાર થઈ રહ્યું છે...");
       try {
         let resultData = null;
@@ -1324,6 +1367,11 @@
           score: resultData.score, total: resultData.total, pct: resultData.pct,
           answered: Object.keys(answersByQid).length, isPass
         };
+        await saveStudentFirestore(lastResultMeta.roll, {
+          name: lastResultMeta.name, course: examSession.course, branch: examSession.branch,
+          status: isPass ? "PASS" : "FAIL", score: lastResultMeta.score, total: lastResultMeta.total,
+          pct: lastResultMeta.pct, grade: lastResultMeta.grade, completedAt: serverTimestamp()
+        });
         document.getElementById("resultSummary").innerHTML = `
           <div class="cert-card">
             <div class="cert-header">
@@ -1369,8 +1417,7 @@
     document.getElementById("pdfPreviewBtn").addEventListener("click", () => {
       const frame = document.getElementById("pdfFrame");
       if (!currentPdfUrl) return;
-      frame.src = currentPdfUrl;
-      frame.classList.toggle("hidden");
+      frame.src = currentPdfUrl; frame.classList.toggle("hidden");
     });
 
     document.getElementById("resendWaBtn").addEventListener("click", async () => {
@@ -1384,10 +1431,78 @@
       setMsg("waStatusMsg", "✅ WhatsApp શેર વિન્ડો ખુલી ગઈ છે.", "ok");
     });
 
+    function formatDateGu(ts) {
+      const d = ts?.toDate ? ts.toDate() : (ts ? new Date(ts) : null);
+      if (!d || Number.isNaN(d.getTime())) return "-";
+      return d.toLocaleDateString("gu-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+
+    function renderAdminStudentsTable() {
+      const tbody = document.getElementById("adminStudentsTbody");
+      const branchFilter = document.getElementById("filterBranch").value;
+      const statusFilter = document.getElementById("filterStatus").value;
+      const filtered = adminRowsCache.filter((r) => {
+        const bOk = branchFilter === "ALL" || r.branch === branchFilter || String(r.roll || "").startsWith(branchFilter);
+        const sOk = statusFilter === "ALL" || r.status === statusFilter;
+        return bOk && sOk;
+      });
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;color:var(--muted);">કોઈ રેકોર્ડ મળ્યો નથી.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((r) => {
+        const scoreText = (r.score !== undefined && r.total) ? `${r.score}/${r.total} (${r.pct ?? 0}%)` : "-";
+        const dateText = formatDateGu(r.completedAt || r.paidAt || r.registeredAt || r.updatedAt);
+        return `
+          <tr>
+            <td style="padding:8px;border:1px solid var(--border);font-weight:700;">${escapeHtml(r.roll || "-")}</td>
+            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(r.name || "-")}</td>
+            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(r.course || "-")}</td>
+            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(r.utr || "-")}</td>
+            <td style="padding:8px;border:1px solid var(--border);font-weight:700;">${escapeHtml(r.status || "PENDING_PAY")}</td>
+            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(scoreText)}</td>
+            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(dateText)}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function loadAdminStudentsTable() {
+      const tbody = document.getElementById("adminStudentsTbody");
+      if (!db) {
+        tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;color:var(--err);">Firebase Config / Firestore સેટ નથી.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;">લોડ થઈ રહ્યું છે...</td></tr>`;
+      try {
+        const snap = await getDocs(query(collection(db, "students"), orderBy("updatedAt", "desc")));
+        adminRowsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAdminStudentsTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;color:var(--err);">${escapeHtml(err?.message || "ડેટા વાંચવામાં ભૂલ.")}</td></tr>`;
+      }
+    }
+
+    document.getElementById("refreshStudentsBtn").addEventListener("click", loadAdminStudentsTable);
+    document.getElementById("filterBranch").addEventListener("change", renderAdminStudentsTable);
+    document.getElementById("filterStatus").addEventListener("change", renderAdminStudentsTable);
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!adminRowsCache.length) return;
+      const headers = ["Roll", "Name", "Mobile", "Branch", "Course", "UTR", "Status", "Score", "Total", "Pct"];
+      const lines = [
+        headers.join(","),
+        ...adminRowsCache.map((r) => [r.roll, r.name, r.mobile, r.branch, r.course, r.utr, r.status, r.score ?? "", r.total ?? "", r.pct ?? ""].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `Khodiyar_Students_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click(); URL.revokeObjectURL(url);
+    });
+
     if (auth) {
       onAuthStateChanged(auth, (user) => {
         document.getElementById("adminLogoutBtn").classList.toggle("hidden", !user);
-        if (user) setMsg("adminAuthMsg", `લોગિન થયેલ: ${user.email}`, "ok");
+        if (user) { setMsg("adminAuthMsg", `લોગિન થયેલ: ${user.email}`, "ok"); loadAdminStudentsTable(); }
       });
     }
 
@@ -1400,16 +1515,26 @@
     document.getElementById("adminLogoutBtn").addEventListener("click", () => auth && signOut(auth));
 
     document.getElementById("unlockBtn").addEventListener("click", async () => {
-      if (!adminUnlockAttemptFn) return setMsg("unlockMsg", "Firebase Config હજુ સેટ કરેલ નથી.", "warn");
+      const roll = document.getElementById("unlockRoll").value.trim().toUpperCase();
+      if (!roll) return setMsg("unlockMsg", "રોલ નંબર નાખો.", "err");
       setMsg("unlockMsg", "અનલોક થઈ રહ્યું છે...");
-      try {
-        const res = await callWithTimeout(adminUnlockAttemptFn({
-          course: document.getElementById("unlockCourse").value,
-          roll: document.getElementById("unlockRoll").value.trim().toUpperCase(),
-          reason: document.getElementById("unlockReason").value.trim() || "Manual admin unlock"
-        }), 4500);
-        setMsg("unlockMsg", `✅ અનલોક થયું! Archive ID: ${res.data.archiveId || "None"}`, "ok");
-      } catch (err) { setMsg("unlockMsg", err?.message || "અનલોક નિષ્ફળ.", "err"); }
+      let archiveId = "None";
+      if (adminUnlockAttemptFn) {
+        try {
+          const res = await callWithTimeout(adminUnlockAttemptFn({
+            course: document.getElementById("unlockCourse").value, roll,
+            reason: document.getElementById("unlockReason").value.trim() || "Manual admin unlock"
+          }), 4500);
+          archiveId = res?.data?.archiveId || "None";
+        } catch (_) {}
+      }
+      const ok = await saveStudentFirestore(roll, { paid: true, status: "PAID_PENDING_EXAM" });
+      if (ok) {
+        setMsg("unlockMsg", `✅ અનલોક થયું! Archive ID: ${archiveId}`, "ok");
+        loadAdminStudentsTable();
+      } else {
+        setMsg("unlockMsg", "Firebase Config/Login ચકાસો — Firestore અપડેટ થયું નથી.", "warn");
+      }
     });
   </script>
 </body>
