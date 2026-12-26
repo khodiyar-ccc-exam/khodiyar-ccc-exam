@@ -286,25 +286,25 @@
     </section>
   </div>
 
-  <!-- Firebase SDK (compat for easy single-file GitHub Pages) -->
+  <!-- Firebase SDK (compat for single-file GitHub Pages) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
-    // 1. તમારી Firebase Web Config અહીં મૂકો
+    // 1. Khodiyar-Exam-Portal Firebase Web Config
     const FIREBASE_CONFIG = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyDkmH0GXQ8F_BRC-b5z8fX-zvoJyrATTj4",
+      authDomain: "khodiyar-exam-portal.firebaseapp.com",
+      projectId: "khodiyar-exam-portal",
+      storageBucket: "khodiyar-exam-portal.firebasestorage.app",
+      messagingSenderId: "404724689705",
+      appId: "1:404724689705:web:f381ab927318c162c12538"
     };
 
     let db = null;
     let auth = null;
-    const firebaseReady = !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    const firebaseReady = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
     if (firebaseReady) {
       firebase.initializeApp(FIREBASE_CONFIG);
       db = firebase.firestore();
@@ -363,7 +363,6 @@
       ]
     };
 
-    // Local fallback storage (જ્યારે Firebase rules/config ટેસ્ટમાં હોય ત્યારે)
     const LS_PAYMENTS = "khodiyar_payments_v1";
     const LS_SEEN = "khodiyar_seen_questions_v1";
 
@@ -481,7 +480,6 @@
         return;
       }
 
-      // Select questions strictly from selected course & avoid repeats
       const bank = COURSE_QUESTION_BANK[course] || [];
       const seenMap = getSeenMap();
       const key = `${roll}_${course}`;
@@ -489,7 +487,6 @@
 
       let available = bank.filter(q => !seenIds.includes(q.id));
       if (available.length < count) {
-        // બધા પ્રશ્નો પૂરા થયા હોય ત્યારે જ reset
         seenIds = [];
         available = bank.slice();
       }
@@ -536,11 +533,6 @@
           await auth.signInWithEmailAndPassword(email, pass);
         } catch (e) {
           alert("Firebase Login Error: " + e.message);
-          return;
-        }
-      } else {
-        if (pass.length < 4) {
-          alert("ટેસ્ટ માટે ઓછામાં ઓછો 4 અક્ષરનો પાસવર્ડ નાખો.");
           return;
         }
       }
