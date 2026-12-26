@@ -3,692 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ — ઓનલાઈન પરીક્ષા પોર્ટલ</title>
+  <title>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ — પરીક્ષા પોર્ટલ</title>
   <style>
     :root {
-      --navy: #0f3d7a;
-      --blue: #1d4ed8;
-      --gold: #d97706;
-      --bg: #f1f5f9;
+      --primary: #163a70;
+      --primary-dark: #0f274c;
+      --accent: #f59e0b;
+      --bg: #f3f6fb;
       --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
+      --text: #1e293b;
+      --muted: #64748b;
       --ok: #15803d;
-      --err: #b91c1c;
       --warn: #b45309;
+      --err: #b91c1c;
+      --border: #dbe3ef;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Sans Gujarati", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Noto Sans Gujarati", sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
     }
     header {
-      background: linear-gradient(135deg, #0b2d5c, var(--navy), var(--blue));
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 16px 14px;
-      border-bottom: 4px solid #f59e0b;
+      padding: 18px 16px;
+      text-align: center;
     }
-    .header-inner {
-      max-width: 1000px;
-      margin: 0 auto;
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 6px 0 0; font-size: 0.92rem; opacity: 0.92; }
+    .container { max-width: 980px; margin: 18px auto; padding: 0 14px 40px; }
+    .tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
     }
-    .brand-logos { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 58px;
-      height: 58px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #fff;
-      border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
-    .brand-title { text-align: center; flex: 1; min-width: 240px; }
-    .trust-banner {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #fef08a;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .brand-title h1 { margin: 0; font-size: 22px; line-height: 1.3; }
-    .brand-title p { margin: 4px 0 0; font-size: 13px; opacity: 0.94; }
-    .director-box {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: rgba(255, 255, 255, 0.15);
-      padding: 7px 11px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.25);
-    }
-    .director-photo {
-      width: 52px;
-      height: 52px;
-      object-fit: cover;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid #fff;
-    }
-    .director-meta { font-size: 12px; line-height: 1.35; text-align: left; }
-
-    .container { max-width: 1000px; margin: 18px auto; padding: 0 14px 44px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn {
       border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      padding: 10px 15px;
+      background: var(--card);
+      color: var(--primary);
+      padding: 10px 14px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 14px;
       cursor: pointer;
     }
-    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 39, 76, 0.05);
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .info-box {
-      border: 1px solid #dbeafe;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 14px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
     }
-    .info-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
-    .info-box p { margin: 4px 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
-    .director-card {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-    .director-card img {
-      width: 112px;
-      height: 84px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 2px solid var(--navy);
-      background: #fff;
-    }
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
     input, select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
       background: #fff;
     }
-    .student-photo-preview {
-      width: 96px;
-      height: 112px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid var(--navy);
-      background: #f1f5f9;
-      display: block;
-    }
-    .profile-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
     .btn {
+      background: var(--primary);
+      color: #fff;
       border: none;
-      border-radius: 9px;
       padding: 10px 16px;
-      font-size: 14px;
+      border-radius: 9px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
+      margin-top: 8px;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-success { background: var(--ok); color: #fff; }
-    .btn-phonepe { background: #5f259f; color: #fff; }
-    .btn-secondary { background: #334155; color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .hidden { display: none !important; }
-    .msg { margin-top: 10px; font-size: 13px; font-weight: 600; }
-    .msg.err { color: var(--err); }
-    .msg.ok { color: var(--ok); }
-    .msg.warn { color: var(--warn); }
-    .badge-ok {
+    .btn.secondary { background: #334155; }
+    .btn.ok { background: var(--ok); }
+    .btn.warn { background: var(--warn); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .badge {
       display: inline-block;
-      background: #dcfce7;
-      color: var(--ok);
-      border: 1px solid #86efac;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 10px;
     }
-
-    .qr-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      align-items: center;
-      border: 2px dashed var(--navy);
-      border-radius: 14px;
-      padding: 18px;
-      background: #f8fafc;
-      margin: 12px 0;
+    .badge.ok { background: #dcfce7; color: var(--ok); }
+    .badge.warn { background: #fef3c7; color: var(--warn); }
+    .badge.err { background: #fee2e2; color: var(--err); }
+    .q-option {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      cursor: pointer;
     }
-    .phonepe-card {
-      width: 265px;
-      background: #141418;
-      color: #fff;
-      border-radius: 16px;
-      padding: 16px 14px;
-      text-align: center;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
-      border: 2px solid #5f259f;
-    }
-    .pp-brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; font-weight: 800; }
-    .pp-icon { width: 28px; height: 28px; border-radius: 50%; background: #5f259f; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
-    .pp-accepted { color: #a78bfa; font-size: 12px; font-weight: 800; letter-spacing: 0.8px; margin: 6px 0 2px; }
-    .pp-sub { font-size: 11px; color: #cbd5e1; margin-bottom: 10px; }
-    .pp-qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; }
-    .pp-qr-box img { width: 200px; height: 200px; display: block; }
-    .pp-name { margin-top: 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.4px; }
-    .pp-upi { margin-top: 4px; font-size: 12px; color: #fde047; font-weight: 700; }
-
-    .id-card { border: 2px solid var(--navy); border-radius: 14px; padding: 16px; background: #f8fafc; margin-top: 12px; }
-    .id-card-pro {
-      width: 100%;
-      max-width: 460px;
-      border: 3px solid var(--navy);
-      border-radius: 16px;
-      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 35%, #f8fafc 100%);
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-    }
-    .id-card-hdr {
-      background: linear-gradient(135deg, #0b2d5c, var(--navy), var(--blue));
-      color: #fff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 3px solid #f59e0b;
-    }
-    .id-card-hdr img {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #fff;
-      border: 1.5px solid #fff;
-      flex-shrink: 0;
-    }
-    .id-card-body { padding: 14px; display: flex; gap: 14px; align-items: flex-start; }
-    .id-photo-box {
-      width: 104px;
-      height: 124px;
-      border-radius: 12px;
-      border: 2.5px solid var(--navy);
-      background: #e2e8f0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-    }
-    .id-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .id-meta { flex: 1; font-size: 13px; line-height: 1.7; }
-    .id-meta div { border-bottom: 1px dashed #e2e8f0; padding: 2px 0; }
-    .id-meta div:last-child { border-bottom: none; }
-    .id-card-ftr {
-      padding: 10px 14px;
-      background: #f1f5f9;
-      border-top: 1.5px solid #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .timer { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 6px 12px; border-radius: 999px; font-weight: 800; }
-    .q-meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700; color: var(--navy); }
-    .q-box { border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px; background: #fff; margin-bottom: 14px; }
-    .q-title { font-size: 17px; font-weight: 700; line-height: 1.55; margin-bottom: 12px; }
-    .opt { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; margin-top: 9px; cursor: pointer; font-size: 15px; transition: background 0.15s, border-color 0.15s; }
-    .opt:hover { background: #f8fafc; border-color: #94a3b8; }
-    .opt.selected { background: #eff6ff; border-color: var(--blue); font-weight: 700; }
-    .opt input { width: auto; margin: 0; transform: scale(1.15); }
-    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .jump-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .jump-row select { width: auto; min-width: 150px; padding: 7px 10px; }
-
-    .cert-card { position: relative; border: 4px double var(--navy); border-radius: 18px; padding: 22px; background: linear-gradient(180deg, #fffdf7 0%, #ffffff 42%, #f8fafc 100%); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); overflow: hidden; }
-    .cert-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .cert-title-wrap { text-align: center; flex: 1; min-width: 220px; }
-    .cert-trust { font-size: 12px; font-weight: 800; color: var(--gold); }
-    .cert-org { font-size: 20px; font-weight: 900; color: var(--navy); margin-top: 2px; }
-    .cert-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .stat-pill { flex: 1; min-width: 140px; text-align: center; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; }
-    .stat-pill .num { font-size: 20px; font-weight: 900; color: var(--navy); }
-    .stat-pill .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .stamp-pass { display: inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 900; font-size: 13px; background: #dcfce7; color: var(--ok); border: 2px solid var(--ok); }
-    .stamp-fail { display: inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 900; font-size: 13px; background: #fef3c7; color: #92400e; border: 2px solid #d97706; }
-
-    .notice-box { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; font-size: 13px; color: #78350f; line-height: 1.7; }
-    .pdf-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; margin: 14px 0; }
-    .pdf-status { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
-    .pdf-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .pdf-frame { width: 100%; height: 440px; border: 1px solid var(--border); border-radius: 10px; margin-top: 12px; background: #fff; }
-
-    body.print-id-only > *:not(#printPortal) { display: none !important; }
-    body.print-qr-only > *:not(#printPortal) { display: none !important; }
-    #printPortal { display: none; }
-    @media print {
-      .no-print, header, .tabs { display: none !important; }
-      body { background: #fff; }
-      .card, .cert-card { border: none; box-shadow: none; }
-      body.print-id-only #printPortal,
-      body.print-qr-only #printPortal {
-        display: flex !important;
-        justify-content: center;
-        align-items: flex-start;
-        padding: 24px;
-        background: #fff;
-      }
-    }
+    .q-option input { width: auto; margin-right: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #eef3fa; }
+    .hidden { display: none; }
+    .notice { padding: 10px 12px; border-radius: 10px; margin-top: 10px; font-size: 0.92rem; }
+    .notice.ok { background: #dcfce7; color: var(--ok); }
+    .notice.warn { background: #fef3c7; color: var(--warn); }
+    .notice.err { background: #fee2e2; color: var(--err); }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <div class="brand-logos">
-        <img id="logoKce" class="brand-logo" alt="ખોડિયાર કોમ્પ્યુટર લોગો" />
-        <img id="logoTrust" class="brand-logo" alt="ખોડિયાર ટ્રસ્ટ લોગો" />
-      </div>
-      <div class="brand-title">
-        <div class="trust-banner">ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત</div>
-        <h1>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
-        <p>કવાંટ અને બોડેલી — ઓનલાઈન રજિસ્ટ્રેશન અને પરીક્ષા પોર્ટલ</p>
-      </div>
-      <div class="director-box">
-        <img id="directorHeaderImg" class="director-photo" alt="સંસ્થાપક ફોટો" />
-        <div class="director-meta">
-          <strong>રાઠવા હિતેશકુમાર નરસિંહભાઈ</strong><br />
-          સંસ્થાપક / ડિરેક્ટર
-        </div>
-      </div>
-    </div>
+    <h1>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
+    <p>કવાંટ (KWT-) અને બોડેલી (BDL-) શાખા • ઓનલાઈન પરીક્ષા અને ફી વેરિફિકેશન પોર્ટલ</p>
   </header>
 
   <div class="container">
-    <div class="tabs no-print">
-      <button type="button" class="tab-btn active" data-tab="homeTab">🏠 મુખ્ય પેજ</button>
-      <button type="button" class="tab-btn" data-tab="regTab">🧾 રજિસ્ટ્રેશન</button>
-      <button type="button" class="tab-btn" data-tab="payTab">💳 ફી પેમેન્ટ (QR)</button>
-      <button type="button" class="tab-btn" data-tab="examTab">📝 પરીક્ષા</button>
-      <button type="button" class="tab-btn" data-tab="adminTab">🔐 એડમિન</button>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="home">મુખ્ય પેજ</button>
+      <button class="tab-btn" data-tab="register">રજિસ્ટ્રેશન</button>
+      <button class="tab-btn" data-tab="payment">ફી પેમેન્ટ (QR)</button>
+      <button class="tab-btn" data-tab="exam">પરીક્ષા</button>
+      <button class="tab-btn" data-tab="admin">એડમિન</button>
     </div>
 
-    <section id="homeTab" class="card">
-      <div class="badge-ok">૧૬ વર્ષથી કાર્યરત • વિશ્વસનીય કોમ્પ્યુટર તાલીમ અને પરીક્ષા કેન્દ્ર</div>
-      <h2>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h2>
-      <p style="font-size:14px;line-height:1.75;color:var(--muted);margin-top:6px;">
-        <strong>ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત</strong> આ સંસ્થા છેલ્લા ૧૬ વર્ષથી
-        ગુજરાતના <strong>છોટાઉદેપુર જિલ્લાના કવાંટ અને બોડેલી</strong> વિસ્તારના વિદ્યાર્થીઓને
-        વ્યવહારુ, ગુણવત્તાસભર અને કારકિર્દીલક્ષી કોમ્પ્યુટર શિક્ષણ આપી રહી છે.
-      </p>
-
-      <div class="grid" style="margin-top:14px;">
-        <div class="info-box">
-          <h3>📍 કવાંટ શાખા</h3>
-          <p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ, જિ. છોટાઉદેપુર</p>
-          <p><strong>રોલ નંબર સીરીઝ:</strong> KWT-101+</p>
+    <!-- HOME -->
+    <section id="tab-home" class="card">
+      <h2>સંસ્થાનો પરિચય</h2>
+      <p>ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત — છેલ્લા ૧૬ વર્ષથી કવાંટ અને બોડેલીમાં કોમ્પ્યુટર શિક્ષણ.</p>
+      <div class="grid">
+        <div class="card">
+          <strong>કવાંટ શાખા</strong>
+          <p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ. (Roll: KWT-101+)</p>
         </div>
-        <div class="info-box">
-          <h3>📍 બોડેલી શાખા</h3>
-          <p>પહેલો માળ, ગોકુલ ટ્રેડર્સ, હાલોલ રોડ, એસ.ટી. ડેપોની સામે, બોડેલી, જિ. છોટાઉદેપુર</p>
-          <p><strong>રોલ નંબર સીરીઝ:</strong> BDL-101+</p>
+        <div class="card">
+          <strong>બોડેલી શાખા</strong>
+          <p>પહેલો માળ, ગોકુલ ટ્રેડર્સ, હાલોલ રોડ, એસ.ટી. ડેપોની સામે, બોડેલી. (Roll: BDL-101-)</p>
         </div>
-        <div class="info-box">
-          <h3>📚 કોર્સ અને સંપર્ક</h3>
-          <p>Basic Computer (₹1000), MS Office (₹1200), CCC (₹2500), Tally Prime with GST (₹3500)</p>
-          <p><strong>મોબાઈલ:</strong> 98256 22952 / 98246 22952</p>
-          <p><strong>ઈમેલ:</strong> khodiyarcomputereducationclass@gmail.com</p>
+        <div class="card">
+          <strong>સંપર્ક</strong>
+          <p>98256 22952 / 98246 22952<br />khodiyarcomputereducationclass@gmail.com</p>
         </div>
       </div>
-
-      <div class="director-card">
-        <img id="directorHomeImg" alt="રાઠવા હિતેશકુમાર નરસિંહભાઈ" />
-        <div>
-          <strong style="font-size:16px;color:var(--navy);">રાઠવા હિતેશકુમાર નરસિંહભાઈ</strong>
-          <div style="font-size:13px;color:var(--muted);margin-top:2px;">સંસ્થાપક / માર્ગદર્શક — ૧૬ વર્ષનો શૈક્ષણિક અને ટેકનિકલ અનુભવ</div>
-        </div>
-      </div>
-
-      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" id="goRegBtn" class="btn btn-primary">🧾 નવું રજિસ્ટ્રેશન કરો</button>
-      </div>
-      <div id="homeStatusNote" class="msg warn">પહેલાં રજિસ્ટ્રેશન → QR પેમેન્ટ પૂરું કરો — ત્યારબાદ પરીક્ષા શરૂ કરી શકાશે.</div>
     </section>
 
-    <section id="regTab" class="card hidden">
-      <h2>વિદ્યાર્થી રજિસ્ટ્રેશન (Registration)</h2>
+    <!-- REGISTER -->
+    <section id="tab-register" class="card hidden">
+      <h2>વિદ્યાર્થી રજિસ્ટ્રેશન</h2>
       <div class="grid">
         <div>
-          <label for="regName">વિદ્યાર્થીનું પૂરું નામ (માર્કશીટ મુજબ)</label>
-          <input id="regName" placeholder="દા.ત. રાઠવા અજયભાઈ રમેશભાઈ" />
+          <label>વિદ્યાર્થીનું પૂરું નામ</label>
+          <input id="regName" type="text" placeholder="દા.ત. રાઠવા રમેશભાઈ" />
         </div>
         <div>
-          <label for="regMobile">મોબાઈલ નંબર (૧૦ અંક)</label>
-          <input id="regMobile" inputmode="numeric" maxlength="10" placeholder="9825622952" />
-        </div>
-        <div>
-          <label for="regBranch">શાખા પસંદ કરો</label>
+          <label>શાખા</label>
           <select id="regBranch">
-            <option value="KWT">કવાંટ શાખા (KWT)</option>
-            <option value="BDL">બોડેલી શાખા (BDL)</option>
+            <option value="KWT">કવાંટ (KWT-)</option>
+            <option value="BDL">બોડેલી (BDL-)</option>
           </select>
         </div>
         <div>
-          <label for="regCourse">કોર્સ પસંદ કરો</label>
+          <label>કોર્સ</label>
           <select id="regCourse">
-            <option value="BASIC">Basic Computer (૫૦ પ્રશ્નો / ૩૦ મિનિટ — ₹1000)</option>
-            <option value="MSOFFICE">MS Office (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹1200)</option>
-            <option value="CCC" selected>CCC Course (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹2500)</option>
-            <option value="TALLY">Tally Prime with GST (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ — ₹3500)</option>
+            <option value="BASIC">Basic Computer (₹1000)</option>
+            <option value="MS_OFFICE">MS Office (₹1200)</option>
+            <option value="CCC">CCC (₹2500)</option>
+            <option value="TALLY">Tally Prime with GST (₹3500)</option>
           </select>
         </div>
-      </div>
-
-      <div class="profile-row" style="margin-top:14px;">
-        <img id="regPhotoPreview" class="student-photo-preview" alt="વિદ્યાર્થીનો ફોટો" />
-        <div style="flex:1;min-width:220px;">
-          <label for="regPhotoFile">વિદ્યાર્થીનો ફોટો અપલોડ કરો (JPG / PNG)</label>
-          <input id="regPhotoFile" type="file" accept="image/*" />
+        <div>
+          <label>મોબાઈલ નંબર</label>
+          <input id="regPhone" type="tel" placeholder="10 અંકનો મોબાઈલ" />
         </div>
       </div>
-
-      <div style="margin-top:14px;">
-        <button type="button" id="submitRegBtn" class="btn btn-success">✅ રજિસ્ટ્રેશન સેવ કરો અને પેમેન્ટ પર જાઓ</button>
-      </div>
-      <div id="regMsg" class="msg"></div>
-      <div id="regReceipt" class="id-card hidden"></div>
-
-      <div id="studentIdCardWrap" class="hidden" style="margin-top:14px;">
-        <div id="studentIdCard" class="id-card-pro">
-          <div class="id-card-hdr">
-            <img id="idCardLogoKce" alt="KCE Logo" />
-            <div style="text-align:center;flex:1;">
-              <div style="font-size:10px;color:#fef08a;font-weight:800;">ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત</div>
-              <div style="font-size:14px;font-weight:900;line-height:1.25;">ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</div>
-              <div style="font-size:10px;opacity:0.95;">STUDENT IDENTITY CARD • કવાંટ &amp; બોડેલી</div>
-            </div>
-            <img id="idCardLogoTrust" alt="Trust Logo" />
-          </div>
-          <div id="studentIdCardBody" class="id-card-body"></div>
-          <div class="id-card-ftr">
-            <div>
-              <div><strong>📞</strong> 98256 22952 / 98246 22952</div>
-              <div>કવાંટ • બોડેલી</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-weight:800;color:var(--navy);">રાઠવા હિતેશકુમાર નરસિંહભાઈ</div>
-              <div>સંસ્થાપક / Director</div>
-            </div>
-          </div>
-        </div>
-        <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="printIdCardBtn" class="btn btn-outline">🪪 ID Card પ્રિન્ટ કરો</button>
-          <a id="downloadIdCardBtn" class="btn btn-primary" download="Student_ID_Card.html">⬇ ID Card ડાઉનલોડ</a>
-        </div>
-      </div>
+      <button class="btn" id="btnRegister">રજિસ્ટ્રેશન કરો</button>
+      <div id="regMsg"></div>
     </section>
 
-    <section id="payTab" class="card hidden">
-      <div class="badge-ok">🧾 રજિસ્ટ્રેશન થયું — પરીક્ષા ખોલવા માટે PhonePe QR થી ફી ચૂકવો</div>
-      <h2>PhonePe QR Code પેમેન્ટ — KHODIYAR COMPUTER AND EDUCATION</h2>
-      <div class="qr-wrap">
-        <div class="phonepe-card">
-          <div class="pp-brand"><span class="pp-icon">पे</span> PhonePe</div>
-          <div class="pp-accepted">ACCEPTED HERE</div>
-          <div class="pp-sub">Scan &amp; Pay Using Any UPI App</div>
-          <div class="pp-qr-box">
-            <img id="qrPreviewImg" alt="PhonePe Payment QR Code" />
-          </div>
-          <div class="pp-name">RATHVA HITESH KUMAR</div>
-          <div class="pp-upi">UPI: 9825622952@ibl</div>
-        </div>
-
-        <div style="flex:1;min-width:240px;">
-          <div id="paySummary" style="font-size:14px;line-height:1.8;"></div>
-          <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <a id="upiDeepLinkBtn" class="btn btn-phonepe" href="intent://pay?pa=9825622952@ibl&pn=RATHVA%20HITESH%20KUMAR&cu=INR#Intent;scheme=upi;end">📱 PhonePe / GPay / UPI માં સીધું પેમેન્ટ કરો</a>
-            <button type="button" id="copyUpiBtn" class="btn btn-outline">📋 UPI ID કોપી કરો</button>
-            <button type="button" id="printQrSlipBtn" class="btn btn-outline">🖨️ QR પેમેન્ટ સ્લિપ પ્રિન્ટ કરો</button>
-          </div>
-          <p style="font-size:13px;color:var(--muted);margin-top:10px;">
-            ઉપરનો QR સ્કેન કરીને (અથવા સીધું UPI બટન દબાવીને) ફી ચૂકવો અને નીચે UTR / Transaction Ref No. નાખીને કન્ફર્મ કરો.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid">
+    <!-- PAYMENT -->
+    <section id="tab-payment" class="card hidden">
+      <h2>ફી પેમેન્ટ અને UTR સબમિશન</h2>
+      <p class="badge warn">મહત્વનું: માત્ર UTR નાખવાથી પરીક્ષા શરૂ નહીં થાય. એડમિન પેમેન્ટ કન્ફર્મ કરે પછી જ પરીક્ષા અનલોક થશે.</p>
+      <div class="grid" style="margin-top: 12px;">
         <div>
-          <label for="utrInput">UTR / Transaction Reference Number</label>
-          <input id="utrInput" placeholder="દા.ત. 601234567890" />
-        </div>
-      </div>
-      <div style="margin-top:14px;">
-        <button type="button" id="confirmPayBtn" class="btn btn-success">💳 પેમેન્ટ થઈ ગયું — પરીક્ષા ચાલુ કરો</button>
-      </div>
-      <div id="payMsg" class="msg"></div>
-    </section>
-
-    <section id="examTab" class="card hidden">
-      <div class="badge-ok">✅ પરીક્ષા લોગિન</div>
-      <div id="loginBox">
-        <h2>ઓનલાઈન પરીક્ષા લોગિન</h2>
-        <div class="grid">
-          <div>
-            <label for="examCourse">કોર્સ</label>
-            <select id="examCourse">
-              <option value="BASIC">Basic Computer (૫૦ પ્રશ્નો / ૩૦ મિનિટ)</option>
-              <option value="MSOFFICE">MS Office (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ)</option>
-              <option value="CCC" selected>CCC Course (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ)</option>
-              <option value="TALLY">Tally Prime with GST (૧૦૦ પ્રશ્નો / ૬૦ મિનિટ)</option>
-            </select>
-          </div>
-          <div>
-            <label for="examRoll">રોલ નંબર (KWT-101 / BDL-101)</label>
-            <input id="examRoll" placeholder="KWT-101" />
-          </div>
-          <div>
-            <label for="examPin">૪ અંકનો PIN</label>
-            <input id="examPin" type="password" maxlength="4" inputmode="numeric" placeholder="****" />
-          </div>
-        </div>
-        <div style="margin-top:14px;">
-          <button type="button" id="startExamBtn" class="btn btn-primary">▶ પરીક્ષા શરૂ કરો</button>
-        </div>
-        <div id="loginMsg" class="msg"></div>
-      </div>
-
-      <div id="examRunner" class="hidden">
-        <div class="topbar">
-          <div class="profile-row">
-            <img id="runnerPhoto" class="student-photo-preview hidden" style="width:54px;height:64px;" alt="વિદ્યાર્થી" />
-            <div>
-              <strong id="runnerTitle"></strong>
-              <div id="runnerMeta" style="font-size:13px;color:var(--muted);"></div>
-            </div>
-          </div>
-          <div id="timerBadge" class="timer">00:00</div>
-        </div>
-
-        <div class="q-meta-bar">
-          <span id="qCounterLabel">પ્રશ્ન 1 / 50</span>
-          <span id="answeredCountLabel">જવાબ આપેલ: 0 / 50</span>
-        </div>
-
-        <div id="singleQuestionBox" class="q-box"></div>
-
-        <div class="nav-bar">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="prevQBtn" class="btn btn-outline">◀ આગળનો પ્રશ્ન (Prev)</button>
-            <button type="button" id="nextQBtn" class="btn btn-primary">Next પ્રશ્ન ▶</button>
-          </div>
-          <button type="button" id="submitExamBtn" class="btn btn-success">✅ પરીક્ષા સબમિટ કરો</button>
-        </div>
-
-        <div class="jump-row">
-          <label for="jumpQSelect" style="margin:0;">સીધા પ્રશ્ન પર જાઓ:</label>
-          <select id="jumpQSelect"></select>
-        </div>
-
-        <div id="examMsg" class="msg"></div>
-      </div>
-
-      <div id="resultSection" class="hidden">
-        <h2 class="no-print">🎓 પરીક્ષા પરિણામ (Result Card)</h2>
-        <div id="resultSummary"></div>
-        <div id="pdfBox" class="pdf-box no-print">
-          <div id="pdfStatusText" class="pdf-status">📄 રિઝલ્ટ કાર્ડ તૈયાર છે.</div>
-          <div class="pdf-btn-row">
-            <button type="button" id="pdfPreviewBtn" class="btn btn-primary">👁️ PDF પ્રિવ્યૂ</button>
-            <a id="pdfDownloadBtn" class="btn btn-success" download="Khodiyar_Result_Card.html">⬇ PDF ડાઉનલોડ</a>
-            <button type="button" id="printResultBtn" class="btn btn-secondary">🖨️ રિઝલ્ટ પ્રિન્ટ કરો</button>
-            <button type="button" id="resendWaBtn" class="btn btn-primary">📲 WhatsApp પર મોકલો</button>
-          </div>
-          <div id="waStatusMsg" class="msg"></div>
-          <iframe id="pdfFrame" class="pdf-frame hidden" title="Result PDF Preview"></iframe>
-        </div>
-      </div>
-    </section>
-
-    <section id="adminTab" class="card hidden">
-      <h2>🔐 એડમિન પેનલ (રી-એક્ઝામ અનલોક અને વિદ્યાર્થી યાદી)</h2>
-      <div id="adminAuthBox" class="grid" style="margin-bottom:14px;">
-        <div>
-          <label for="adminEmail">એડમિન ઈમેલ</label>
-          <input id="adminEmail" type="email" placeholder="khodiyarcomputereducationclass@gmail.com" />
+          <label>રોલ નંબર (દા.ત. KWT-101)</label>
+          <input id="payRoll" type="text" placeholder="KWT-101 અથવા BDL-101" />
         </div>
         <div>
-          <label for="adminPass">પાસવર્ડ</label>
-          <input id="adminPass" type="password" />
-        </div>
-        <div style="display:flex;align-items:flex-end;gap:8px;">
-          <button type="button" id="adminLoginBtn" class="btn btn-primary">લોગિન</button>
-          <button type="button" id="adminLogoutBtn" class="btn btn-secondary hidden">લોગઆઉટ</button>
-        </div>
-      </div>
-      <div id="adminAuthMsg" class="msg"></div>
-
-      <div class="grid" style="margin-top:14px;">
-        <div>
-          <label for="unlockCourse">કોર્સ</label>
-          <select id="unlockCourse">
+          <label>કોર્સ</label>
+          <select id="payCourse">
             <option value="BASIC">Basic Computer</option>
-            <option value="MSOFFICE">MS Office</option>
-            <option value="CCC" selected>CCC Course</option>
+            <option value="MS_OFFICE">MS Office</option>
+            <option value="CCC">CCC</option>
             <option value="TALLY">Tally Prime with GST</option>
           </select>
         </div>
         <div>
-          <label for="unlockRoll">રોલ નંબર</label>
-          <input id="unlockRoll" placeholder="KWT-101" />
+          <label>UPI Transaction / UTR નંબર (12 અંક)</label>
+          <input id="payUtr" type="text" placeholder="દા.ત. 601234567890" />
+        </div>
+      </div>
+      <div style="margin-top: 10px;">
+        <a id="upiIntentLink" class="btn secondary" href="upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&cu=INR" style="display:inline-block;text-decoration:none;">
+          UPI એપમાં પેમેન્ટ ખોલો (PhonePe / GPay)
+        </a>
+        <button class="btn ok" id="btnSubmitUtr">UTR સબમિટ કરો (Verification માટે)</button>
+      </div>
+      <div id="payMsg"></div>
+    </section>
+
+    <!-- EXAM -->
+    <section id="tab-exam" class="card hidden">
+      <h2>ઓનલાઈન પરીક્ષા</h2>
+      <div class="grid">
+        <div>
+          <label>રોલ નંબર</label>
+          <input id="examRoll" type="text" placeholder="KWT-101" />
         </div>
         <div>
-          <label for="unlockReason">કારણ</label>
-          <input id="unlockReason" placeholder="ફરી પરીક્ષા માટે મંજૂરી" />
+          <label>કોર્સ પસંદ કરો (માત્ર આ કોર્સના જ પ્રશ્નો આવશે)</label>
+          <select id="examCourse">
+            <option value="BASIC">Basic Computer</option>
+            <option value="MS_OFFICE">MS Office</option>
+            <option value="CCC">CCC</option>
+            <option value="TALLY">Tally Prime with GST</option>
+          </select>
+        </div>
+        <div>
+          <label>પ્રશ્નોની સંખ્યા</label>
+          <select id="examCount">
+            <option value="5">5 પ્રશ્નો</option>
+            <option value="8">8 પ્રશ્નો</option>
+          </select>
         </div>
       </div>
-      <div style="margin-top:14px;">
-        <button type="button" id="unlockBtn" class="btn btn-success">🔓 પરીક્ષા અનલોક કરો</button>
-      </div>
-      <div id="unlockMsg" class="msg"></div>
+      <button class="btn" id="btnStartExam">પેમેન્ટ ચકાસીને પરીક્ષા શરૂ કરો</button>
+      <div id="examStatus"></div>
+      <div id="examArea" class="hidden" style="margin-top: 16px;"></div>
+    </section>
 
-      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h3 style="margin:0;color:var(--navy);">📋 વિદ્યાર્થી સ્થિતિ યાદી (Firestore Live Table)</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select id="filterBranch" style="width:auto;padding:7px 10px;">
-            <option value="ALL">બધી શાખા</option>
-            <option value="KWT">કવાંટ (KWT)</option>
-            <option value="BDL">બોડેલી (BDL)</option>
-          </select>
-          <select id="filterStatus" style="width:auto;padding:7px 10px;">
-            <option value="ALL">બધી સ્થિતિ</option>
-            <option value="PENDING_PAY">Payment Pending</option>
-            <option value="PAID_PENDING_EXAM">Paid - Exam Pending</option>
-            <option value="PASS">PASS</option>
-            <option value="FAIL">FAIL</option>
-          </select>
-          <button type="button" id="refreshStudentsBtn" class="btn btn-outline">🔄 Refresh</button>
-          <button type="button" id="exportCsvBtn" class="btn btn-secondary">⬇ CSV</button>
+    <!-- ADMIN -->
+    <section id="tab-admin" class="card hidden">
+      <h2>એડમિન પેનલ (પેમેન્ટ મંજૂરી અને રેકોર્ડ્સ)</h2>
+      <div id="adminLoginBox" class="grid">
+        <div>
+          <label>એડમિન ઈમેલ</label>
+          <input id="adminEmail" type="email" value="khodiyarcomputereducationclass@gmail.com" />
+        </div>
+        <div>
+          <label>પાસવર્ડ / Access PIN (લોકલ/Firebase)</label>
+          <input id="adminPass" type="password" placeholder="પાસવર્ડ દાખલ કરો" />
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button class="btn" id="btnAdminLogin">લોગિન</button>
         </div>
       </div>
 
-      <div style="overflow-x:auto;margin-top:12px;">
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <div id="adminPanel" class="hidden">
+        <button class="btn secondary" id="btnRefreshAdmin">Refresh</button>
+        <h3>પેમેન્ટ વિનંતીઓ</h3>
+        <table>
           <thead>
-            <tr style="background:#f1f5f9;color:var(--navy);text-align:left;">
-              <th style="padding:9px;border:1px solid var(--border);">Roll No</th>
-              <th style="padding:9px;border:1px solid var(--border);">નામ</th>
-              <th style="padding:9px;border:1px solid var(--border);">કોર્સ</th>
-              <th style="padding:9px;border:1px solid var(--border);">UTR</th>
-              <th style="padding:9px;border:1px solid var(--border);">સ્થિતિ</th>
-              <th style="padding:9px;border:1px solid var(--border);">સ્કોર</th>
-              <th style="padding:9px;border:1px solid var(--border);">તારીખ</th>
+            <tr>
+              <th>રોલ નંબર</th>
+              <th>કોર્સ</th>
+              <th>UTR</th>
+              <th>સ્થિતિ</th>
+              <th>ક્રિયા</th>
             </tr>
           </thead>
-          <tbody id="adminStudentsTbody">
-            <tr><td colspan="7" style="padding:12px;text-align:center;color:var(--muted);">Admin Login કર્યા બાદ ડેટા દેખાશે.</td></tr>
-          </tbody>
+          <tbody id="adminPaymentsBody"></tbody>
         </table>
       </div>
     </section>
   </div>
 
-  <div id="printPortal" aria-hidden="true"></div>
+  <!-- Firebase SDK (compat for easy single-file GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, collection, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const UPI_ID = "9825622952@ibl";
-    const UPI_PAYEE_NAME = "RATHVA HITESH KUMAR";
-
+  <script>
+    // 1. તમારી Firebase Web Config અહીં મૂકો
     const FIREBASE_CONFIG = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -698,491 +302,86 @@
       appId: "YOUR_APP_ID"
     };
 
-    const ASSET_PATHS = {
-      logoKce: ["logo/logo_kce.jpeg", "logo_kce.jpeg", "logo/logo_kce.jpg", "logo_kce.jpg", "logo/logo_kce.png", "logo_kce.png"],
-      logoTrust: ["logo/logo_trust.jpeg", "logo_trust.jpeg", "logo/logo_trust.jpg", "logo_trust.jpg", "logo/logo_trust.png", "logo_trust.png"],
-      directorPhoto: ["logo/director_photo.png", "director_photo.png", "logo/director_photo.jpeg", "director_photo.jpeg", "logo/director_photo.jpg", "director_photo.jpg"]
-    };
+    let db = null;
+    let auth = null;
+    const firebaseReady = !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    if (firebaseReady) {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.firestore();
+      auth = firebase.auth();
+    }
 
-    const COURSE_TARGETS = { BASIC: 50, MSOFFICE: 100, CCC: 100, TALLY: 100 };
-    const COURSE_FEES = { BASIC: 1000, MSOFFICE: 1200, CCC: 2500, TALLY: 3500 };
-    const COURSE_NAMES_GU = {
-      BASIC: "Basic Computer (બેઝિક કોમ્પ્યુટર)",
-      MSOFFICE: "MS Office (એમ.એસ. ઓફિસ)",
-      CCC: "CCC Course (સી.સી.સી. કોર્સ)",
-      TALLY: "Tally Prime with GST (ટેલી પ્રાઈમ)"
-    };
-
-    const COURSE_BASE_BANK = {
+    // 2. કોર્સ મુજબ સંપૂર્ણપણે અલગ પ્રશ્ન બેંક (કોઈ કોર્સના પ્રશ્નો બીજા કોર્સમાં નહીં જાય)
+    const COURSE_QUESTION_BANK = {
       BASIC: [
-        { q: "CPU નું પૂરું નામ શું છે?", options: ["Central Processing Unit", "Control Program Unit", "Central Print Utility", "Computer Power Unit"], ans: 0 },
-        { q: "નીચેનામાંથી કયું ડિવાઈસ Output Device છે?", options: ["Keyboard", "Mouse", "Monitor", "Scanner"], ans: 2 },
-        { q: "1 KB બરાબર કેટલા Bytes થાય?", options: ["1000", "1024", "512", "2048"], ans: 1 },
-        { q: "RAM કયા પ્રકારની મેમરી છે?", options: ["Permanent", "Volatile (અસ્થાયી)", "Optical", "Magnetic"], ans: 1 },
-        { q: "Ctrl + C શોર્ટકટ શા માટે વપરાય છે?", options: ["Paste", "Copy", "Cut", "Undo"], ans: 1 }
+        { id: "BASIC_1", q: "CPU નું પૂરું નામ શું છે?", opts: ["Central Processing Unit", "Control Program Unit", "Computer Power Unit", "Central Print Utility"], ans: 0 },
+        { id: "BASIC_2", q: "કયું ઉપકરણ Input Device છે?", opts: ["Monitor", "Printer", "Keyboard", "Speaker"], ans: 2 },
+        { id: "BASIC_3", q: "1 Byte માં કેટલા Bits હોય છે?", opts: ["4", "8", "16", "32"], ans: 1 },
+        { id: "BASIC_4", q: "RAM એ કયા પ્રકારની મેમરી છે?", opts: ["Permanent", "Volatile", "Optical", "Magnetic Tape"], ans: 1 },
+        { id: "BASIC_5", q: "Operating System નું ઉદાહરણ કયું છે?", opts: ["MS Word", "Windows", "Tally", "Photoshop"], ans: 1 },
+        { id: "BASIC_6", q: "કયું Storage Device સૌથી ઝડપી છે?", opts: ["CD", "DVD", "SSD", "Floppy Disk"], ans: 2 },
+        { id: "BASIC_7", q: "Copy કરવા માટે કઈ Shortcut Key વપરાય છે?", opts: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], ans: 2 },
+        { id: "BASIC_8", q: "Mouse માં મુખ્ય કેટલા બટન હોય છે?", opts: ["1", "2-3", "6", "8"], ans: 1 },
+        { id: "BASIC_9", q: "Hard Copy કોણ આપે છે?", opts: ["Scanner", "Webcam", "Printer", "Microphone"], ans: 2 },
+        { id: "BASIC_10", q: "Undo કરવા માટે કઈ Shortcut Key છે?", opts: ["Ctrl + Y", "Ctrl + Z", "Ctrl + A", "Ctrl + S"], ans: 1 }
       ],
-      MSOFFICE: [
-        { q: "MS Word માં નવું ડોક્યુમેન્ટ ખોલવાની શોર્ટકટ કઈ છે?", options: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"], ans: 0 },
-        { q: "MS Excel માં ફોર્મ્યુલા કયા ચિહ્નથી શરૂ થાય છે?", options: ["#", "@", "=", "&"], ans: 2 },
-        { q: "PowerPoint માં Slide Show શરૂ કરવાની key કઈ છે?", options: ["F2", "F5", "F9", "F12"], ans: 1 }
+      MS_OFFICE: [
+        { id: "MS_1", q: "MS Word માં નવો Document ખોલવાની Shortcut Key કઈ છે?", opts: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"], ans: 0 },
+        { id: "MS_2", q: "MS Excel માં Formula ની શરૂઆત કયા ચિહ્નથી થાય છે?", opts: ["#", "@", "=", "&"], ans: 2 },
+        { id: "MS_3", q: "MS PowerPoint માં Slide Show શરૂ કરવા કઈ Key વપરાય છે?", opts: ["F2", "F5", "F9", "F12"], ans: 1 },
+        { id: "MS_4", q: "Excel માં Rows અને Columns ના છેદને શું કહેવાય?", opts: ["Sheet", "Cell", "Grid", "Tab"], ans: 1 },
+        { id: "MS_5", q: "Word માં બધું Select કરવા માટે કઈ Key છે?", opts: ["Ctrl + A", "Ctrl + E", "Ctrl + L", "Ctrl + R"], ans: 0 },
+        { id: "MS_6", q: "Excel માં સરવાળા માટે કયું Function વપરાય છે?", opts: ["AVG()", "SUM()", "MAX()", "COUNT()"], ans: 1 },
+        { id: "MS_7", q: "Word ફાઈલનું default extension કયું છે?", opts: [".xlsx", ".pptx", ".docx", ".mdb"], ans: 2 },
+        { id: "MS_8", q: "PowerPoint માં નવી Slide ઉમેરવા કઈ Key છે?", opts: ["Ctrl + M", "Ctrl + D", "Ctrl + K", "Ctrl + H"], ans: 0 },
+        { id: "MS_9", q: "Find & Replace ની Shortcut Key કઈ છે?", opts: ["Ctrl + F", "Ctrl + H", "Ctrl + G", "Ctrl + J"], ans: 1 },
+        { id: "MS_10", q: "Excel માં Column width adjust કરવા ક્યાં જવું?", opts: ["Format", "Review", "View", "Mailings"], ans: 0 }
       ],
       CCC: [
-        { q: "HTTP નું પૂરું નામ શું છે?", options: ["HyperText Transfer Protocol", "High Transfer Text Program", "Host Transfer Type Protocol", "Hyperlink Text Tool"], ans: 0 },
-        { q: "UPI કોના દ્વારા વિકસાવવામાં આવ્યું છે?", options: ["RBI", "NPCI", "SEBI", "IRDAI"], ans: 1 },
-        { q: "PDF ફાઈલનું પૂરું નામ શું છે?", options: ["Portable Document Format", "Public Data File", "Print Document Folder", "Page Design Format"], ans: 0 }
+        { id: "CCC_1", q: "UPI નું પૂરું નામ શું છે?", opts: ["Unified Payments Interface", "Universal Pay Index", "User Payment Identity", "Unified Postal Internet"], ans: 0 },
+        { id: "CCC_2", q: "IPv4 એડ્રેસ કેટલા Bit નું હોય છે?", opts: ["16-bit", "32-bit", "64-bit", "128-bit"], ans: 1 },
+        { id: "CCC_3", q: "DigiLocker નો મુખ્ય હેતુ શું છે?", opts: ["Photo Editing", "Digital Documents Storage", "Antivirus Scan", "Video Call"], ans: 1 },
+        { id: "CCC_4", q: "NEFT માં funds transfer કેવી રીતે થાય છે?", opts: ["Batch/Settlement", "Only Cash", "Fax", "Bluetooth"], ans: 0 },
+        { id: "CCC_5", q: "2FA નું પૂરું નામ શું છે?", opts: ["Two-Factor Authentication", "Two-File Access", "Total Firewall Area", "Time Frame Alert"], ans: 0 },
+        { id: "CCC_6", q: "LibreOffice Writer એ શેના જેવું છે?", opts: ["MS Excel", "MS Word", "Paint", "Tally"], ans: 1 },
+        { id: "CCC_7", q: "HTTPS માં 'S' નો અર્થ શું છે?", opts: ["Server", "Secure", "System", "Storage"], ans: 1 },
+        { id: "CCC_8", q: "QR Code કયા પ્રકારનો Code છે?", opts: ["1D", "2D Matrix", "Audio", "Hex"], ans: 1 },
+        { id: "CCC_9", q: "BCC ઈમેલ માં શું દર્શાવે છે?", opts: ["Blind Carbon Copy", "Basic Cloud Copy", "Backup Code", "Billing CC"], ans: 0 },
+        { id: "CCC_10", q: "Cyber Crime હેલ્પલાઈન નંબર કયો છે?", opts: ["1930", "100", "108", "102"], ans: 0 }
       ],
       TALLY: [
-        { q: "TallyPrime માં Company Create/Alter મેનુની શોર્ટકટ કઈ છે?", options: ["Alt + K", "Alt + F3", "Ctrl + C", "Alt + G"], ans: 0 },
-        { q: "GST માં HSN કોડ શાના માટે વપરાય છે?", options: ["Goods Classification", "Bank IFSC", "PAN Format", "TDS Rate"], ans: 0 },
-        { q: "Purchase Voucher ની શોર્ટકટ કઈ છે?", options: ["F8", "F9", "F5", "F6"], ans: 1 }
+        { id: "TALLY_1", q: "Tally Prime માં Company Create કરવાની Shortcut Key કઈ છે?", opts: ["Alt + K", "Alt + F1", "Ctrl + F3", "F11"], ans: 0 },
+        { id: "TALLY_2", q: "GST માં CGST અને SGST કયા વ્યવહારમાં લાગે છે?", opts: ["Inter-state", "Intra-state", "Export only", "Import only"], ans: 1 },
+        { id: "TALLY_3", q: "Purchase Voucher ની Shortcut Key કઈ છે?", opts: ["F5", "F6", "F8", "F9"], ans: 3 },
+        { id: "TALLY_4", q: "Sales Voucher ની Shortcut Key કઈ છે?", opts: ["F5", "F7", "F8", "F9"], ans: 2 },
+        { id: "TALLY_5", q: "Receipt Voucher ની Shortcut Key કઈ છે?", opts: ["F4", "F6", "F7", "F8"], ans: 1 },
+        { id: "TALLY_6", q: "Bank / Cash Ledger કયા Group હેઠળ આવે છે?", opts: ["Capital Account", "Bank Accounts / Cash-in-Hand", "Sales Accounts", "Indirect Expenses"], ans: 1 },
+        { id: "TALLY_7", q: "HSN Code શેના માટે વપરાય છે?", opts: ["Goods Classification", "Bank IFSC", "PAN Format", "Employee ID"], ans: 0 },
+        { id: "TALLY_8", q: "Balance Sheet માં Assets કઈ બાજુ હોય છે?", opts: ["Left", "Right", "Top", "Bottom"], ans: 1 },
+        { id: "TALLY_9", q: "Contra Voucher ની Shortcut Key કઈ છે?", opts: ["F4", "F5", "F6", "F9"], ans: 0 },
+        { id: "TALLY_10", q: "Debit Note ક્યારે બને છે?", opts: ["Sales Return", "Purchase Return", "Salary Paid", "Rent Received"], ans: 1 }
       ]
     };
 
-    const makeExtra = (prefix, bank) =>
-      Array.from({ length: 150 }, (_, idx) => {
-        const base = bank[idx % bank.length];
-        return { q: `${prefix} #${idx + 1}: ${base.q}`, options: base.options, ans: base.ans };
-      });
+    // Local fallback storage (જ્યારે Firebase rules/config ટેસ્ટમાં હોય ત્યારે)
+    const LS_PAYMENTS = "khodiyar_payments_v1";
+    const LS_SEEN = "khodiyar_seen_questions_v1";
 
-    COURSE_BASE_BANK.BASIC = [...COURSE_BASE_BANK.BASIC, ...makeExtra("BASIC", COURSE_BASE_BANK.BASIC)];
-    COURSE_BASE_BANK.MSOFFICE = [...COURSE_BASE_BANK.MSOFFICE, ...makeExtra("MSOFFICE", COURSE_BASE_BANK.MSOFFICE)];
-    COURSE_BASE_BANK.CCC = [...COURSE_BASE_BANK.CCC, ...makeExtra("CCC", COURSE_BASE_BANK.CCC)];
-    COURSE_BASE_BANK.TALLY = [...COURSE_BASE_BANK.TALLY, ...makeExtra("TALLY", COURSE_BASE_BANK.TALLY)];
-
-    const REG_KEY = "khodiyar_reg_final_v15";
-
-    function escapeHtml(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function getLocalPayments() {
+      try { return JSON.parse(localStorage.getItem(LS_PAYMENTS) || "{}"); } catch { return {}; }
+    }
+    function setLocalPayments(obj) {
+      localStorage.setItem(LS_PAYMENTS, JSON.stringify(obj));
+    }
+    function getSeenMap() {
+      try { return JSON.parse(localStorage.getItem(LS_SEEN) || "{}"); } catch { return {}; }
+    }
+    function setSeenMap(obj) {
+      localStorage.setItem(LS_SEEN, JSON.stringify(obj));
     }
 
-    function loadWithFallback(imgEl, candidates) {
-      if (!imgEl || !candidates?.length) return;
-      let idx = 0;
-      imgEl.onerror = () => {
-        idx += 1;
-        if (idx < candidates.length) imgEl.src = candidates[idx];
-      };
-      imgEl.src = candidates[0];
-    }
-
-    loadWithFallback(document.getElementById("logoKce"), ASSET_PATHS.logoKce);
-    loadWithFallback(document.getElementById("logoTrust"), ASSET_PATHS.logoTrust);
-    loadWithFallback(document.getElementById("directorHeaderImg"), ASSET_PATHS.directorPhoto);
-    loadWithFallback(document.getElementById("directorHomeImg"), ASSET_PATHS.directorPhoto);
-
-    function buildUpiUri(amount, note) {
-      const params = new URLSearchParams({ pa: UPI_ID, pn: UPI_PAYEE_NAME, cu: "INR" });
-      if (amount) params.set("am", String(amount));
-      if (note) params.set("tn", note);
-      return `upi://pay?${params.toString()}`;
-    }
-
-    function buildAndroidUpiIntent(amount, note, pkg = "") {
-      const params = new URLSearchParams({ pa: UPI_ID, pn: UPI_PAYEE_NAME, cu: "INR" });
-      if (amount) params.set("am", String(amount));
-      if (note) params.set("tn", note);
-      const pkgPart = pkg ? `package=${pkg};` : "";
-      return `intent://pay?${params.toString()}#Intent;scheme=upi;${pkgPart}end`;
-    }
-
-    function updateDynamicUpiQr(amount = "", note = "Khodiyar Exam Fee") {
-      const upiUri = buildUpiUri(amount, note);
-      const intentUri = buildAndroidUpiIntent(amount, note);
-      const qrImg = document.getElementById("qrPreviewImg");
-      const deepLink = document.getElementById("upiDeepLinkBtn");
-      const encoded = encodeURIComponent(upiUri);
-      const primaryUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encoded}`;
-      const backupUrl = `https://quickchart.io/qr?size=240&margin=1&text=${encoded}`;
-
-      qrImg.onerror = () => { if (qrImg.src !== backupUrl) qrImg.src = backupUrl; };
-      qrImg.src = primaryUrl;
-      deepLink.href = /Android/i.test(navigator.userAgent || "") ? intentUri : upiUri;
-    }
-
-    const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
-    let app = null, functions = null, auth = null, db = null;
-    let registerStudentFn = null, startPaidExamFn = null, submitPaidExamFn = null;
-    let getResultPdfUrlFn = null, resendResultWhatsAppFn = null, adminUnlockAttemptFn = null, sendPinWhatsAppFn = null;
-    let adminRowsCache = [];
-
-    if (isFirebaseConfigured) {
-      try {
-        app = initializeApp(FIREBASE_CONFIG);
-        functions = getFunctions(app, "asia-south1");
-        auth = getAuth(app);
-        db = getFirestore(app);
-        registerStudentFn = httpsCallable(functions, "registerStudent");
-        startPaidExamFn = httpsCallable(functions, "startPaidExam");
-        submitPaidExamFn = httpsCallable(functions, "submitPaidExam");
-        getResultPdfUrlFn = httpsCallable(functions, "getResultPdfUrl");
-        resendResultWhatsAppFn = httpsCallable(functions, "resendResultWhatsApp");
-        adminUnlockAttemptFn = httpsCallable(functions, "adminUnlockAttempt");
-        sendPinWhatsAppFn = httpsCallable(functions, "sendPinWhatsApp");
-      } catch (e) { console.warn("Firebase init skipped:", e); }
-    }
-
-    async function saveStudentFirestore(roll, payload) {
-      if (!db || !roll) return false;
-      try {
-        await setDoc(
-          doc(db, "students", String(roll).trim().toUpperCase()),
-          { ...payload, roll: String(roll).trim().toUpperCase(), updatedAt: serverTimestamp() },
-          { merge: true }
-        );
-        return true;
-      } catch (err) {
-        console.warn("Firestore save failed:", err);
-        return false;
-      }
-    }
-
-    let activeReg = null;
-    let uploadedStudentPhoto = "";
-    let examSession = null;
-    let answersByQid = {};
-    let currentQIndex = 0;
-    let timerInterval = null;
-    let currentPdfUrl = "";
-    let lastSubmitted = null;
-    let lastResultMeta = null;
-    let lastIdCardDownloadUrl = "";
-
-    function setMsg(id, text, type = "") {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = text;
-      el.className = `msg ${type}`.trim();
-    }
-
-    function saveRegSafe(data) {
-      try { localStorage.setItem(REG_KEY, JSON.stringify(data)); }
-      catch (_) { try { localStorage.setItem(REG_KEY, JSON.stringify({ ...data, photoDataUrl: "" })); } catch (_) {} }
-    }
-
-    function compressImageFile(file, maxW = 360, quality = 0.72) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / (img.width || maxW));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
-            canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
-            const ctx = canvas.getContext("2d");
-            if (ctx) { ctx.drawImage(img, 0, 0, canvas.width, canvas.height); resolve(canvas.toDataURL("image/jpeg", quality)); return; }
-            resolve(String(reader.result || ""));
-          };
-          img.onerror = () => resolve(String(reader.result || ""));
-          img.src = String(reader.result || "");
-        };
-        reader.onerror = () => resolve("");
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function callWithTimeout(promise, ms = 4500) {
-      return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
-    }
-
-    function generate4DigitPin() { return String(Math.floor(1000 + Math.random() * 9000)); }
-
-    function buildPinWhatsAppUrl(reg) {
-      const phone = `91${String(reg.mobile || "").replace(/\D/g, "").slice(-10)}`;
-      const courseText = COURSE_NAMES_GU[reg.course] || reg.course;
-      const text =
-        `ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ\n` +
-        `નમસ્તે ${reg.name},\n` +
-        `Roll No: ${reg.roll}\n` +
-        `કોર્સ: ${courseText}\n` +
-        `પરીક્ષા PIN: ${reg.examPin}\n` +
-        `QR ફી પેમેન્ટ (UTR) પછી આ PIN થી પરીક્ષા શરૂ કરો.`;
-      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-    }
-
-    function studentPhotoHtml(src, size = "76px") {
-      if (!src) return "";
-      return `<img src="${src}" alt="વિદ્યાર્થીનો ફોટો" style="width:${size};height:${Math.round(parseInt(size, 10) * 1.16)}px;object-fit:cover;border-radius:10px;border:2px solid var(--navy);background:#fff;" />`;
-    }
-
-    function buildStudentPhotoBox(photoDataUrl, name) {
-      if (photoDataUrl && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(photoDataUrl)) {
-        return `<div class="id-photo-box"><img src="${photoDataUrl}" alt="${escapeHtml(name || "વિદ્યાર્થી")} ફોટો" /></div>`;
-      }
-      return `<div class="id-photo-box">ફોટો<br />ઉપલબ્ધ નથી</div>`;
-    }
-
-    function renderStudentIdCard(reg) {
-      if (!reg) return;
-      const wrap = document.getElementById("studentIdCardWrap");
-      const body = document.getElementById("studentIdCardBody");
-      const branchText = reg.branch === "BDL" ? "બોડેલી શાખા (BDL)" : "કવાંટ શાખા (KWT)";
-      const courseText = COURSE_NAMES_GU[reg.course] || reg.course;
-      const kceSrc = document.getElementById("logoKce")?.currentSrc || document.getElementById("logoKce")?.src || "";
-      const trustSrc = document.getElementById("logoTrust")?.currentSrc || document.getElementById("logoTrust")?.src || "";
-      if (kceSrc) document.getElementById("idCardLogoKce").src = kceSrc;
-      if (trustSrc) document.getElementById("idCardLogoTrust").src = trustSrc;
-
-      body.innerHTML = `
-        ${buildStudentPhotoBox(reg.photoDataUrl, reg.name)}
-        <div class="id-meta">
-          <div><strong>નામ:</strong> ${escapeHtml(reg.name)}</div>
-          <div><strong>Roll No:</strong> ${escapeHtml(reg.roll)}</div>
-          <div><strong>કોર્સ:</strong> ${escapeHtml(courseText)}</div>
-          <div><strong>શાખા:</strong> ${escapeHtml(branchText)}</div>
-          <div><strong>મોબાઈલ:</strong> ${escapeHtml(reg.mobile)}</div>
-        </div>
-      `;
-      wrap.classList.remove("hidden");
-
-      const cardMarkup = document.getElementById("studentIdCard")?.outerHTML || "";
-      const standaloneHtml = `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><title>ID Card - ${escapeHtml(reg.roll)}</title>
-        <style>body{margin:0;padding:24px;font-family:"Noto Sans Gujarati",sans-serif;background:#f8fafc;display:flex;justify-content:center;}</style></head><body>${cardMarkup}</body></html>`;
-      if (lastIdCardDownloadUrl) URL.revokeObjectURL(lastIdCardDownloadUrl);
-      const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
-      lastIdCardDownloadUrl = URL.createObjectURL(blob);
-      const dlBtn = document.getElementById("downloadIdCardBtn");
-      dlBtn.href = lastIdCardDownloadUrl;
-      dlBtn.download = `Student_ID_${reg.roll}.html`;
-    }
-
-    function printViaPortal(mode, htmlContent) {
-      const portal = document.getElementById("printPortal");
-      portal.innerHTML = htmlContent;
-      document.body.classList.remove("print-id-only", "print-qr-only");
-      document.body.classList.add(mode);
-      const cleanup = () => {
-        document.body.classList.remove("print-id-only", "print-qr-only");
-        portal.innerHTML = "";
-        window.removeEventListener("afterprint", cleanup);
-      };
-      window.addEventListener("afterprint", cleanup);
-      window.print();
-      setTimeout(cleanup, 1200);
-    }
-
-    function openTab(target) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
-      ["homeTab", "regTab", "payTab", "examTab", "adminTab"].forEach((id) => {
-        document.getElementById(id).classList.toggle("hidden", id !== target);
-      });
-    }
-
-    function syncFlowUI() {
-      const hasReg = Boolean(activeReg);
-      const isPaid = Boolean(activeReg && activeReg.paid && activeReg.utr);
-      const note = document.getElementById("homeStatusNote");
-      if (isPaid) {
-        note.textContent = `✅ સક્રિય વિદ્યાર્થી: ${activeReg.name} | Roll No: ${activeReg.roll} (${activeReg.course}) | UTR: ${activeReg.utr}`;
-        note.className = "msg ok";
-      } else if (hasReg) {
-        note.textContent = `🧾 રજિસ્ટ્રેશન પૂર્ણ (${activeReg.roll}) — હવે ફી પેમેન્ટ (QR) પૂરું કરો.`;
-        note.className = "msg warn";
-      } else {
-        note.textContent = "પહેલાં રજિસ્ટ્રેશન → QR પેમેન્ટ પૂરું કરો — ત્યારબાદ પરીક્ષા શરૂ કરી શકાશે.";
-        note.className = "msg warn";
-      }
-      if (hasReg) {
-        const fee = COURSE_FEES[activeReg.course] || 2500;
-        const targetQ = COURSE_TARGETS[activeReg.course] || 50;
-        updateDynamicUpiQr(fee, `${activeReg.roll} ${activeReg.course} Fee`);
-        document.getElementById("paySummary").innerHTML = `
-          <div><strong>વિદ્યાર્થીનું નામ:</strong> ${escapeHtml(activeReg.name)}</div>
-          <div><strong>રોલ નંબર:</strong> ${escapeHtml(activeReg.roll)}</div>
-          <div><strong>કોર્સ:</strong> ${escapeHtml(COURSE_NAMES_GU[activeReg.course] || activeReg.course)} (${targetQ} પ્રશ્નો)</div>
-          <div><strong>કુલ ફી:</strong> ₹${fee}/-</div>
-          <div><strong>પેમેન્ટ નામ:</strong> ${UPI_PAYEE_NAME} (${UPI_ID})</div>
-        `;
-        document.getElementById("examCourse").value = activeReg.course;
-        document.getElementById("examRoll").value = activeReg.roll;
-        if (activeReg.utr) document.getElementById("utrInput").value = activeReg.utr;
-        if (activeReg.photoDataUrl) {
-          uploadedStudentPhoto = activeReg.photoDataUrl;
-          document.getElementById("regPhotoPreview").src = activeReg.photoDataUrl;
-        }
-        renderStudentIdCard(activeReg);
-      } else {
-        updateDynamicUpiQr("", "Khodiyar Computer Exam Fee");
-        document.getElementById("paySummary").innerHTML = `<div>પહેલાં <strong>રજિસ્ટ્રેશન</strong> ટેબમાં વિદ્યાર્થીની વિગતો ભરો.</div>`;
-      }
-    }
-
-    try { const saved = localStorage.getItem(REG_KEY); if (saved) activeReg = JSON.parse(saved); } catch (_) {}
-    syncFlowUI();
-
-    document.getElementById("upiDeepLinkBtn").addEventListener("click", (e) => {
-      const isAndroid = /Android/i.test(navigator.userAgent || "");
-      const fee = activeReg ? (COURSE_FEES[activeReg.course] || 2500) : "";
-      const note = activeReg ? `${activeReg.roll} ${activeReg.course} Fee` : "Khodiyar Exam Fee";
-      const upiUri = buildUpiUri(fee, note);
-
-      if (isAndroid) {
-        e.preventDefault();
-        window.location.href = buildAndroidUpiIntent(fee, note);
-        setTimeout(() => {
-          if (document.visibilityState === "visible") {
-            window.location.href = buildAndroidUpiIntent(fee, note, "com.phonepe.app");
-          }
-        }, 800);
-        setTimeout(() => {
-          if (document.visibilityState === "visible") {
-            setMsg("payMsg", `UPI app ન ખુલે તો બાજુનો QR સ્કેન કરો અથવા UPI ID (${UPI_ID}) કોપી કરીને પેમેન્ટ કરો.`, "warn");
-          }
-        }, 1800);
-      } else {
-        e.currentTarget.href = upiUri;
-      }
-    });
-
-    document.getElementById("copyUpiBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(UPI_ID); setMsg("payMsg", `✅ UPI ID કોપી થઈ ગઈ છે: ${UPI_ID}`, "ok"); }
-      catch (_) { setMsg("payMsg", `UPI ID: ${UPI_ID}`, "ok"); }
-    });
-
-    document.getElementById("printIdCardBtn").addEventListener("click", () => {
-      if (!activeReg) return;
-      renderStudentIdCard(activeReg);
-      const cardEl = document.getElementById("studentIdCard");
-      if (cardEl) printViaPortal("print-id-only", cardEl.outerHTML);
-    });
-
-    document.getElementById("printQrSlipBtn").addEventListener("click", () => {
-      const fee = activeReg ? (COURSE_FEES[activeReg.course] || 2500) : "—";
-      const roll = activeReg?.roll || "—";
-      const name = activeReg?.name || "વિદ્યાર્થી";
-      const course = activeReg ? (COURSE_NAMES_GU[activeReg.course] || activeReg.course) : "—";
-      const qrSrc = document.getElementById("qrPreviewImg")?.src || "";
-      printViaPortal("print-qr-only", `
-        <div class="id-card-pro" style="max-width:420px;text-align:center;">
-          <div class="id-card-hdr"><div style="width:100%;text-align:center;"><strong>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</strong><br/><span style="font-size:12px;">QR ફી પેમેન્ટ સ્લિપ</span></div></div>
-          <div style="padding:14px;">
-            <div style="font-size:13px;line-height:1.7;text-align:left;margin-bottom:10px;">
-              <div><strong>નામ:</strong> ${escapeHtml(name)}</div>
-              <div><strong>Roll No:</strong> ${escapeHtml(roll)}</div>
-              <div><strong>કોર્સ:</strong> ${escapeHtml(course)}</div>
-              <div><strong>ફી:</strong> ₹${escapeHtml(fee)}/-</div>
-            </div>
-            ${qrSrc ? `<img src="${escapeHtml(qrSrc)}" alt="QR Code" style="width:210px;height:210px;border:2px solid #0f3d7a;border-radius:12px;padding:6px;background:#fff;" />` : ""}
-            <div style="margin-top:8px;font-weight:800;color:#0f3d7a;font-size:12px;">UPI: ${escapeHtml(UPI_ID)} (${escapeHtml(UPI_PAYEE_NAME)})</div>
-          </div>
-        </div>`);
-    });
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
-    document.getElementById("goRegBtn").addEventListener("click", () => openTab("regTab"));
-
-    document.getElementById("regPhotoFile").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      uploadedStudentPhoto = await compressImageFile(file);
-      if (uploadedStudentPhoto) {
-        document.getElementById("regPhotoPreview").src = uploadedStudentPhoto;
-        setMsg("regMsg", "✅ વિદ્યાર્થીનો ફોટો અપલોડ થઈ ગયો છે.", "ok");
-      }
-    });
-
-    function bindReceiptActions() {
-      document.getElementById("goPayNowBtn")?.addEventListener("click", () => openTab("payTab"));
-      document.getElementById("sendPinWaBtn")?.addEventListener("click", async (e) => {
-        const btn = e.currentTarget;
-        if (!activeReg) return;
-        btn.disabled = true;
-        setMsg("regMsg", "WhatsApp પર PIN મોકલાઈ રહ્યું છે...");
-        try {
-          if (sendPinWhatsAppFn && !activeReg.localMode) {
-            await callWithTimeout(sendPinWhatsAppFn({ roll: activeReg.roll, mobile: activeReg.mobile }), 6000);
-            setMsg("regMsg", "✅ વિદ્યાર્થીના WhatsApp પર PIN ઓટોમેટિક મોકલાઈ ગયો છે.", "ok");
-            return;
-          }
-          window.open(buildPinWhatsAppUrl(activeReg), "_blank", "noopener");
-          setMsg("regMsg", "WhatsApp ખુલ્યું છે — Send દબાવી PIN મોકલો.", "warn");
-        } catch (err) {
-          window.open(buildPinWhatsAppUrl(activeReg), "_blank", "noopener");
-          setMsg("regMsg", `API fallback: ${err?.message || "WhatsApp લિંક ખોલી છે."}`, "warn");
-        } finally { btn.disabled = false; }
-      });
-    }
-
-    document.getElementById("submitRegBtn").addEventListener("click", async () => {
-      const submitBtn = document.getElementById("submitRegBtn");
-      const name = document.getElementById("regName").value.trim();
-      const mobile = document.getElementById("regMobile").value.replace(/\D/g, "").slice(-10);
-      const branch = document.getElementById("regBranch").value;
-      const course = document.getElementById("regCourse").value;
-      if (!name || mobile.length !== 10) return setMsg("regMsg", "કૃપા કરીને વિદ્યાર્થીનું પૂરું નામ અને ૧૦ અંકનો મોબાઈલ નંબર નાખો.", "err");
-
-      submitBtn.disabled = true;
-      setMsg("regMsg", "રજિસ્ટ્રેશન થઈ રહ્યું છે...");
-      try {
-        let regData = null;
-        if (registerStudentFn) {
-          try { const res = await callWithTimeout(registerStudentFn({ name, mobile, branch, course }), 4500); regData = res?.data || null; } catch (_) {}
-        }
-        if (!regData || !regData.roll) {
-          regData = { name, mobile, branch, course, roll: `${branch}-${Math.floor(101 + Math.random() * 899)}`, localMode: true };
-        }
-        const examPin = regData.examPin || generate4DigitPin();
-        activeReg = {
-          ...regData, examPin,
-          name: regData.name || name, mobile: regData.mobile || mobile,
-          branch: regData.branch || branch, course: regData.course || course,
-          photoDataUrl: uploadedStudentPhoto || activeReg?.photoDataUrl || "",
-          paid: false, utr: ""
-        };
-        saveRegSafe(activeReg);
-        await saveStudentFirestore(activeReg.roll, {
-          name: activeReg.name, mobile: activeReg.mobile, branch: activeReg.branch,
-          course: activeReg.course, examPin: activeReg.examPin,
-          paid: false, status: "PENDING_PAY", registeredAt: serverTimestamp()
-        });
-        syncFlowUI();
-
-        const receipt = document.getElementById("regReceipt");
-        receipt.innerHTML = `
-          <div class="profile-row">
-            ${studentPhotoHtml(activeReg.photoDataUrl, "76px")}
-            <div>
-              <h3 style="margin:0 0 4px;color:var(--navy);">રજિસ્ટ્રેશન રસીદ</h3>
-              <div><strong>વિદ્યાર્થીનું નામ:</strong> ${escapeHtml(activeReg.name)}</div>
-              <div><strong>રોલ નંબર:</strong> ${escapeHtml(activeReg.roll)}</div>
-              <div><strong>કોર્સ:</strong> ${escapeHtml(COURSE_NAMES_GU[activeReg.course] || activeReg.course)}</div>
-              <div><strong>પરીક્ષા PIN:</strong> ${escapeHtml(activeReg.examPin)}</div>
-            </div>
-          </div>
-          <div class="notice-box">
-            <strong>મહત્વની સૂચના:</strong><br />
-            - નીચેના બટનથી વિદ્યાર્થીને WhatsApp પર ૪ અંકનો PIN મોકલો.<br />
-            - વિદ્યાર્થીએ પોતાની વિગતો ધોરણ ૧૦/૧૨ ની માર્કશીટ મુજબ જ લખવી.
-          </div>
-          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="sendPinWaBtn" class="btn btn-success">📲 WhatsApp પર PIN મોકલો</button>
-            <button type="button" id="goPayNowBtn" class="btn btn-primary">💳 હવે PhonePe QR પેમેન્ટ કરો</button>
-          </div>
-        `;
-        receipt.classList.remove("hidden");
-        bindReceiptActions();
-        setMsg("regMsg", "✅ રજિસ્ટ્રેશન સફળ! ID Card તૈયાર છે — હવે PIN મોકલો અથવા QR પેમેન્ટ પૂરું કરો.", "ok");
-      } finally { submitBtn.disabled = false; }
-    });
-
-    document.getElementById("confirmPayBtn").addEventListener("click", async () => {
-      if (!activeReg) return setMsg("payMsg", "પહેલાં રજિસ્ટ્રેશન પૂરું કરો.", "err");
-      const utr = document.getElementById("utrInput").value.trim();
-      if (utr.length < 6) return setMsg("payMsg", "કૃપા કરીને સાચો UTR / Transaction Ref No. નાખો.", "err");
-      activeReg = { ...activeReg, paid: true, utr, paidAt: Date.now() };
-      saveRegSafe(activeReg);
-      await saveStudentFirestore(activeReg.roll, { paid: true, utr, status: "PAID_PENDING_EXAM", paidAt: serverTimestamp() });
-      syncFlowUI();
-      setMsg("payMsg", "✅ પેમેન્ટ કન્ફર્મ થઈ ગયું છે! હવે પરીક્ષા શરૂ કરો.", "ok");
-      openTab("examTab");
-    });
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -1190,352 +389,208 @@
       return copy;
     }
 
-    function shuffleQuestionOptions(item, idx) {
-      const opts = item.options || [];
-      const correctText = opts[item.ans ?? 0];
-      const shuffledOpts = shuffleArray(opts);
-      const newAns = Math.max(0, shuffledOpts.indexOf(correctText));
-      return { qid: item.qid || `q-${idx + 1}`, q: item.q, options: shuffledOpts, correctIdx: newAns };
-    }
-
-    function buildCourseQuestions(course, serverQuestions) {
-      const target = COURSE_TARGETS[course] || 50;
-      const seen = new Set();
-      const uniqueList = [];
-      const pushUnique = (item, idx, isServer) => {
-        const key = String(item?.q || "").trim().toLowerCase();
-        if (!key || seen.has(key)) return;
-        seen.add(key);
-        uniqueList.push(isServer ? item : shuffleQuestionOptions(item, idx));
-      };
-      if (Array.isArray(serverQuestions)) serverQuestions.forEach((item, i) => pushUnique(item, i, true));
-      shuffleArray(COURSE_BASE_BANK[course] || []).forEach((item, i) => { if (uniqueList.length < target) pushUnique(item, i, false); });
-      return shuffleArray(uniqueList).slice(0, Math.min(target, uniqueList.length));
-    }
-
-    function startTimer(expiresAt) {
-      clearInterval(timerInterval);
-      const badge = document.getElementById("timerBadge");
-      const tick = () => {
-        const leftMs = Math.max(0, expiresAt - Date.now());
-        const totalSec = Math.floor(leftMs / 1000);
-        badge.textContent = `⏱ બાકી સમય: ${String(Math.floor(totalSec / 60)).padStart(2, "0")}:${String(totalSec % 60).padStart(2, "0")}`;
-        if (leftMs <= 0) { clearInterval(timerInterval); submitExam(true); }
-      };
-      tick();
-      timerInterval = setInterval(tick, 1000);
-    }
-
-    function populateJumpDropdown(total) {
-      const sel = document.getElementById("jumpQSelect");
-      sel.innerHTML = "";
-      for (let i = 0; i < total; i++) {
-        const opt = document.createElement("option");
-        opt.value = String(i);
-        opt.textContent = `પ્રશ્ન ${i + 1}`;
-        sel.appendChild(opt);
-      }
-    }
-
-    function updateAnsweredCounter() {
-      const total = examSession?.questions?.length || 0;
-      document.getElementById("answeredCountLabel").textContent = `જવાબ આપેલ: ${Object.keys(answersByQid).length} / ${total}`;
-    }
-
-    function renderSingleQuestion() {
-      const qs = examSession?.questions || [];
-      const total = qs.length;
-      if (!total) return;
-      currentQIndex = Math.max(0, Math.min(currentQIndex, total - 1));
-      const item = qs[currentQIndex];
-      const chosen = answersByQid[item.qid];
-      document.getElementById("qCounterLabel").textContent = `પ્રશ્ન ${currentQIndex + 1} / ${total}`;
-      document.getElementById("jumpQSelect").value = String(currentQIndex);
-      updateAnsweredCounter();
-      const box = document.getElementById("singleQuestionBox");
-      box.innerHTML = `<div class="q-title">પ્રશ્ન ${currentQIndex + 1}. ${escapeHtml(item.q)}</div>`;
-      (item.options || []).forEach((optText, optIdx) => {
-        const lbl = document.createElement("label");
-        lbl.className = `opt ${chosen === optIdx ? "selected" : ""}`;
-        const radio = document.createElement("input");
-        radio.type = "radio"; radio.name = `q_${item.qid}`; radio.value = String(optIdx); radio.checked = chosen === optIdx;
-        radio.addEventListener("change", () => { answersByQid[item.qid] = optIdx; renderSingleQuestion(); });
-        lbl.appendChild(radio); lbl.appendChild(document.createTextNode(optText)); box.appendChild(lbl);
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll("section[id^='tab-']").forEach(sec => sec.classList.add("hidden"));
+        document.getElementById("tab-" + target).classList.remove("hidden");
       });
-      document.getElementById("prevQBtn").disabled = currentQIndex === 0;
-      document.getElementById("nextQBtn").disabled = currentQIndex >= total - 1;
-    }
+    });
 
-    document.getElementById("prevQBtn").addEventListener("click", () => { currentQIndex -= 1; renderSingleQuestion(); });
-    document.getElementById("nextQBtn").addEventListener("click", () => { currentQIndex += 1; renderSingleQuestion(); });
-    document.getElementById("jumpQSelect").addEventListener("change", (e) => { currentQIndex = Number(e.target.value) || 0; renderSingleQuestion(); });
+    // Register
+    document.getElementById("btnRegister").addEventListener("click", async () => {
+      const name = document.getElementById("regName").value.trim();
+      const branch = document.getElementById("regBranch").value;
+      const course = document.getElementById("regCourse").value;
+      const phone = document.getElementById("regPhone").value.trim();
+      if (!name || phone.length < 10) {
+        document.getElementById("regMsg").innerHTML = `<div class="notice err">નામ અને 10 અંકનો મોબાઈલ નંબર નાખો.</div>`;
+        return;
+      }
+      const roll = `${branch}-${Math.floor(100 + Math.random() * 899)}`;
+      if (firebaseReady) {
+        await db.collection("students").doc(roll).set({ name, branch, course, phone, createdAt: Date.now() });
+      }
+      document.getElementById("regMsg").innerHTML = `<div class="notice ok">રજિસ્ટ્રેશન સફળ! તમારો રોલ નંબર: <strong>${roll}</strong></div>`;
+      document.getElementById("payRoll").value = roll;
+      document.getElementById("examRoll").value = roll;
+      document.getElementById("examCourse").value = course;
+    });
 
-    document.getElementById("startExamBtn").addEventListener("click", async () => {
-      const startBtn = document.getElementById("startExamBtn");
-      const course = document.getElementById("examCourse").value;
+    // Submit UTR (NO auto-unlock!)
+    document.getElementById("btnSubmitUtr").addEventListener("click", async () => {
+      const roll = document.getElementById("payRoll").value.trim().toUpperCase();
+      const course = document.getElementById("payCourse").value;
+      const utr = document.getElementById("payUtr").value.trim();
+      const msg = document.getElementById("payMsg");
+
+      if (!roll || !/^\d{12}$/.test(utr)) {
+        msg.innerHTML = `<div class="notice err">સાચો રોલ નંબર અને 12 અંકનો UTR નંબર નાખો.</div>`;
+        return;
+      }
+
+      const localMap = getLocalPayments();
+      const duplicateLocal = Object.values(localMap).some(p => p.utr === utr && p.roll !== roll);
+      if (duplicateLocal) {
+        msg.innerHTML = `<div class="notice err">આ UTR નંબર પહેલાંથી બીજા રોલ માટે વપરાયેલો છે.</div>`;
+        return;
+      }
+
+      const record = { roll, course, utr, status: "pending", updatedAt: Date.now() };
+      localMap[roll] = record;
+      setLocalPayments(localMap);
+
+      if (firebaseReady) {
+        const dupSnap = await db.collection("payments").where("utr", "==", utr).get();
+        const usedByOther = dupSnap.docs.some(d => d.data().roll !== roll);
+        if (usedByOther) {
+          msg.innerHTML = `<div class="notice err">Firestore માં આ UTR પહેલાંથી નોંધાયેલો છે.</div>`;
+          return;
+        }
+        await db.collection("payments").doc(roll).set(record, { merge: true });
+      }
+
+      msg.innerHTML = `<div class="notice warn">UTR સબમિટ થયો (<strong>pending</strong>). એડમિન પેમેન્ટ કન્ફર્મ કરે પછી જ પરીક્ષા શરૂ થશે.</div>`;
+    });
+
+    // Start Exam ONLY if payment status === "approved"
+    document.getElementById("btnStartExam").addEventListener("click", async () => {
       const roll = document.getElementById("examRoll").value.trim().toUpperCase();
-      const pin = document.getElementById("examPin").value.trim();
-      if (!roll) return setMsg("loginMsg", "કૃપા કરીને રોલ નંબર નાખો (દા.ત. KWT-101).", "err");
-      if (pin.length !== 4) return setMsg("loginMsg", "કૃપા કરીને ૪ અંકનો PIN નાખો.", "err");
-      if (activeReg && activeReg.roll === roll && activeReg.examPin && pin !== activeReg.examPin) {
-        return setMsg("loginMsg", "ખોટો PIN છે. WhatsApp પર મોકલેલ ૪ અંકનો PIN ચકાસો.", "err");
+      const course = document.getElementById("examCourse").value;
+      const count = parseInt(document.getElementById("examCount").value, 10);
+      const statusBox = document.getElementById("examStatus");
+      const area = document.getElementById("examArea");
+      area.classList.add("hidden");
+
+      if (!roll) {
+        statusBox.innerHTML = `<div class="notice err">રોલ નંબર દાખલ કરો.</div>`;
+        return;
       }
 
-      startBtn.disabled = true;
-      setMsg("loginMsg", "રેન્ડમ પ્રશ્નો સાથે પરીક્ષા તૈયાર થઈ રહી છે...");
-      try {
-        let serverData = null;
-        if (startPaidExamFn) {
-          try { const res = await callWithTimeout(startPaidExamFn({ course, roll, pin }), 4500); serverData = res?.data || null; } catch (_) {}
-        }
-        const mins = course === "BASIC" ? 30 : 60;
-        const branchLabel = roll.startsWith("BDL") ? "બોડેલી શાખા" : "કવાંટ શાખા";
-        examSession = serverData || {
-          docId: `local_${roll}_${Date.now()}`, attemptToken: "local_token", roll, course,
-          courseLabel: COURSE_NAMES_GU[course] || course, name: activeReg?.name || "વિદ્યાર્થી",
-          branch: branchLabel, expiresAt: Date.now() + mins * 60 * 1000, questions: [], isOffline: true
-        };
-        answersByQid = {}; currentQIndex = 0;
-        examSession.questions = buildCourseQuestions(course, examSession.questions);
-        document.getElementById("loginBox").classList.add("hidden");
-        document.getElementById("resultSection").classList.add("hidden");
-        document.getElementById("examRunner").classList.remove("hidden");
-        const runnerPhoto = document.getElementById("runnerPhoto");
-        if (activeReg?.photoDataUrl) { runnerPhoto.src = activeReg.photoDataUrl; runnerPhoto.classList.remove("hidden"); }
-        else { runnerPhoto.classList.add("hidden"); }
-        document.getElementById("runnerTitle").textContent = `${COURSE_NAMES_GU[course] || course} — ${roll}`;
-        document.getElementById("runnerMeta").textContent = `વિદ્યાર્થી: ${examSession.name || activeReg?.name || "-"} | ${examSession.branch || branchLabel} | કુલ પ્રશ્નો: ${examSession.questions.length}`;
-        populateJumpDropdown(examSession.questions.length);
-        renderSingleQuestion();
-        startTimer(examSession.expiresAt || (Date.now() + mins * 60 * 1000));
-        setMsg("loginMsg", "");
-      } finally { startBtn.disabled = false; }
+      let payment = getLocalPayments()[roll] || null;
+      if (firebaseReady) {
+        const doc = await db.collection("payments").doc(roll).get();
+        if (doc.exists) payment = doc.data();
+      }
+
+      if (!payment || payment.status !== "approved") {
+        statusBox.innerHTML = `<div class="notice err">પેમેન્ટ કન્ફર્મ થયું નથી (સ્થિતિ: <strong>${payment ? payment.status : "not submitted"}</strong>). એડમિન મંજૂરી પછી જ પરીક્ષા શરૂ થશે.</div>`;
+        return;
+      }
+
+      // Select questions strictly from selected course & avoid repeats
+      const bank = COURSE_QUESTION_BANK[course] || [];
+      const seenMap = getSeenMap();
+      const key = `${roll}_${course}`;
+      let seenIds = seenMap[key] || [];
+
+      let available = bank.filter(q => !seenIds.includes(q.id));
+      if (available.length < count) {
+        // બધા પ્રશ્નો પૂરા થયા હોય ત્યારે જ reset
+        seenIds = [];
+        available = bank.slice();
+      }
+
+      const selected = fisherYatesShuffle(available).slice(0, count);
+      seenMap[key] = Array.from(new Set([...seenIds, ...selected.map(q => q.id)]));
+      setSeenMap(seenMap);
+
+      statusBox.innerHTML = `<div class="notice ok">પેમેન્ટ મંજૂર (${payment.utr}). કોર્સ: <strong>${course}</strong> — ${selected.length} પ્રશ્નો તૈયાર છે.</div>`;
+      renderExam(roll, course, selected);
     });
 
-    function getGrade(pct) {
-      if (pct >= 85) return "A+ (ઉત્તમ)";
-      if (pct >= 70) return "A (ખૂબ સારું)";
-      if (pct >= 50) return "B (પાસ)";
-      return "C (પુનરાવર્તન જરૂરી)";
-    }
-
-    function buildPrintableResultHtml(meta) {
-      const stampText = meta.isPass ? "PASS • ઉત્તીર્ણ" : "NEEDS IMPROVEMENT";
-      return `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><title>Result - ${escapeHtml(meta.roll)}</title></head><body style="font-family:sans-serif;padding:24px;">
-        <h2>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h2>
-        <p><strong>${stampText}</strong> | નામ: ${escapeHtml(meta.name)} | Roll: ${escapeHtml(meta.roll)} | કોર્સ: ${escapeHtml(meta.courseLabel)}</p>
-        <p>ગુણ: ${meta.score}/${meta.total} (${meta.pct}%) | ગ્રેડ: ${escapeHtml(meta.grade)}</p>
-      </body></html>`;
-    }
-
-    function setupLocalDownloadAndPreview(meta) {
-      const blob = new Blob([buildPrintableResultHtml(meta)], { type: "text/html;charset=utf-8" });
-      if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
-      currentPdfUrl = URL.createObjectURL(blob);
-      const dlBtn = document.getElementById("pdfDownloadBtn");
-      dlBtn.href = currentPdfUrl; dlBtn.download = `Result_${meta.roll}.html`;
-      dlBtn.style.opacity = "1"; dlBtn.style.pointerEvents = "auto";
-      document.getElementById("pdfPreviewBtn").disabled = false;
-    }
-
-    async function submitExam(isAuto = false) {
-      if (!examSession) return;
-      const btn = document.getElementById("submitExamBtn");
-      btn.disabled = true; clearInterval(timerInterval);
-      setMsg("examMsg", isAuto ? "સમય પૂરો થયો — ઓટો સબમિટ..." : "પરિણામ તૈયાર થઈ રહ્યું છે...");
-      try {
-        let resultData = null;
-        if (!examSession.isOffline && submitPaidExamFn) {
-          try { const res = await callWithTimeout(submitPaidExamFn({ docId: examSession.docId, attemptToken: examSession.attemptToken, answersByQid }), 4500); resultData = res?.data || null; } catch (_) {}
-        }
-        if (!resultData) {
-          const qs = examSession.questions || [];
-          let score = 0;
-          qs.forEach((q) => { if (answersByQid[q.qid] !== undefined && answersByQid[q.qid] === (q.correctIdx ?? 0)) score += 1; });
-          const total = qs.length || 1;
-          resultData = { docId: examSession.docId, resultToken: "local", score, total, pct: Math.round((score / total) * 100), isOffline: true };
-        }
-        lastSubmitted = { docId: resultData.docId, resultToken: resultData.resultToken };
-        document.getElementById("examRunner").classList.add("hidden");
-        document.getElementById("resultSection").classList.remove("hidden");
-        const isPass = resultData.pct >= 50;
-        const todayStr = new Date().toLocaleDateString("gu-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
-        lastResultMeta = {
-          name: examSession.name || activeReg?.name || "-", roll: examSession.roll || "-",
-          courseLabel: COURSE_NAMES_GU[examSession.course] || examSession.courseLabel || "-",
-          branch: examSession.branch || "-", dateStr: todayStr, grade: getGrade(resultData.pct),
-          score: resultData.score, total: resultData.total, pct: resultData.pct,
-          answered: Object.keys(answersByQid).length, isPass
-        };
-        await saveStudentFirestore(lastResultMeta.roll, {
-          name: lastResultMeta.name, course: examSession.course, branch: examSession.branch,
-          status: isPass ? "PASS" : "FAIL", score: lastResultMeta.score, total: lastResultMeta.total,
-          pct: lastResultMeta.pct, grade: lastResultMeta.grade, completedAt: serverTimestamp()
+    function renderExam(roll, course, questions) {
+      const area = document.getElementById("examArea");
+      area.classList.remove("hidden");
+      let html = "";
+      questions.forEach((item, idx) => {
+        html += `<div class="card"><strong>પ્રશ્ન ${idx + 1}: ${item.q}</strong>`;
+        item.opts.forEach((opt, oIdx) => {
+          html += `<label class="q-option"><input type="radio" name="q_${idx}" value="${oIdx}" /> ${opt}</label>`;
         });
-        document.getElementById("resultSummary").innerHTML = `
-          <div class="cert-card">
-            <div class="cert-header">
-              <div class="cert-title-wrap">
-                <div class="cert-trust">ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત</div>
-                <div class="cert-org">ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</div>
-              </div>
-              <span class="${isPass ? "stamp-pass" : "stamp-fail"}">${isPass ? "PASS • ઉત્તીર્ણ" : "NEEDS IMPROVEMENT"}</span>
-            </div>
-            <div class="cert-stats">
-              <div class="stat-pill"><div class="num">${lastResultMeta.name}</div><div class="lbl">વિદ્યાર્થી (${escapeHtml(lastResultMeta.roll)})</div></div>
-              <div class="stat-pill"><div class="num">${lastResultMeta.score} / ${lastResultMeta.total}</div><div class="lbl">મેળવેલ ગુણ</div></div>
-              <div class="stat-pill"><div class="num">${lastResultMeta.pct}%</div><div class="lbl">ટકાવારી (${escapeHtml(lastResultMeta.grade)})</div></div>
-            </div>
-          </div>`;
-        setupLocalDownloadAndPreview(lastResultMeta);
-        document.getElementById("resendWaBtn").disabled = false;
-        if (!resultData.isOffline && getResultPdfUrlFn) fetchResultPdfWithRetry(lastSubmitted.docId, lastSubmitted.resultToken);
-      } finally { btn.disabled = false; }
-    }
-
-    document.getElementById("submitExamBtn").addEventListener("click", () => submitExam(false));
-    document.getElementById("printResultBtn").addEventListener("click", () => window.print());
-
-    async function fetchResultPdfWithRetry(docId, resultToken, maxTries = 4) {
-      const statusEl = document.getElementById("pdfStatusText");
-      for (let i = 0; i < maxTries; i++) {
-        try {
-          const res = await callWithTimeout(getResultPdfUrlFn({ docId, attemptToken: resultToken }), 3500);
-          if (res?.data?.ready && res?.data?.url) {
-            currentPdfUrl = res.data.url;
-            statusEl.textContent = "✅ PDF રિઝલ્ટ તૈયાર છે.";
-            const dlBtn = document.getElementById("pdfDownloadBtn");
-            dlBtn.href = res.data.url; dlBtn.download = res.data.fileName || "result.pdf";
-            return;
-          }
-        } catch (_) {}
-        await new Promise((r) => setTimeout(r, 1200));
-      }
-      statusEl.textContent = "✅ લોકલ પ્રિવ્યૂ / ડાઉનલોડ / પ્રિન્ટ / WhatsApp બટનો તૈયાર છે.";
-    }
-
-    document.getElementById("pdfPreviewBtn").addEventListener("click", () => {
-      const frame = document.getElementById("pdfFrame");
-      if (!currentPdfUrl) return;
-      frame.src = currentPdfUrl; frame.classList.toggle("hidden");
-    });
-
-    document.getElementById("resendWaBtn").addEventListener("click", async () => {
-      if (!lastResultMeta) return;
-      const text = `ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ\nનામ: ${lastResultMeta.name}\nRoll: ${lastResultMeta.roll}\nગુણ: ${lastResultMeta.score}/${lastResultMeta.total} (${lastResultMeta.pct}%)`;
-      if (lastSubmitted && !examSession?.isOffline && resendResultWhatsAppFn) {
-        try { await callWithTimeout(resendResultWhatsAppFn(lastSubmitted), 4000); setMsg("waStatusMsg", "✅ WhatsApp પર PDF મોકલાઈ ગઈ છે.", "ok"); return; } catch (_) {}
-      }
-      const phone = activeReg?.mobile ? `91${activeReg.mobile}` : "";
-      window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-      setMsg("waStatusMsg", "✅ WhatsApp શેર વિન્ડો ખુલી ગઈ છે.", "ok");
-    });
-
-    function formatDateGu(ts) {
-      const d = ts?.toDate ? ts.toDate() : (ts ? new Date(ts) : null);
-      if (!d || Number.isNaN(d.getTime())) return "-";
-      return d.toLocaleDateString("gu-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
-    }
-
-    function renderAdminStudentsTable() {
-      const tbody = document.getElementById("adminStudentsTbody");
-      const branchFilter = document.getElementById("filterBranch").value;
-      const statusFilter = document.getElementById("filterStatus").value;
-      const filtered = adminRowsCache.filter((r) => {
-        const bOk = branchFilter === "ALL" || r.branch === branchFilter || String(r.roll || "").startsWith(branchFilter);
-        const sOk = statusFilter === "ALL" || r.status === statusFilter;
-        return bOk && sOk;
+        html += `</div>`;
       });
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;color:var(--muted);">કોઈ રેકોર્ડ મળ્યો નથી.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = filtered.map((r) => {
-        const scoreText = (r.score !== undefined && r.total) ? `${r.score}/${r.total} (${r.pct ?? 0}%)` : "-";
-        const dateText = formatDateGu(r.completedAt || r.paidAt || r.registeredAt || r.updatedAt);
-        return `
-          <tr>
-            <td style="padding:8px;border:1px solid var(--border);font-weight:700;">${escapeHtml(r.roll || "-")}</td>
-            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(r.name || "-")}</td>
-            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(r.course || "-")}</td>
-            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(r.utr || "-")}</td>
-            <td style="padding:8px;border:1px solid var(--border);font-weight:700;">${escapeHtml(r.status || "PENDING_PAY")}</td>
-            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(scoreText)}</td>
-            <td style="padding:8px;border:1px solid var(--border);">${escapeHtml(dateText)}</td>
-          </tr>`;
-      }).join("");
-    }
+      html += `<button class="btn ok" id="btnSubmitExam">પરીક્ષા સબમિટ કરો</button><div id="examResult"></div>`;
+      area.innerHTML = html;
 
-    async function loadAdminStudentsTable() {
-      const tbody = document.getElementById("adminStudentsTbody");
-      if (!db) {
-        tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;color:var(--err);">Firebase Config / Firestore સેટ નથી.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;">લોડ થઈ રહ્યું છે...</td></tr>`;
-      try {
-        const snap = await getDocs(query(collection(db, "students"), orderBy("updatedAt", "desc")));
-        adminRowsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderAdminStudentsTable();
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7" style="padding:12px;text-align:center;color:var(--err);">${escapeHtml(err?.message || "ડેટા વાંચવામાં ભૂલ.")}</td></tr>`;
-      }
-    }
-
-    document.getElementById("refreshStudentsBtn").addEventListener("click", loadAdminStudentsTable);
-    document.getElementById("filterBranch").addEventListener("change", renderAdminStudentsTable);
-    document.getElementById("filterStatus").addEventListener("change", renderAdminStudentsTable);
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      if (!adminRowsCache.length) return;
-      const headers = ["Roll", "Name", "Mobile", "Branch", "Course", "UTR", "Status", "Score", "Total", "Pct"];
-      const lines = [
-        headers.join(","),
-        ...adminRowsCache.map((r) => [r.roll, r.name, r.mobile, r.branch, r.course, r.utr, r.status, r.score ?? "", r.total ?? "", r.pct ?? ""].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
-      ];
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = `Khodiyar_Students_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click(); URL.revokeObjectURL(url);
-    });
-
-    if (auth) {
-      onAuthStateChanged(auth, (user) => {
-        document.getElementById("adminLogoutBtn").classList.toggle("hidden", !user);
-        if (user) { setMsg("adminAuthMsg", `લોગિન થયેલ: ${user.email}`, "ok"); loadAdminStudentsTable(); }
+      document.getElementById("btnSubmitExam").addEventListener("click", () => {
+        let score = 0;
+        questions.forEach((item, idx) => {
+          const picked = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (picked && parseInt(picked.value, 10) === item.ans) score++;
+        });
+        document.getElementById("examResult").innerHTML =
+          `<div class="notice ok">રોલ <strong>${roll}</strong> (${course}) — તમારો સ્કોર: <strong>${score} / ${questions.length}</strong></div>`;
       });
     }
 
-    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
-      if (!auth) return setMsg("adminAuthMsg", "Firebase Config હજુ સેટ કરેલ નથી.", "warn");
-      try { await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value); }
-      catch (err) { setMsg("adminAuthMsg", err?.message || "લોગિન નિષ્ફળ.", "err"); }
-    });
-
-    document.getElementById("adminLogoutBtn").addEventListener("click", () => auth && signOut(auth));
-
-    document.getElementById("unlockBtn").addEventListener("click", async () => {
-      const roll = document.getElementById("unlockRoll").value.trim().toUpperCase();
-      if (!roll) return setMsg("unlockMsg", "રોલ નંબર નાખો.", "err");
-      setMsg("unlockMsg", "અનલોક થઈ રહ્યું છે...");
-      let archiveId = "None";
-      if (adminUnlockAttemptFn) {
+    // Admin Login & Payment Approval
+    document.getElementById("btnAdminLogin").addEventListener("click", async () => {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      if (firebaseReady) {
         try {
-          const res = await callWithTimeout(adminUnlockAttemptFn({
-            course: document.getElementById("unlockCourse").value, roll,
-            reason: document.getElementById("unlockReason").value.trim() || "Manual admin unlock"
-          }), 4500);
-          archiveId = res?.data?.archiveId || "None";
-        } catch (_) {}
-      }
-      const ok = await saveStudentFirestore(roll, { paid: true, status: "PAID_PENDING_EXAM" });
-      if (ok) {
-        setMsg("unlockMsg", `✅ અનલોક થયું! Archive ID: ${archiveId}`, "ok");
-        loadAdminStudentsTable();
+          await auth.signInWithEmailAndPassword(email, pass);
+        } catch (e) {
+          alert("Firebase Login Error: " + e.message);
+          return;
+        }
       } else {
-        setMsg("unlockMsg", "Firebase Config/Login ચકાસો — Firestore અપડેટ થયું નથી.", "warn");
+        if (pass.length < 4) {
+          alert("ટેસ્ટ માટે ઓછામાં ઓછો 4 અક્ષરનો પાસવર્ડ નાખો.");
+          return;
+        }
       }
+      document.getElementById("adminLoginBox").classList.add("hidden");
+      document.getElementById("adminPanel").classList.remove("hidden");
+      loadAdminPayments();
     });
+
+    document.getElementById("btnRefreshAdmin").addEventListener("click", loadAdminPayments);
+
+    async function loadAdminPayments() {
+      const tbody = document.getElementById("adminPaymentsBody");
+      let rows = Object.values(getLocalPayments());
+
+      if (firebaseReady) {
+        const snap = await db.collection("payments").get();
+        rows = snap.docs.map(d => d.data());
+      }
+
+      tbody.innerHTML = "";
+      rows.forEach(r => {
+        const tr = document.createElement("tr");
+        const badgeClass = r.status === "approved" ? "ok" : "warn";
+        tr.innerHTML = `
+          <td>${r.roll}</td>
+          <td>${r.course}</td>
+          <td>${r.utr}</td>
+          <td><span class="badge ${badgeClass}">${r.status}</span></td>
+          <td>
+            <button class="btn ok" onclick="approvePayment('${r.roll}')">Approve</button>
+            <button class="btn warn" onclick="rejectPayment('${r.roll}')">Reject</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.approvePayment = async function(roll) {
+      const map = getLocalPayments();
+      if (map[roll]) { map[roll].status = "approved"; setLocalPayments(map); }
+      if (firebaseReady) await db.collection("payments").doc(roll).set({ status: "approved" }, { merge: true });
+      loadAdminPayments();
+    };
+
+    window.rejectPayment = async function(roll) {
+      const map = getLocalPayments();
+      if (map[roll]) { map[roll].status = "rejected"; setLocalPayments(map); }
+      if (firebaseReady) await db.collection("payments").doc(roll).set({ status: "rejected" }, { merge: true });
+      loadAdminPayments();
+    };
   </script>
 </body>
 </html>
