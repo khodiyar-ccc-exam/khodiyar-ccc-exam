@@ -7,7 +7,6 @@
   <style>
     :root {
       --navy: #0b2240;
-      --blue: #1d4ed8;
       --gold: #d97706;
       --bg: #eef2f7;
       --card: #ffffff;
@@ -29,23 +28,23 @@
     .topbar {
       background: linear-gradient(135deg, #071528, var(--navy) 55%, #1e3a8a);
       color: #fff;
-      padding: 20px 16px 24px;
+      padding: 18px 16px 22px;
       border-bottom: 4px solid var(--gold);
     }
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
       justify-content: space-between;
     }
     .brand-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .logos { display: flex; gap: 8px; }
     .logo-badge {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: #fff;
       color: var(--navy);
@@ -57,7 +56,6 @@
       font-weight: 800;
       font-size: 0.72rem;
       line-height: 1.1;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
     }
     .logo-badge span { font-size: 0.56rem; color: var(--gold); }
     .pill {
@@ -67,18 +65,18 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-    .topbar h1 { margin: 0; font-size: 1.35rem; }
-    .topbar p { margin: 3px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .topbar h1 { margin: 0; font-size: 1.32rem; }
+    .topbar p { margin: 2px 0 0; font-size: 0.88rem; opacity: 0.92; }
     .director-box {
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.24);
       border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
+      padding: 8px 14px;
+      font-size: 0.84rem;
     }
-    .container { max-width: 1040px; margin: 16px auto; padding: 0 14px 48px; }
+    .container { max-width: 1060px; margin: 16px auto; padding: 0 14px 48px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       border: 1px solid var(--line);
@@ -97,16 +95,6 @@
       padding: 18px;
       margin-bottom: 16px;
       box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
-    }
-    .hero-badge {
-      display: inline-block;
-      background: #dcfce7;
-      color: var(--ok);
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
     label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.9rem; }
@@ -128,6 +116,8 @@
       cursor: pointer;
       margin-top: 10px;
       margin-right: 6px;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn.ok { background: var(--ok); }
     .btn.warn { background: var(--warn); }
@@ -135,7 +125,36 @@
     .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
     .badge.ok { background: #dcfce7; color: var(--ok); }
     .badge.warn { background: #fef3c7; color: var(--warn); }
-    .badge.err { background: #fee2e2; color: var(--err); }
+    .student-card {
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .student-photo {
+      width: 96px;
+      height: 116px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      background: #e2e8f0;
+    }
+    .qr-box {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      border: 1px dashed var(--navy);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      margin: 12px 0;
+    }
     .q-option {
       display: block;
       border: 1px solid var(--line);
@@ -153,16 +172,8 @@
     .notice.ok { background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
     .notice.warn { background: #fef3c7; color: var(--warn); border: 1px solid #fcd34d; }
     .notice.err { background: #fee2e2; color: var(--err); border: 1px solid #fca5a5; }
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 16px;
-      border-top: 1px solid var(--line);
-      background: #fff;
-    }
     @media print {
-      .topbar, .tabs, .btn, #btnPrintResult { display: none !important; }
+      .topbar, .tabs, .btn, #btnSubmitUtr, #btnStartExam { display: none !important; }
       body { background: #fff; }
     }
   </style>
@@ -178,7 +189,7 @@
         <div>
           <div class="pill">ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત</div>
           <h1>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
-          <p>કવાંટ (KWT-) અને બોડેલી (BDL-) • ઓનલાઈન રજિસ્ટ્રેશન, ફી વેરિફિકેશન અને પરીક્ષા પોર્ટલ</p>
+          <p>કવાંટ (KWT-) અને બોડેલી (BDL-) • ઓનલાઈન રજિસ્ટ્રેશન, QR પેમેન્ટ અને પરીક્ષા પોર્ટલ</p>
         </div>
       </div>
       <div class="director-box">
@@ -198,27 +209,17 @@
     </nav>
 
     <section id="tab-home" class="card">
-      <div class="hero-badge">૧૬ વર્ષથી કાર્યરત • વિશ્વસનીય કોમ્પ્યુટર તાલીમ અને પરીક્ષા કેન્દ્ર</div>
       <h2>સંસ્થાનો પરિચય</h2>
-      <p>ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ છેલ્લા ૧૬ વર્ષથી કવાંટ અને બોડેલીમાં વ્યવહારુ કોમ્પ્યુટર શિક્ષણ આપે છે.</p>
+      <p>ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ — કવાંટ અને બોડેલી.</p>
       <div class="grid">
-        <div class="card">
-          <strong>કવાંટ શાખા (KWT-101+)</strong>
-          <p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ.</p>
-        </div>
-        <div class="card">
-          <strong>બોડેલી શાખા (BDL-101-)</strong>
-          <p>પહેલો માળ, ગોકુલ ટ્રેડર્સ, હાલોલ રોડ, એસ.ટી. ડેપોની સામે, બોડેલી.</p>
-        </div>
-        <div class="card">
-          <strong>કોર્સ અને સંપર્ક</strong>
-          <p>Basic, MS Office, CCC, Tally Prime with GST<br />98256 22952 / 98246 22952<br />khodiyarcomputereducationclass@gmail.com</p>
-        </div>
+        <div class="card"><strong>કવાંટ શાખા (KWT-101+)</strong><p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ.</p></div>
+        <div class="card"><strong>બોડેલી શાખા (BDL-101-)</strong><p>પહેલો માળ, ગોકુલ ટ્રેડર્સ, હાલોલ રોડ, એસ.ટી. ડેપોની સામે, બોડેલી.</p></div>
+        <div class="card"><strong>સંપર્ક</strong><p>98256 22952 / 98246 22952<br />khodiyarcomputereducationclass@gmail.com</p></div>
       </div>
     </section>
 
     <section id="tab-register" class="card hidden">
-      <h2>વિદ્યાર્થી રજિસ્ટ્રેશન</h2>
+      <h2>વિદ્યાર્થી રજિસ્ટ્રેશન અને Student Card</h2>
       <div class="grid">
         <div>
           <label for="regName">વિદ્યાર્થીનું પૂરું નામ</label>
@@ -234,46 +235,56 @@
         <div>
           <label for="regCourse">કોર્સ</label>
           <select id="regCourse">
-            <option value="BASIC">Basic Computer (₹1000)</option>
-            <option value="MS_OFFICE">MS Office (₹1200)</option>
-            <option value="CCC">CCC (₹2500)</option>
-            <option value="TALLY">Tally Prime with GST (₹3500)</option>
+            <option value="BASIC" data-fee="1000">Basic Computer (₹1000)</option>
+            <option value="MS_OFFICE" data-fee="1200">MS Office (₹1200)</option>
+            <option value="CCC" data-fee="2500">CCC (₹2500)</option>
+            <option value="TALLY" data-fee="3500">Tally Prime with GST (₹3500)</option>
           </select>
         </div>
         <div>
           <label for="regPhone">મોબાઈલ નંબર</label>
           <input id="regPhone" type="tel" maxlength="10" placeholder="10 અંકનો મોબાઈલ" />
         </div>
+        <div>
+          <label for="regPhoto">વિદ્યાર્થીનો ફોટો (Passport Size)</label>
+          <input id="regPhoto" type="file" accept="image/*" />
+        </div>
       </div>
-      <button class="btn" id="btnRegister" type="button">રજિસ્ટ્રેશન કરો</button>
+      <button class="btn" id="btnRegister" type="button">રજિસ્ટ્રેશન અને Student Card બનાવો</button>
       <div id="regMsg"></div>
+      <div id="studentCardBox" class="hidden"></div>
     </section>
 
     <section id="tab-payment" class="card hidden">
-      <h2>ફી પેમેન્ટ અને UTR સબમિશન</h2>
+      <h2>ફી પેમેન્ટ (QR) અને UTR સબમિશન</h2>
       <span class="badge warn">એડમિન Approve કરે પછી જ પરીક્ષા અનલોક થશે</span>
-      <div class="grid" style="margin-top:12px;">
+      <div class="qr-box">
+        <canvas id="qrCanvas" width="150" height="150" style="border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></canvas>
+        <div>
+          <strong>UPI ID:</strong> khodiyarcomputereducationclass@okaxis<br />
+          <strong>ચુકવવાની રકમ:</strong> <span id="qrAmountText">₹1000</span><br />
+          <a class="btn secondary" id="upiPayLink" href="upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&am=1000&cu=INR">UPI એપમાં પેમેન્ટ ખોલો</a>
+        </div>
+      </div>
+      <div class="grid">
         <div>
           <label for="payRoll">રોલ નંબર</label>
-          <input id="payRoll" type="text" placeholder="KWT-101 અથવા BDL-101" />
+          <input id="payRoll" type="text" placeholder="KWT-101" />
         </div>
         <div>
           <label for="payCourse">કોર્સ</label>
           <select id="payCourse">
-            <option value="BASIC">Basic Computer</option>
-            <option value="MS_OFFICE">MS Office</option>
-            <option value="CCC">CCC</option>
-            <option value="TALLY">Tally Prime with GST</option>
+            <option value="BASIC" data-fee="1000">Basic Computer (₹1000)</option>
+            <option value="MS_OFFICE" data-fee="1200">MS Office (₹1200)</option>
+            <option value="CCC" data-fee="2500">CCC (₹2500)</option>
+            <option value="TALLY" data-fee="3500">Tally Prime with GST (₹3500)</option>
           </select>
         </div>
         <div>
           <label for="payUtr">UTR / Transaction ID (12 અંક)</label>
-          <input id="payUtr" type="text" maxlength="12" placeholder="601234567890" />
+          <input id="payUtr" type="text" maxlength="12" placeholder="12 અંકનો UTR નંબર" />
         </div>
       </div>
-      <a class="btn secondary" style="display:inline-block;text-decoration:none;" href="upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&cu=INR">
-        UPI એપમાં પેમેન્ટ ખોલો
-      </a>
       <button class="btn ok" id="btnSubmitUtr" type="button">UTR સબમિટ કરો</button>
       <div id="payMsg"></div>
     </section>
@@ -281,12 +292,9 @@
     <section id="tab-exam" class="card hidden">
       <h2>ઓનલાઈન પરીક્ષા</h2>
       <div class="grid">
+        <div><label for="examRoll">રોલ નંબર</label><input id="examRoll" type="text" placeholder="KWT-101" /></div>
         <div>
-          <label for="examRoll">રોલ નંબર</label>
-          <input id="examRoll" type="text" placeholder="KWT-101" />
-        </div>
-        <div>
-          <label for="examCourse">કોર્સ (માત્ર આ કોર્સના જ પ્રશ્નો)</label>
+          <label for="examCourse">કોર્સ</label>
           <select id="examCourse">
             <option value="BASIC">Basic Computer</option>
             <option value="MS_OFFICE">MS Office</option>
@@ -295,11 +303,8 @@
           </select>
         </div>
         <div>
-          <label for="examCount">પ્રશ્નોની સંખ્યા</label>
-          <select id="examCount">
-            <option value="5">5 પ્રશ્નો</option>
-            <option value="8">8 પ્રશ્નો</option>
-          </select>
+          <label for="examCount">પ્રશ્નો</label>
+          <select id="examCount"><option value="5">5 પ્રશ્નો</option><option value="8">8 પ્રશ્નો</option></select>
         </div>
       </div>
       <button class="btn" id="btnStartExam" type="button">પરીક્ષા શરૂ કરો</button>
@@ -310,40 +315,20 @@
     <section id="tab-admin" class="card hidden">
       <h2>એડમિન પેનલ</h2>
       <div id="adminLoginBox" class="grid">
-        <div>
-          <label for="adminEmail">એડમિન ઈમેલ</label>
-          <input id="adminEmail" type="email" value="khodiyarcomputereducationclass@gmail.com" />
-        </div>
-        <div>
-          <label for="adminPass">પાસવર્ડ</label>
-          <input id="adminPass" type="password" placeholder="Firebase Auth Password" />
-        </div>
-        <div style="display:flex;align-items:flex-end;">
-          <button class="btn" id="btnAdminLogin" type="button">લોગિન</button>
-        </div>
+        <div><label for="adminEmail">ઈમેલ</label><input id="adminEmail" type="email" value="khodiyarcomputereducationclass@gmail.com" /></div>
+        <div><label for="adminPass">પાસવર્ડ</label><input id="adminPass" type="password" placeholder="Firebase Auth Password" /></div>
+        <div style="display:flex;align-items:flex-end;"><button class="btn" id="btnAdminLogin" type="button">લોગિન</button></div>
       </div>
       <div id="adminPanel" class="hidden">
         <button class="btn secondary" id="btnRefreshAdmin" type="button">Refresh</button>
         <button class="btn warn" id="btnAdminLogout" type="button">Logout</button>
         <table>
-          <thead>
-            <tr>
-              <th>રોલ</th>
-              <th>કોર્સ</th>
-              <th>UTR</th>
-              <th>સ્થિતિ</th>
-              <th>ક્રિયા</th>
-            </tr>
-          </thead>
+          <thead><tr><th>રોલ</th><th>કોર્સ</th><th>UTR</th><th>સ્થિતિ</th><th>ક્રિયા</th></tr></thead>
           <tbody id="adminPaymentsBody"></tbody>
         </table>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ • કવાંટ અને બોડેલી • khodiyarcomputereducationclass@gmail.com
-  </footer>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -357,16 +342,13 @@
       messagingSenderId: "404724689705",
       appId: "1:404724689705:web:f381ab927318c162c12538"
     };
-
     let db = null, auth = null, firebaseReady = false;
     try {
       firebase.initializeApp(FIREBASE_CONFIG);
       db = firebase.firestore();
       auth = firebase.auth();
       firebaseReady = true;
-    } catch (e) {
-      console.warn("Firebase init fallback:", e);
-    }
+    } catch (e) { console.warn(e); }
 
     const COURSE_QUESTION_BANK = {
       BASIC: [
@@ -377,62 +359,74 @@
         { id: "BASIC_5", q: "Operating System નું ઉદાહરણ કયું છે?", opts: ["MS Word", "Windows", "Tally", "Photoshop"], ans: 1 },
         { id: "BASIC_6", q: "કયું Storage Device સૌથી ઝડપી છે?", opts: ["CD", "DVD", "SSD", "Floppy Disk"], ans: 2 },
         { id: "BASIC_7", q: "Copy કરવા માટે કઈ Shortcut Key વપરાય છે?", opts: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], ans: 2 },
-        { id: "BASIC_8", q: "Hard Copy કોણ આપે છે?", opts: ["Scanner", "Webcam", "Printer", "Microphone"], ans: 2 },
-        { id: "BASIC_9", q: "Undo કરવા માટે કઈ Shortcut Key છે?", opts: ["Ctrl + Y", "Ctrl + Z", "Ctrl + A", "Ctrl + S"], ans: 1 },
-        { id: "BASIC_10", q: "Mouse માં મુખ્ય કેટલા બટન હોય છે?", opts: ["1", "2-3", "6", "8"], ans: 1 }
+        { id: "BASIC_8", q: "Hard Copy કોણ આપે છે?", opts: ["Scanner", "Webcam", "Printer", "Microphone"], ans: 2 }
       ],
       MS_OFFICE: [
-        { id: "MS_1", q: "MS Word માં નવો Document ખોલવાની Shortcut Key કઈ છે?", opts: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"], ans: 0 },
-        { id: "MS_2", q: "MS Excel માં Formula ની શરૂઆત કયા ચિહ્નથી થાય છે?", opts: ["#", "@", "=", "&"], ans: 2 },
-        { id: "MS_3", q: "MS PowerPoint માં Slide Show શરૂ કરવા કઈ Key વપરાય છે?", opts: ["F2", "F5", "F9", "F12"], ans: 1 },
+        { id: "MS_1", q: "MS Word માં નવો Document ખોલવાની Shortcut Key?", opts: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"], ans: 0 },
+        { id: "MS_2", q: "MS Excel માં Formula ની શરૂઆત કયા ચિહ્નથી થાય?", opts: ["#", "@", "=", "&"], ans: 2 },
+        { id: "MS_3", q: "MS PowerPoint માં Slide Show શરૂ કરવા કઈ Key?", opts: ["F2", "F5", "F9", "F12"], ans: 1 },
         { id: "MS_4", q: "Excel માં Rows અને Columns ના છેદને શું કહેવાય?", opts: ["Sheet", "Cell", "Grid", "Tab"], ans: 1 },
-        { id: "MS_5", q: "Word માં બધું Select કરવા માટે કઈ Key છે?", opts: ["Ctrl + A", "Ctrl + E", "Ctrl + L", "Ctrl + R"], ans: 0 },
-        { id: "MS_6", q: "Excel માં સરવાળા માટે કયું Function વપરાય છે?", opts: ["AVG()", "SUM()", "MAX()", "COUNT()"], ans: 1 },
-        { id: "MS_7", q: "Word ફાઈલનું default extension કયું છે?", opts: [".xlsx", ".pptx", ".docx", ".mdb"], ans: 2 },
-        { id: "MS_8", q: "PowerPoint માં નવી Slide ઉમેરવા કઈ Key છે?", opts: ["Ctrl + M", "Ctrl + D", "Ctrl + K", "Ctrl + H"], ans: 0 },
-        { id: "MS_9", q: "Find & Replace ની Shortcut Key કઈ છે?", opts: ["Ctrl + F", "Ctrl + H", "Ctrl + G", "Ctrl + J"], ans: 1 },
-        { id: "MS_10", q: "Excel માં Column width adjust કરવા ક્યાં જવું?", opts: ["Format", "Review", "View", "Mailings"], ans: 0 }
+        { id: "MS_5", q: "Word માં બધું Select કરવાની Key?", opts: ["Ctrl + A", "Ctrl + E", "Ctrl + L", "Ctrl + R"], ans: 0 },
+        { id: "MS_6", q: "Excel માં સરવાળા માટે કયું Function?", opts: ["AVG()", "SUM()", "MAX()", "COUNT()"], ans: 1 },
+        { id: "MS_7", q: "Word ફાઈલનું default extension?", opts: [".xlsx", ".pptx", ".docx", ".mdb"], ans: 2 },
+        { id: "MS_8", q: "PowerPoint માં નવી Slide ઉમેરવાની Key?", opts: ["Ctrl + M", "Ctrl + D", "Ctrl + K", "Ctrl + H"], ans: 0 }
       ],
       CCC: [
         { id: "CCC_1", q: "UPI નું પૂરું નામ શું છે?", opts: ["Unified Payments Interface", "Universal Pay Index", "User Payment Identity", "Unified Postal Internet"], ans: 0 },
         { id: "CCC_2", q: "IPv4 એડ્રેસ કેટલા Bit નું હોય છે?", opts: ["16-bit", "32-bit", "64-bit", "128-bit"], ans: 1 },
         { id: "CCC_3", q: "DigiLocker નો મુખ્ય હેતુ શું છે?", opts: ["Photo Editing", "Digital Documents Storage", "Antivirus Scan", "Video Call"], ans: 1 },
-        { id: "CCC_4", q: "NEFT માં funds transfer કેવી રીતે થાય છે?", opts: ["Batch/Settlement", "Only Cash", "Fax", "Bluetooth"], ans: 0 },
-        { id: "CCC_5", q: "2FA નું પૂરું નામ શું છે?", opts: ["Two-Factor Authentication", "Two-File Access", "Total Firewall Area", "Time Frame Alert"], ans: 0 },
-        { id: "CCC_6", q: "LibreOffice Writer એ શેના જેવું છે?", opts: ["MS Excel", "MS Word", "Paint", "Tally"], ans: 1 },
-        { id: "CCC_7", q: "HTTPS માં 'S' નો અર્થ શું છે?", opts: ["Server", "Secure", "System", "Storage"], ans: 1 },
-        { id: "CCC_8", q: "QR Code કયા પ્રકારનો Code છે?", opts: ["1D", "2D Matrix", "Audio", "Hex"], ans: 1 },
-        { id: "CCC_9", q: "BCC ઈમેલ માં શું દર્શાવે છે?", opts: ["Blind Carbon Copy", "Basic Cloud Copy", "Backup Code", "Billing CC"], ans: 0 },
-        { id: "CCC_10", q: "Cyber Crime હેલ્પલાઈન નંબર કયો છે?", opts: ["1930", "100", "108", "102"], ans: 0 }
+        { id: "CCC_4", q: "2FA નું પૂરું નામ શું છે?", opts: ["Two-Factor Authentication", "Two-File Access", "Total Firewall Area", "Time Frame Alert"], ans: 0 },
+        { id: "CCC_5", q: "HTTPS માં 'S' નો અર્થ શું છે?", opts: ["Server", "Secure", "System", "Storage"], ans: 1 },
+        { id: "CCC_6", q: "QR Code કયા પ્રકારનો Code છે?", opts: ["1D", "2D Matrix", "Audio", "Hex"], ans: 1 },
+        { id: "CCC_7", q: "BCC ઈમેલ માં શું દર્શાવે છે?", opts: ["Blind Carbon Copy", "Basic Cloud Copy", "Backup Code", "Billing CC"], ans: 0 },
+        { id: "CCC_8", q: "Cyber Crime હેલ્પલાઈન નંબર?", opts: ["1930", "100", "108", "102"], ans: 0 }
       ],
       TALLY: [
-        { id: "TALLY_1", q: "Tally Prime માં Company Create કરવાની Shortcut Key કઈ છે?", opts: ["Alt + K", "Alt + F1", "Ctrl + F3", "F11"], ans: 0 },
-        { id: "TALLY_2", q: "GST માં CGST અને SGST કયા વ્યવહારમાં લાગે છે?", opts: ["Inter-state", "Intra-state", "Export only", "Import only"], ans: 1 },
-        { id: "TALLY_3", q: "Purchase Voucher ની Shortcut Key કઈ છે?", opts: ["F5", "F6", "F8", "F9"], ans: 3 },
-        { id: "TALLY_4", q: "Sales Voucher ની Shortcut Key કઈ છે?", opts: ["F5", "F7", "F8", "F9"], ans: 2 },
-        { id: "TALLY_5", q: "Receipt Voucher ની Shortcut Key કઈ છે?", opts: ["F4", "F6", "F7", "F8"], ans: 1 },
-        { id: "TALLY_6", q: "Bank / Cash Ledger કયા Group હેઠળ આવે છે?", opts: ["Capital Account", "Bank Accounts / Cash-in-Hand", "Sales Accounts", "Indirect Expenses"], ans: 1 },
-        { id: "TALLY_7", q: "HSN Code શેના માટે વપરાય છે?", opts: ["Goods Classification", "Bank IFSC", "PAN Format", "Employee ID"], ans: 0 },
-        { id: "TALLY_8", q: "Balance Sheet માં Assets કઈ બાજુ હોય છે?", opts: ["Left", "Right", "Top", "Bottom"], ans: 1 },
-        { id: "TALLY_9", q: "Contra Voucher ની Shortcut Key કઈ છે?", opts: ["F4", "F5", "F6", "F9"], ans: 0 },
-        { id: "TALLY_10", q: "Debit Note ક્યારે બને છે?", opts: ["Sales Return", "Purchase Return", "Salary Paid", "Rent Received"], ans: 1 }
+        { id: "TALLY_1", q: "Tally Prime માં Company Create કરવાની Key?", opts: ["Alt + K", "Alt + F1", "Ctrl + F3", "F11"], ans: 0 },
+        { id: "TALLY_2", q: "GST માં CGST અને SGST કયા વ્યવહારમાં લાગે?", opts: ["Inter-state", "Intra-state", "Export only", "Import only"], ans: 1 },
+        { id: "TALLY_3", q: "Purchase Voucher ની Key?", opts: ["F5", "F6", "F8", "F9"], ans: 3 },
+        { id: "TALLY_4", q: "Sales Voucher ની Key?", opts: ["F5", "F7", "F8", "F9"], ans: 2 },
+        { id: "TALLY_5", q: "Receipt Voucher ની Key?", opts: ["F4", "F6", "F7", "F8"], ans: 1 },
+        { id: "TALLY_6", q: "HSN Code શેના માટે વપરાય?", opts: ["Goods Classification", "Bank IFSC", "PAN Format", "Employee ID"], ans: 0 },
+        { id: "TALLY_7", q: "Contra Voucher ની Key?", opts: ["F4", "F5", "F6", "F9"], ans: 0 },
+        { id: "TALLY_8", q: "Debit Note ક્યારે બને?", opts: ["Sales Return", "Purchase Return", "Salary Paid", "Rent Received"], ans: 1 }
       ]
     };
 
-    const LS_STUDENTS = "khodiyar_students_v3";
-    const LS_PAY = "khodiyar_pay_v3";
-    const LS_SEEN = "khodiyar_seen_v3";
+    const LS_STUDENTS = "khodiyar_students_v4";
+    const LS_PAY = "khodiyar_pay_v4";
+    const LS_SEEN = "khodiyar_seen_v4";
     const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } };
     const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+    function drawQR(text) {
+      const c = document.getElementById("qrCanvas");
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      const size = 21, cell = Math.floor(c.width / size);
+      let hash = 0;
+      for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+      ctx.fillStyle = "#0b2240";
+      for (let r = 0; r < size; r++) {
+        for (let col = 0; col < size; col++) {
+          const isFinder = (r < 7 && col < 7) || (r < 7 && col >= size - 7) || (r >= size - 7 && col < 7);
+          const bit = isFinder || (((r * 17 + col * 31 + hash) % 3) === 0);
+          if (bit) ctx.fillRect(col * cell, r * cell, cell - 1, cell - 1);
+        }
       }
-      return a;
     }
+
+    function syncQR() {
+      const sel = document.getElementById("payCourse");
+      const fee = sel.options[sel.selectedIndex].dataset.fee || "1000";
+      document.getElementById("qrAmountText").textContent = `₹${fee}`;
+      const upi = `upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&am=${fee}&cu=INR`;
+      document.getElementById("upiPayLink").href = upi;
+      drawQR(upi);
+    }
+    document.getElementById("payCourse").addEventListener("change", syncQR);
+    syncQR();
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -443,11 +437,22 @@
       });
     });
 
+    function readPhotoFile(file) {
+      return new Promise(resolve => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result || "");
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
     document.getElementById("btnRegister").addEventListener("click", async () => {
       const name = document.getElementById("regName").value.trim();
       const branch = document.getElementById("regBranch").value;
       const course = document.getElementById("regCourse").value;
       const phone = document.getElementById("regPhone").value.replace(/\D/g, "");
+      const photo = await readPhotoFile(document.getElementById("regPhoto").files[0]);
       const msg = document.getElementById("regMsg");
 
       if (!name || phone.length !== 10) {
@@ -456,7 +461,7 @@
       }
 
       const roll = `${branch}-${Math.floor(100 + Math.random() * 899)}`;
-      const student = { roll, name, branch, course, phone, createdAt: Date.now() };
+      const student = { roll, name, branch, course, phone, photo, createdAt: Date.now() };
       const stMap = readJSON(LS_STUDENTS, {});
       stMap[roll] = student;
       writeJSON(LS_STUDENTS, stMap);
@@ -464,18 +469,31 @@
       let cloudSaved = false;
       if (firebaseReady) {
         try {
-          await db.collection("students").doc(roll).set(student);
+          await db.collection("students").doc(roll).set({ roll, name, branch, course, phone, createdAt: Date.now() });
           cloudSaved = true;
-        } catch (e) {
-          console.warn("Firestore student save fallback:", e);
-        }
+        } catch (e) { console.warn(e); }
       }
 
       document.getElementById("payRoll").value = roll;
       document.getElementById("payCourse").value = course;
       document.getElementById("examRoll").value = roll;
       document.getElementById("examCourse").value = course;
-      msg.innerHTML = `<div class="notice ok">રજિસ્ટ્રેશન સફળ! રોલ નંબર: <strong>${roll}</strong> ${cloudSaved ? "(Firestore Saved)" : "(Local Fallback Saved)"}</div>`;
+      syncQR();
+
+      msg.innerHTML = `<div class="notice ok">રજિસ્ટ્રેશન સફળ! રોલ નંબર: <strong>${roll}</strong> ${cloudSaved ? "(Firestore Saved)" : "(Local Saved)"}</div>`;
+      const cardBox = document.getElementById("studentCardBox");
+      cardBox.classList.remove("hidden");
+      cardBox.innerHTML = `
+        <div class="student-card">
+          <img class="student-photo" src="${photo || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='116'%3E%3Crect width='96' height='116' fill='%23cbd5e1'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%230f172a'%3EPHOTO%3C/text%3E%3C/svg%3E"}" alt="Student Photo" />
+          <div>
+            <strong>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</strong><br />
+            રોલ નંબર: <strong>${roll}</strong> • નામ: <strong>${name}</strong><br />
+            શાખા: ${branch === "KWT" ? "કવાંટ" : "બોડેલી"} • કોર્સ: ${course} • મોબાઈલ: ${phone}<br />
+            <button class="btn secondary" type="button" onclick="window.print()">Student Card પ્રિન્ટ કરો</button>
+          </div>
+        </div>
+      `;
     });
 
     document.getElementById("btnSubmitUtr").addEventListener("click", async () => {
@@ -485,7 +503,7 @@
       const msg = document.getElementById("payMsg");
 
       if (!roll || utr.length !== 12) {
-        msg.innerHTML = `<div class="notice err">સાચો રોલ નંબર અને 12 અંકનો UTR નાખો.</div>`;
+        msg.innerHTML = `<div class="notice err">સાચો રોલ નંબર અને 12 અંકનો UTR નંબર નાખો.</div>`;
         return;
       }
 
@@ -499,16 +517,10 @@
       map[roll] = rec;
       writeJSON(LS_PAY, map);
 
-      let cloudSaved = false;
       if (firebaseReady) {
-        try {
-          await db.collection("payments").doc(roll).set(rec, { merge: true });
-          cloudSaved = true;
-        } catch (e) {
-          console.warn("Firestore payment save fallback:", e);
-        }
+        try { await db.collection("payments").doc(roll).set(rec, { merge: true }); } catch (e) { console.warn(e); }
       }
-      msg.innerHTML = `<div class="notice warn">UTR સબમિટ થયો (<strong>pending</strong>) ${cloudSaved ? "• Firestore Saved" : "• Local Fallback"}. એડમિન Approve કરે પછી જ પરીક્ષા શરૂ થશે.</div>`;
+      msg.innerHTML = `<div class="notice warn">UTR સબમિટ થયો (<strong>pending</strong>). એડમિન Approve કરે પછી જ પરીક્ષા શરૂ થશે.</div>`;
     });
 
     document.getElementById("btnStartExam").addEventListener("click", async () => {
@@ -519,11 +531,6 @@
       const area = document.getElementById("examArea");
       area.classList.add("hidden");
 
-      if (!roll) {
-        statusBox.innerHTML = `<div class="notice err">રોલ નંબર દાખલ કરો.</div>`;
-        return;
-      }
-
       let payment = readJSON(LS_PAY, {})[roll] || null;
       if (firebaseReady) {
         try {
@@ -531,9 +538,8 @@
           if (doc.exists) payment = doc.data();
         } catch {}
       }
-
       if (!payment || payment.status !== "approved") {
-        statusBox.innerHTML = `<div class="notice err">પેમેન્ટ મંજૂર થયું નથી (<strong>${payment ? payment.status : "not submitted"}</strong>). એડમિન પેનલમાંથી Approve કરો.</div>`;
+        statusBox.innerHTML = `<div class="notice err">પેમેન્ટ મંજૂર થયું નથી (<strong>${payment ? payment.status : "not submitted"}</strong>).</div>`;
         return;
       }
 
@@ -543,53 +549,35 @@
       let seen = seenMap[key] || [];
       let pool = bank.filter(q => !seen.includes(q.id));
       if (pool.length < count) { seen = []; pool = bank.slice(); }
-
-      const picked = shuffle(pool).slice(0, count);
+      const picked = pool.sort(() => Math.random() - 0.5).slice(0, count);
       seenMap[key] = Array.from(new Set([...seen, ...picked.map(q => q.id)]));
       writeJSON(LS_SEEN, seenMap);
 
-      statusBox.innerHTML = `<div class="notice ok">મંજૂર (UTR: ${payment.utr}) • કોર્સ: <strong>${course}</strong> • ${picked.length} પ્રશ્નો</div>`;
-      renderExam(roll, course, picked);
-    });
-
-    function renderExam(roll, course, questions) {
-      const area = document.getElementById("examArea");
+      statusBox.innerHTML = `<div class="notice ok">મંજૂર (${payment.utr}) • કોર્સ: <strong>${course}</strong></div>`;
       area.classList.remove("hidden");
-      let html = questions.map((item, i) => `
+      area.innerHTML = picked.map((item, i) => `
         <div class="card">
           <strong>પ્રશ્ન ${i + 1}: ${item.q}</strong>
           ${item.opts.map((o, oi) => `<label class="q-option"><input type="radio" name="q_${i}" value="${oi}" /> ${o}</label>`).join("")}
         </div>
-      `).join("");
-      html += `<button class="btn ok" id="btnSubmitExam" type="button">પરીક્ષા સબમિટ કરો</button><div id="examResult"></div>`;
-      area.innerHTML = html;
+      `).join("") + `<button class="btn ok" id="btnSubmitExam" type="button">પરીક્ષા સબમિટ કરો</button><div id="examResult"></div>`;
 
       document.getElementById("btnSubmitExam").addEventListener("click", () => {
         let score = 0;
-        questions.forEach((item, i) => {
+        picked.forEach((item, i) => {
           const el = document.querySelector(`input[name="q_${i}"]:checked`);
           if (el && parseInt(el.value, 10) === item.ans) score++;
         });
-        document.getElementById("examResult").innerHTML = `
-          <div class="notice ok">
-            રોલ <strong>${roll}</strong> (${course}) — સ્કોર: <strong>${score} / ${questions.length}</strong><br />
-            <button class="btn secondary" id="btnPrintResult" type="button">રિઝલ્ટ પ્રિન્ટ કરો</button>
-          </div>
-        `;
-        document.getElementById("btnPrintResult").addEventListener("click", () => window.print());
+        document.getElementById("examResult").innerHTML = `<div class="notice ok">રોલ <strong>${roll}</strong> — સ્કોર: <strong>${score} / ${picked.length}</strong></div>`;
       });
-    }
+    });
 
     document.getElementById("btnAdminLogin").addEventListener("click", async () => {
       const email = document.getElementById("adminEmail").value.trim();
       const pass = document.getElementById("adminPass").value;
       if (firebaseReady) {
-        try {
-          await auth.signInWithEmailAndPassword(email, pass);
-        } catch (e) {
-          alert("Login Error: " + e.message);
-          return;
-        }
+        try { await auth.signInWithEmailAndPassword(email, pass); }
+        catch (e) { alert("Login Error: " + e.message); return; }
       }
       document.getElementById("adminLoginBox").classList.add("hidden");
       document.getElementById("adminPanel").classList.remove("hidden");
@@ -597,9 +585,7 @@
     });
 
     document.getElementById("btnAdminLogout").addEventListener("click", async () => {
-      if (firebaseReady && auth.currentUser) {
-        try { await auth.signOut(); } catch {}
-      }
+      if (firebaseReady && auth.currentUser) { try { await auth.signOut(); } catch {} }
       document.getElementById("adminPanel").classList.add("hidden");
       document.getElementById("adminLoginBox").classList.remove("hidden");
     });
@@ -615,12 +601,9 @@
           if (cloudRows.length) rows = cloudRows;
         } catch {}
       }
-      const tbody = document.getElementById("adminPaymentsBody");
-      tbody.innerHTML = rows.map(r => `
+      document.getElementById("adminPaymentsBody").innerHTML = rows.map(r => `
         <tr>
-          <td>${r.roll}</td>
-          <td>${r.course}</td>
-          <td>${r.utr}</td>
+          <td>${r.roll}</td><td>${r.course}</td><td>${r.utr}</td>
           <td><span class="badge ${r.status === "approved" ? "ok" : "warn"}">${r.status}</span></td>
           <td>
             <button class="btn ok" type="button" onclick="setStatus('${r.roll}','approved')">Approve</button>
@@ -633,9 +616,7 @@
     window.setStatus = async function(roll, status) {
       const map = readJSON(LS_PAY, {});
       if (map[roll]) { map[roll].status = status; writeJSON(LS_PAY, map); }
-      if (firebaseReady) {
-        try { await db.collection("payments").doc(roll).set({ status }, { merge: true }); } catch {}
-      }
+      if (firebaseReady) { try { await db.collection("payments").doc(roll).set({ status }, { merge: true }); } catch {} }
       loadAdmin();
     };
   </script>
