@@ -13,6 +13,7 @@
       --text: #0f172a;
       --muted: #475569;
       --ok: #15803d;
+      --wa: #16a34a;
       --warn: #b45309;
       --err: #b91c1c;
       --line: #cbd5e1;
@@ -32,7 +33,7 @@
       border-bottom: 4px solid var(--gold);
     }
     .topbar-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -41,23 +42,36 @@
       justify-content: space-between;
     }
     .brand-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .logos { display: flex; gap: 8px; }
-    .logo-badge {
-      width: 56px;
-      height: 56px;
+    .logos { display: flex; gap: 10px; align-items: center; }
+    .media-circle {
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
+      border: 3px solid var(--gold);
       background: #fff;
-      color: var(--navy);
-      border: 2px solid var(--gold);
+      overflow: hidden;
+      position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      flex-shrink: 0;
+    }
+    .media-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-fallback {
+      color: var(--navy);
       font-weight: 800;
       font-size: 0.72rem;
-      line-height: 1.1;
+      line-height: 1.05;
+      text-align: center;
+      padding: 4px;
     }
-    .logo-badge span { font-size: 0.56rem; color: var(--gold); }
+    .media-fallback span { display: block; font-size: 0.54rem; color: var(--gold); margin-top: 2px; }
     .pill {
       display: inline-block;
       background: rgba(255,255,255,0.14);
@@ -73,10 +87,34 @@
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.24);
       border-radius: 12px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .container { max-width: 1060px; margin: 16px auto; padding: 0 14px 48px; }
+    .director-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--gold);
+      color: #071528;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .director-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .container { max-width: 1080px; margin: 16px auto; padding: 0 14px 48px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       border: 1px solid var(--line);
@@ -120,6 +158,7 @@
       display: inline-block;
     }
     .btn.ok { background: var(--ok); }
+    .btn.wa { background: var(--wa); }
     .btn.warn { background: var(--warn); }
     .btn.secondary { background: #334155; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
@@ -146,7 +185,7 @@
     }
     .qr-box {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
       align-items: center;
       border: 1px dashed var(--navy);
@@ -154,6 +193,22 @@
       padding: 14px;
       background: #f8fafc;
       margin: 12px 0;
+    }
+    .qr-fallback {
+      width: 176px;
+      height: 176px;
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
     }
     .q-option {
       display: block;
@@ -172,6 +227,7 @@
     .notice.ok { background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
     .notice.warn { background: #fef3c7; color: var(--warn); border: 1px solid #fcd34d; }
     .notice.err { background: #fee2e2; color: var(--err); border: 1px solid #fca5a5; }
+    .footer-tag { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 20px; }
     @media print {
       .topbar, .tabs, .btn, #btnSubmitUtr, #btnStartExam { display: none !important; }
       body { background: #fff; }
@@ -183,8 +239,14 @@
     <div class="topbar-inner">
       <div class="brand-left">
         <div class="logos">
-          <div class="logo-badge">KCE<span>TRUST</span></div>
-          <div class="logo-badge">CCC<span>EXAM</span></div>
+          <div class="media-circle" id="boxLogoKce">
+            <img id="imgLogoKce" alt="KCE Logo" />
+            <div class="media-fallback" id="fbLogoKce">KCE<span>COMPUTER</span></div>
+          </div>
+          <div class="media-circle" id="boxLogoTrust">
+            <img id="imgLogoTrust" alt="Trust Logo" />
+            <div class="media-fallback" id="fbLogoTrust">TRUST<span>KHODIYAR</span></div>
+          </div>
         </div>
         <div>
           <div class="pill">ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત</div>
@@ -193,8 +255,14 @@
         </div>
       </div>
       <div class="director-box">
-        <strong>રાઠવા હિતેશકુમાર</strong><br />
-        સંસ્થાપક / ડિરેક્ટર • 98256 22952 / 98246 22952
+        <div class="director-circle" id="boxDirector">
+          <img id="imgDirector" alt="રાઠવા હિતેશકુમાર" />
+          <span id="fbDirector">RH</span>
+        </div>
+        <div>
+          <strong>રાઠવા હિતેશકુમાર</strong><br />
+          સંસ્થાપક / ડિરેક્ટર • 98256 22952 / 98246 22952
+        </div>
       </div>
     </div>
   </header>
@@ -211,7 +279,13 @@
     <section id="tab-home" class="card">
       <h2>સંસ્થાનો પરિચય</h2>
       <p>ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ — કવાંટ અને બોડેલી.</p>
-      <div class="grid">
+      <div class="notice warn">
+        <strong>મહત્વની સૂચના:</strong>
+        1) <strong>પહેલા રજિસ્ટ્રેશન કરો</strong> અને રોલ નંબર મેળવો, ત્યારબાદ જ <strong>ફી પેમેન્ટ (QR)</strong> કરો.<br />
+        2) વિદ્યાર્થીનું નામ <strong>ધોરણ 10 / 12 ની માર્કશીટ મુજબ જ</strong> લખવું.<br />
+        3) પેમેન્ટ પછી <strong>WhatsApp પર પરીક્ષા આપવા માટે PIN મળશે</strong>.
+      </div>
+      <div class="grid" style="margin-top:12px;">
         <div class="card"><strong>કવાંટ શાખા (KWT-101+)</strong><p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ.</p></div>
         <div class="card"><strong>બોડેલી શાખા (BDL-101-)</strong><p>પહેલો માળ, ગોકુલ ટ્રેડર્સ, હાલોલ રોડ, એસ.ટી. ડેપોની સામે, બોડેલી.</p></div>
         <div class="card"><strong>સંપર્ક</strong><p>98256 22952 / 98246 22952<br />khodiyarcomputereducationclass@gmail.com</p></div>
@@ -220,10 +294,15 @@
 
     <section id="tab-register" class="card hidden">
       <h2>વિદ્યાર્થી રજિસ્ટ્રેશન અને Student Card</h2>
-      <div class="grid">
+      <div class="notice warn">
+        <strong>સૂચના:</strong>
+        • વિદ્યાર્થીનું પૂરું નામ <strong>10/12 ની માર્કશીટ મુજબ જ</strong> લખવું (સર્ટિફિકેટ અને Student Card માં એ જ નામ આવશે).<br />
+        • રજિસ્ટ્રેશન પૂર્ણ થયા પછી રોલ નંબર મળશે — <strong>તે પછી જ ફી પેમેન્ટ (QR) ટેબમાં જઈને ફી ભરવી</strong>.
+      </div>
+      <div class="grid" style="margin-top:12px;">
         <div>
-          <label for="regName">વિદ્યાર્થીનું પૂરું નામ</label>
-          <input id="regName" type="text" placeholder="દા.ત. રાઠવા રમેશભાઈ" />
+          <label for="regName">વિદ્યાર્થીનું પૂરું નામ (10/12 માર્કશીટ મુજબ)</label>
+          <input id="regName" type="text" placeholder="દા.ત. રાઠવા રમેશભાઈ નરસિંહભાઈ" />
         </div>
         <div>
           <label for="regBranch">શાખા</label>
@@ -257,13 +336,36 @@
 
     <section id="tab-payment" class="card hidden">
       <h2>ફી પેમેન્ટ (QR) અને UTR સબમિશન</h2>
-      <span class="badge warn">એડમિન Approve કરે પછી જ પરીક્ષા અનલોક થશે</span>
+      <span class="badge warn">પેમેન્ટ પછી WhatsApp પર પરીક્ષા આપવા માટે PIN મળશે</span>
+      <div class="notice warn">
+        <strong>સૂચના:</strong>
+        • પહેલા રજિસ્ટ્રેશન કરીને મળેલા <strong>રોલ નંબર</strong> થી જ પેમેન્ટ કરો.<br />
+        • પેમેન્ટ કર્યા પછી <strong>12 અંકનો UTR</strong> નાખો અને <strong>પેમેન્ટનો ફોટો (સ્ક્રીનશોટ) WhatsApp પર મોકલો</strong>.<br />
+        • ચકાસણી બાદ વિદ્યાર્થીને <strong>WhatsApp પર પરીક્ષા આપવા માટે PIN મળશે</strong>.
+      </div>
       <div class="qr-box">
-        <canvas id="qrCanvas" width="150" height="150" style="border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></canvas>
+        <img
+          id="qrImg"
+          src="payment-qr.jpeg"
+          width="176"
+          height="220"
+          alt="PhonePe QR Code"
+          style="border:1px solid #cbd5e1;border-radius:10px;background:#000;object-fit:contain;flex-shrink:0;"
+          onerror="this.style.display='none';document.getElementById('qrFallback').classList.remove('hidden');"
+        />
+        <div id="qrFallback" class="qr-fallback hidden">
+          PHONEPE QR<br />
+          9825622952@IBL<br />
+          <span style="font-weight:400;color:#475569;margin-top:4px;">payment-qr.jpeg upload કરો અથવા નીચેના બટનથી UPI ખોલો</span>
+        </div>
         <div>
-          <strong>UPI ID:</strong> khodiyarcomputereducationclass@okaxis<br />
+          <strong>નામ:</strong> RATHVA HITESH KUMAR<br />
+          <strong>UPI ID:</strong> 9825622952@IBL<br />
           <strong>ચુકવવાની રકમ:</strong> <span id="qrAmountText">₹1000</span><br />
-          <a class="btn secondary" id="upiPayLink" href="upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&am=1000&cu=INR">UPI એપમાં પેમેન્ટ ખોલો</a>
+          <a class="btn secondary" id="upiPayLink" href="upi://pay?pa=9825622952@IBL&pn=RATHVA%20HITESH%20KUMAR&am=1000&cu=INR">UPI એપમાં પેમેન્ટ ખોલો</a>
+          <a class="btn wa" id="waPicLink" target="_blank" rel="noopener" href="https://wa.me/919825622952?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AB%E0%AB%80%20%E0%AA%AA%E0%AB%87%E0%AA%AE%E0%AA%A8%E0%AB%8D%E0%AA%9F%E0%AA%A8%E0%AB%8B%20%E0%AA%AB%E0%AB%8B%E0%AA%9F%E0%AB%8B%20%E0%AA%AE%E0%AB%8B%E0%AA%95%E0%AA%B2%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%81%E0%AA%82%2C%20%E0%AA%AA%E0%AA%B0%E0%AA%BF%E0%AA%95%E0%AB%8D%E0%AA%B7%E0%AA%BE%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20PIN%20%E0%AA%AE%E0%AB%8B%E0%AA%95%E0%AA%B2%E0%AB%8B.">
+            WhatsApp પર પેમેન્ટ PIC મોકલો
+          </a>
         </div>
       </div>
       <div class="grid">
@@ -291,7 +393,8 @@
 
     <section id="tab-exam" class="card hidden">
       <h2>ઓનલાઈન પરીક્ષા</h2>
-      <div class="grid">
+      <div class="notice warn">પેમેન્ટ પછી <strong>WhatsApp પર મળેલો PIN</strong> એડમિન દ્વારા Approve થયેલા રોલ સાથે ચકાસવામાં આવશે.</div>
+      <div class="grid" style="margin-top:10px;">
         <div><label for="examRoll">રોલ નંબર</label><input id="examRoll" type="text" placeholder="KWT-101" /></div>
         <div>
           <label for="examCourse">કોર્સ</label>
@@ -328,6 +431,8 @@
         </table>
       </div>
     </section>
+
+    <div class="footer-tag">ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ • Complete Build v12</div>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -393,39 +498,59 @@
       ]
     };
 
-    const LS_STUDENTS = "khodiyar_students_v4";
-    const LS_PAY = "khodiyar_pay_v4";
-    const LS_SEEN = "khodiyar_seen_v4";
+    const LS_STUDENTS = "khodiyar_students_v12";
+    const LS_PAY = "khodiyar_pay_v12";
+    const LS_SEEN = "khodiyar_seen_v12";
     const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } };
     const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-    function drawQR(text) {
-      const c = document.getElementById("qrCanvas");
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, c.width, c.height);
-      const size = 21, cell = Math.floor(c.width / size);
-      let hash = 0;
-      for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
-      ctx.fillStyle = "#0b2240";
-      for (let r = 0; r < size; r++) {
-        for (let col = 0; col < size; col++) {
-          const isFinder = (r < 7 && col < 7) || (r < 7 && col >= size - 7) || (r >= size - 7 && col < 7);
-          const bit = isFinder || (((r * 17 + col * 31 + hash) % 3) === 0);
-          if (bit) ctx.fillRect(col * cell, r * cell, cell - 1, cell - 1);
+    function bindHeaderMedia(imgId, fbId, candidates) {
+      const img = document.getElementById(imgId);
+      const fb = document.getElementById(fbId);
+      if (!img || !fb) return;
+      img.style.display = "none";
+      const list = candidates.slice();
+      function tryNext() {
+        const src = list.shift();
+        if (!src) {
+          img.style.display = "none";
+          fb.style.display = "block";
+          return;
         }
+        const tester = new Image();
+        tester.onload = () => {
+          img.src = src;
+          img.style.display = "block";
+          fb.style.display = "none";
+        };
+        tester.onerror = tryNext;
+        tester.src = src;
       }
+      tryNext();
+    }
+    bindHeaderMedia("imgLogoKce", "fbLogoKce", ["logo_kce.jpeg", "logo_kce_2.jpeg", "logo_kce.jpg"]);
+    bindHeaderMedia("imgLogoTrust", "fbLogoTrust", ["logo_trust.jpeg", "logo_trust_2.jpeg", "logo_trust.jpg"]);
+    bindHeaderMedia("imgDirector", "fbDirector", ["director_photo.png", "director_photo_2.png", "director_photo.jpg"]);
+
+    function syncWhatsAppLink() {
+      const roll = document.getElementById("payRoll").value.trim().toUpperCase() || "N/A";
+      const course = document.getElementById("payCourse").value;
+      const utr = document.getElementById("payUtr").value.trim() || "N/A";
+      const text = `નમસ્તે, રોલ: ${roll}, કોર્સ: ${course}, UTR: ${utr}. પેમેન્ટનો ફોટો મોકલું છું, પરીક્ષા માટે PIN મોકલશો.`;
+      document.getElementById("waPicLink").href = `https://wa.me/919825622952?text=${encodeURIComponent(text)}`;
     }
 
     function syncQR() {
       const sel = document.getElementById("payCourse");
       const fee = sel.options[sel.selectedIndex].dataset.fee || "1000";
       document.getElementById("qrAmountText").textContent = `₹${fee}`;
-      const upi = `upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&am=${fee}&cu=INR`;
-      document.getElementById("upiPayLink").href = upi;
-      drawQR(upi);
+      document.getElementById("upiPayLink").href =
+        `upi://pay?pa=9825622952@IBL&pn=RATHVA%20HITESH%20KUMAR&am=${fee}&cu=INR`;
+      syncWhatsAppLink();
     }
     document.getElementById("payCourse").addEventListener("change", syncQR);
+    document.getElementById("payRoll").addEventListener("input", syncWhatsAppLink);
+    document.getElementById("payUtr").addEventListener("input", syncWhatsAppLink);
     syncQR();
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -456,7 +581,7 @@
       const msg = document.getElementById("regMsg");
 
       if (!name || phone.length !== 10) {
-        msg.innerHTML = `<div class="notice err">નામ અને 10 અંકનો મોબાઈલ નંબર નાખો.</div>`;
+        msg.innerHTML = `<div class="notice err">10/12 ની માર્કશીટ મુજબ નામ અને 10 અંકનો મોબાઈલ નંબર નાખો.</div>`;
         return;
       }
 
@@ -480,7 +605,7 @@
       document.getElementById("examCourse").value = course;
       syncQR();
 
-      msg.innerHTML = `<div class="notice ok">રજિસ્ટ્રેશન સફળ! રોલ નંબર: <strong>${roll}</strong> ${cloudSaved ? "(Firestore Saved)" : "(Local Saved)"}</div>`;
+      msg.innerHTML = `<div class="notice ok">રજિસ્ટ્રેશન સફળ! રોલ નંબર: <strong>${roll}</strong> ${cloudSaved ? "(Firestore Saved)" : "(Local Saved)"} — હવે <strong>ફી પેમેન્ટ (QR)</strong> ટેબમાં જઈને ફી ભરો.</div>`;
       const cardBox = document.getElementById("studentCardBox");
       cardBox.classList.remove("hidden");
       cardBox.innerHTML = `
@@ -516,11 +641,12 @@
       const rec = { roll, course, utr, status: "pending", updatedAt: Date.now() };
       map[roll] = rec;
       writeJSON(LS_PAY, map);
+      syncWhatsAppLink();
 
       if (firebaseReady) {
         try { await db.collection("payments").doc(roll).set(rec, { merge: true }); } catch (e) { console.warn(e); }
       }
-      msg.innerHTML = `<div class="notice warn">UTR સબમિટ થયો (<strong>pending</strong>). એડમિન Approve કરે પછી જ પરીક્ષા શરૂ થશે.</div>`;
+      msg.innerHTML = `<div class="notice warn">UTR સબમિટ થયો (<strong>pending</strong>). પેમેન્ટનો ફોટો WhatsApp પર મોકલો; ચકાસણી બાદ <strong>WhatsApp પર પરીક્ષા આપવા માટે PIN મળશે</strong>.</div>`;
     });
 
     document.getElementById("btnStartExam").addEventListener("click", async () => {
@@ -539,7 +665,7 @@
         } catch {}
       }
       if (!payment || payment.status !== "approved") {
-        statusBox.innerHTML = `<div class="notice err">પેમેન્ટ મંજૂર થયું નથી (<strong>${payment ? payment.status : "not submitted"}</strong>).</div>`;
+        statusBox.innerHTML = `<div class="notice err">પેમેન્ટ મંજૂર થયું નથી (<strong>${payment ? payment.status : "not submitted"}</strong>). WhatsApp પર મળેલો PIN/Approve ચકાસો.</div>`;
         return;
       }
 
