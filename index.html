@@ -6,17 +6,17 @@
   <title>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ — પરીક્ષા પોર્ટલ</title>
   <style>
     :root {
-      --primary: #163a70;
-      --primary-dark: #0f274c;
-      --accent: #f59e0b;
-      --bg: #f3f6fb;
+      --navy: #0b2240;
+      --blue: #1d4ed8;
+      --gold: #d97706;
+      --bg: #eef2f7;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --text: #0f172a;
+      --muted: #475569;
       --ok: #15803d;
       --warn: #b45309;
       --err: #b91c1c;
-      --border: #dbe3ef;
+      --line: #cbd5e1;
     }
     * { box-sizing: border-box; }
     body {
@@ -26,84 +26,119 @@
       color: var(--text);
       line-height: 1.5;
     }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    .topbar {
+      background: linear-gradient(135deg, #071528, var(--navy) 55%, #1e3a8a);
       color: #fff;
-      padding: 18px 16px;
-      text-align: center;
+      padding: 20px 16px 24px;
+      border-bottom: 4px solid var(--gold);
     }
-    header h1 { margin: 0; font-size: 1.35rem; }
-    header p { margin: 6px 0 0; font-size: 0.92rem; opacity: 0.92; }
-    .container { max-width: 980px; margin: 18px auto; padding: 0 14px 40px; }
-    .tabs {
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
     }
+    .brand-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .logos { display: flex; gap: 8px; }
+    .logo-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--navy);
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      line-height: 1.1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .logo-badge span { font-size: 0.56rem; color: var(--gold); }
+    .pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 5px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.35rem; }
+    .topbar p { margin: 3px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .director-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+    }
+    .container { max-width: 1040px; margin: 16px auto; padding: 0 14px 48px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: var(--card);
-      color: var(--primary);
-      padding: 10px 14px;
+      color: var(--navy);
+      padding: 10px 15px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 39, 76, 0.05);
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
+    .hero-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.9rem; }
     input, select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
       font-size: 0.95rem;
       background: #fff;
     }
     .btn {
-      background: var(--primary);
+      background: var(--navy);
       color: #fff;
       border: none;
       padding: 10px 16px;
       border-radius: 9px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 10px;
+      margin-right: 6px;
     }
-    .btn.secondary { background: #334155; }
     .btn.ok { background: var(--ok); }
     .btn.warn { background: var(--warn); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
+    .btn.secondary { background: #334155; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
     .badge.ok { background: #dcfce7; color: var(--ok); }
     .badge.warn { background: #fef3c7; color: var(--warn); }
     .badge.err { background: #fee2e2; color: var(--err); }
     .q-option {
       display: block;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 10px 12px;
       margin: 8px 0;
@@ -111,67 +146,93 @@
     }
     .q-option input { width: auto; margin-right: 8px; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: #eef3fa; }
+    th, td { border: 1px solid var(--line); padding: 8px; text-align: left; }
+    th { background: #e2e8f0; }
     .hidden { display: none; }
-    .notice { padding: 10px 12px; border-radius: 10px; margin-top: 10px; font-size: 0.92rem; }
-    .notice.ok { background: #dcfce7; color: var(--ok); }
-    .notice.warn { background: #fef3c7; color: var(--warn); }
-    .notice.err { background: #fee2e2; color: var(--err); }
+    .notice { padding: 11px 13px; border-radius: 10px; margin-top: 12px; font-size: 0.92rem; }
+    .notice.ok { background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
+    .notice.warn { background: #fef3c7; color: var(--warn); border: 1px solid #fcd34d; }
+    .notice.err { background: #fee2e2; color: var(--err); border: 1px solid #fca5a5; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 16px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+    @media print {
+      .topbar, .tabs, .btn, #btnPrintResult { display: none !important; }
+      body { background: #fff; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
-    <p>કવાંટ (KWT-) અને બોડેલી (BDL-) શાખા • ઓનલાઈન પરીક્ષા અને ફી વેરિફિકેશન પોર્ટલ</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <div class="logos">
+          <div class="logo-badge">KCE<span>TRUST</span></div>
+          <div class="logo-badge">CCC<span>EXAM</span></div>
+        </div>
+        <div>
+          <div class="pill">ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત</div>
+          <h1>ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ</h1>
+          <p>કવાંટ (KWT-) અને બોડેલી (BDL-) • ઓનલાઈન રજિસ્ટ્રેશન, ફી વેરિફિકેશન અને પરીક્ષા પોર્ટલ</p>
+        </div>
+      </div>
+      <div class="director-box">
+        <strong>રાઠવા હિતેશકુમાર</strong><br />
+        સંસ્થાપક / ડિરેક્ટર • 98256 22952 / 98246 22952
+      </div>
+    </div>
   </header>
 
-  <div class="container">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="home">મુખ્ય પેજ</button>
-      <button class="tab-btn" data-tab="register">રજિસ્ટ્રેશન</button>
-      <button class="tab-btn" data-tab="payment">ફી પેમેન્ટ (QR)</button>
-      <button class="tab-btn" data-tab="exam">પરીક્ષા</button>
-      <button class="tab-btn" data-tab="admin">એડમિન</button>
-    </div>
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="home" type="button">મુખ્ય પેજ</button>
+      <button class="tab-btn" data-tab="register" type="button">રજિસ્ટ્રેશન</button>
+      <button class="tab-btn" data-tab="payment" type="button">ફી પેમેન્ટ (QR)</button>
+      <button class="tab-btn" data-tab="exam" type="button">પરીક્ષા</button>
+      <button class="tab-btn" data-tab="admin" type="button">એડમિન</button>
+    </nav>
 
-    <!-- HOME -->
     <section id="tab-home" class="card">
+      <div class="hero-badge">૧૬ વર્ષથી કાર્યરત • વિશ્વસનીય કોમ્પ્યુટર તાલીમ અને પરીક્ષા કેન્દ્ર</div>
       <h2>સંસ્થાનો પરિચય</h2>
-      <p>ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત — છેલ્લા ૧૬ વર્ષથી કવાંટ અને બોડેલીમાં કોમ્પ્યુટર શિક્ષણ.</p>
+      <p>ખોડિયાર ચેરીટેબલ એન્ડ એજ્યુકેશન ટ્રસ્ટ સંચાલિત ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ છેલ્લા ૧૬ વર્ષથી કવાંટ અને બોડેલીમાં વ્યવહારુ કોમ્પ્યુટર શિક્ષણ આપે છે.</p>
       <div class="grid">
         <div class="card">
-          <strong>કવાંટ શાખા</strong>
-          <p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ. (Roll: KWT-101+)</p>
+          <strong>કવાંટ શાખા (KWT-101+)</strong>
+          <p>રાજમાતા હર્ષદ ભવાની ધામ કોલોની, તાલુકા પંચાયત થી આગળ, સૈડીવાસણ રોડ, કવાંટ.</p>
         </div>
         <div class="card">
-          <strong>બોડેલી શાખા</strong>
-          <p>પહેલો માળ, ગોકુલ ટ્રેડર્સ, હાલોલ રોડ, એસ.ટી. ડેપોની સામે, બોડેલી. (Roll: BDL-101-)</p>
+          <strong>બોડેલી શાખા (BDL-101-)</strong>
+          <p>પહેલો માળ, ગોકુલ ટ્રેડર્સ, હાલોલ રોડ, એસ.ટી. ડેપોની સામે, બોડેલી.</p>
         </div>
         <div class="card">
-          <strong>સંપર્ક</strong>
-          <p>98256 22952 / 98246 22952<br />khodiyarcomputereducationclass@gmail.com</p>
+          <strong>કોર્સ અને સંપર્ક</strong>
+          <p>Basic, MS Office, CCC, Tally Prime with GST<br />98256 22952 / 98246 22952<br />khodiyarcomputereducationclass@gmail.com</p>
         </div>
       </div>
     </section>
 
-    <!-- REGISTER -->
     <section id="tab-register" class="card hidden">
       <h2>વિદ્યાર્થી રજિસ્ટ્રેશન</h2>
       <div class="grid">
         <div>
-          <label>વિદ્યાર્થીનું પૂરું નામ</label>
+          <label for="regName">વિદ્યાર્થીનું પૂરું નામ</label>
           <input id="regName" type="text" placeholder="દા.ત. રાઠવા રમેશભાઈ" />
         </div>
         <div>
-          <label>શાખા</label>
+          <label for="regBranch">શાખા</label>
           <select id="regBranch">
             <option value="KWT">કવાંટ (KWT-)</option>
             <option value="BDL">બોડેલી (BDL-)</option>
           </select>
         </div>
         <div>
-          <label>કોર્સ</label>
+          <label for="regCourse">કોર્સ</label>
           <select id="regCourse">
             <option value="BASIC">Basic Computer (₹1000)</option>
             <option value="MS_OFFICE">MS Office (₹1200)</option>
@@ -180,25 +241,24 @@
           </select>
         </div>
         <div>
-          <label>મોબાઈલ નંબર</label>
-          <input id="regPhone" type="tel" placeholder="10 અંકનો મોબાઈલ" />
+          <label for="regPhone">મોબાઈલ નંબર</label>
+          <input id="regPhone" type="tel" maxlength="10" placeholder="10 અંકનો મોબાઈલ" />
         </div>
       </div>
-      <button class="btn" id="btnRegister">રજિસ્ટ્રેશન કરો</button>
+      <button class="btn" id="btnRegister" type="button">રજિસ્ટ્રેશન કરો</button>
       <div id="regMsg"></div>
     </section>
 
-    <!-- PAYMENT -->
     <section id="tab-payment" class="card hidden">
       <h2>ફી પેમેન્ટ અને UTR સબમિશન</h2>
-      <p class="badge warn">મહત્વનું: માત્ર UTR નાખવાથી પરીક્ષા શરૂ નહીં થાય. એડમિન પેમેન્ટ કન્ફર્મ કરે પછી જ પરીક્ષા અનલોક થશે.</p>
-      <div class="grid" style="margin-top: 12px;">
+      <span class="badge warn">એડમિન Approve કરે પછી જ પરીક્ષા અનલોક થશે</span>
+      <div class="grid" style="margin-top:12px;">
         <div>
-          <label>રોલ નંબર (દા.ત. KWT-101)</label>
+          <label for="payRoll">રોલ નંબર</label>
           <input id="payRoll" type="text" placeholder="KWT-101 અથવા BDL-101" />
         </div>
         <div>
-          <label>કોર્સ</label>
+          <label for="payCourse">કોર્સ</label>
           <select id="payCourse">
             <option value="BASIC">Basic Computer</option>
             <option value="MS_OFFICE">MS Office</option>
@@ -207,29 +267,26 @@
           </select>
         </div>
         <div>
-          <label>UPI Transaction / UTR નંબર (12 અંક)</label>
-          <input id="payUtr" type="text" placeholder="દા.ત. 601234567890" />
+          <label for="payUtr">UTR / Transaction ID (12 અંક)</label>
+          <input id="payUtr" type="text" maxlength="12" placeholder="601234567890" />
         </div>
       </div>
-      <div style="margin-top: 10px;">
-        <a id="upiIntentLink" class="btn secondary" href="upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&cu=INR" style="display:inline-block;text-decoration:none;">
-          UPI એપમાં પેમેન્ટ ખોલો (PhonePe / GPay)
-        </a>
-        <button class="btn ok" id="btnSubmitUtr">UTR સબમિટ કરો (Verification માટે)</button>
-      </div>
+      <a class="btn secondary" style="display:inline-block;text-decoration:none;" href="upi://pay?pa=khodiyarcomputereducationclass@okaxis&pn=Khodiyar%20Computer&cu=INR">
+        UPI એપમાં પેમેન્ટ ખોલો
+      </a>
+      <button class="btn ok" id="btnSubmitUtr" type="button">UTR સબમિટ કરો</button>
       <div id="payMsg"></div>
     </section>
 
-    <!-- EXAM -->
     <section id="tab-exam" class="card hidden">
       <h2>ઓનલાઈન પરીક્ષા</h2>
       <div class="grid">
         <div>
-          <label>રોલ નંબર</label>
+          <label for="examRoll">રોલ નંબર</label>
           <input id="examRoll" type="text" placeholder="KWT-101" />
         </div>
         <div>
-          <label>કોર્સ પસંદ કરો (માત્ર આ કોર્સના જ પ્રશ્નો આવશે)</label>
+          <label for="examCourse">કોર્સ (માત્ર આ કોર્સના જ પ્રશ્નો)</label>
           <select id="examCourse">
             <option value="BASIC">Basic Computer</option>
             <option value="MS_OFFICE">MS Office</option>
@@ -238,42 +295,40 @@
           </select>
         </div>
         <div>
-          <label>પ્રશ્નોની સંખ્યા</label>
+          <label for="examCount">પ્રશ્નોની સંખ્યા</label>
           <select id="examCount">
             <option value="5">5 પ્રશ્નો</option>
             <option value="8">8 પ્રશ્નો</option>
           </select>
         </div>
       </div>
-      <button class="btn" id="btnStartExam">પેમેન્ટ ચકાસીને પરીક્ષા શરૂ કરો</button>
+      <button class="btn" id="btnStartExam" type="button">પરીક્ષા શરૂ કરો</button>
       <div id="examStatus"></div>
-      <div id="examArea" class="hidden" style="margin-top: 16px;"></div>
+      <div id="examArea" class="hidden" style="margin-top:14px;"></div>
     </section>
 
-    <!-- ADMIN -->
     <section id="tab-admin" class="card hidden">
-      <h2>એડમિન પેનલ (પેમેન્ટ મંજૂરી અને રેકોર્ડ્સ)</h2>
+      <h2>એડમિન પેનલ</h2>
       <div id="adminLoginBox" class="grid">
         <div>
-          <label>એડમિન ઈમેલ</label>
+          <label for="adminEmail">એડમિન ઈમેલ</label>
           <input id="adminEmail" type="email" value="khodiyarcomputereducationclass@gmail.com" />
         </div>
         <div>
-          <label>પાસવર્ડ / Access PIN (લોકલ/Firebase)</label>
-          <input id="adminPass" type="password" placeholder="પાસવર્ડ દાખલ કરો" />
+          <label for="adminPass">પાસવર્ડ</label>
+          <input id="adminPass" type="password" placeholder="Firebase Auth Password" />
         </div>
         <div style="display:flex;align-items:flex-end;">
-          <button class="btn" id="btnAdminLogin">લોગિન</button>
+          <button class="btn" id="btnAdminLogin" type="button">લોગિન</button>
         </div>
       </div>
-
       <div id="adminPanel" class="hidden">
-        <button class="btn secondary" id="btnRefreshAdmin">Refresh</button>
-        <h3>પેમેન્ટ વિનંતીઓ</h3>
+        <button class="btn secondary" id="btnRefreshAdmin" type="button">Refresh</button>
+        <button class="btn warn" id="btnAdminLogout" type="button">Logout</button>
         <table>
           <thead>
             <tr>
-              <th>રોલ નંબર</th>
+              <th>રોલ</th>
               <th>કોર્સ</th>
               <th>UTR</th>
               <th>સ્થિતિ</th>
@@ -284,15 +339,16 @@
         </table>
       </div>
     </section>
-  </div>
+  </main>
 
-  <!-- Firebase SDK (compat for single-file GitHub Pages) -->
+  <footer class="footer">
+    ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ • કવાંટ અને બોડેલી • khodiyarcomputereducationclass@gmail.com
+  </footer>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
   <script>
-    // 1. Khodiyar-Exam-Portal Firebase Web Config
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDkmH0GXQ8F_BRC-b5z8fX-zvoJyrATTj4",
       authDomain: "khodiyar-exam-portal.firebaseapp.com",
@@ -302,16 +358,16 @@
       appId: "1:404724689705:web:f381ab927318c162c12538"
     };
 
-    let db = null;
-    let auth = null;
-    const firebaseReady = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-    if (firebaseReady) {
+    let db = null, auth = null, firebaseReady = false;
+    try {
       firebase.initializeApp(FIREBASE_CONFIG);
       db = firebase.firestore();
       auth = firebase.auth();
+      firebaseReady = true;
+    } catch (e) {
+      console.warn("Firebase init fallback:", e);
     }
 
-    // 2. કોર્સ મુજબ સંપૂર્ણપણે અલગ પ્રશ્ન બેંક (કોઈ કોર્સના પ્રશ્નો બીજા કોર્સમાં નહીં જાય)
     const COURSE_QUESTION_BANK = {
       BASIC: [
         { id: "BASIC_1", q: "CPU નું પૂરું નામ શું છે?", opts: ["Central Processing Unit", "Control Program Unit", "Computer Power Unit", "Central Print Utility"], ans: 0 },
@@ -321,9 +377,9 @@
         { id: "BASIC_5", q: "Operating System નું ઉદાહરણ કયું છે?", opts: ["MS Word", "Windows", "Tally", "Photoshop"], ans: 1 },
         { id: "BASIC_6", q: "કયું Storage Device સૌથી ઝડપી છે?", opts: ["CD", "DVD", "SSD", "Floppy Disk"], ans: 2 },
         { id: "BASIC_7", q: "Copy કરવા માટે કઈ Shortcut Key વપરાય છે?", opts: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], ans: 2 },
-        { id: "BASIC_8", q: "Mouse માં મુખ્ય કેટલા બટન હોય છે?", opts: ["1", "2-3", "6", "8"], ans: 1 },
-        { id: "BASIC_9", q: "Hard Copy કોણ આપે છે?", opts: ["Scanner", "Webcam", "Printer", "Microphone"], ans: 2 },
-        { id: "BASIC_10", q: "Undo કરવા માટે કઈ Shortcut Key છે?", opts: ["Ctrl + Y", "Ctrl + Z", "Ctrl + A", "Ctrl + S"], ans: 1 }
+        { id: "BASIC_8", q: "Hard Copy કોણ આપે છે?", opts: ["Scanner", "Webcam", "Printer", "Microphone"], ans: 2 },
+        { id: "BASIC_9", q: "Undo કરવા માટે કઈ Shortcut Key છે?", opts: ["Ctrl + Y", "Ctrl + Z", "Ctrl + A", "Ctrl + S"], ans: 1 },
+        { id: "BASIC_10", q: "Mouse માં મુખ્ય કેટલા બટન હોય છે?", opts: ["1", "2-3", "6", "8"], ans: 1 }
       ],
       MS_OFFICE: [
         { id: "MS_1", q: "MS Word માં નવો Document ખોલવાની Shortcut Key કઈ છે?", opts: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"], ans: 0 },
@@ -363,99 +419,98 @@
       ]
     };
 
-    const LS_PAYMENTS = "khodiyar_payments_v1";
-    const LS_SEEN = "khodiyar_seen_questions_v1";
+    const LS_STUDENTS = "khodiyar_students_v3";
+    const LS_PAY = "khodiyar_pay_v3";
+    const LS_SEEN = "khodiyar_seen_v3";
+    const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } };
+    const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-    function getLocalPayments() {
-      try { return JSON.parse(localStorage.getItem(LS_PAYMENTS) || "{}"); } catch { return {}; }
-    }
-    function setLocalPayments(obj) {
-      localStorage.setItem(LS_PAYMENTS, JSON.stringify(obj));
-    }
-    function getSeenMap() {
-      try { return JSON.parse(localStorage.getItem(LS_SEEN) || "{}"); } catch { return {}; }
-    }
-    function setSeenMap(obj) {
-      localStorage.setItem(LS_SEEN, JSON.stringify(obj));
-    }
-
-    function fisherYatesShuffle(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      return copy;
+      return a;
     }
 
-    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const target = btn.dataset.tab;
-        document.querySelectorAll("section[id^='tab-']").forEach(sec => sec.classList.add("hidden"));
-        document.getElementById("tab-" + target).classList.remove("hidden");
+        document.querySelectorAll("section[id^='tab-']").forEach(s => s.classList.add("hidden"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
       });
     });
 
-    // Register
     document.getElementById("btnRegister").addEventListener("click", async () => {
       const name = document.getElementById("regName").value.trim();
       const branch = document.getElementById("regBranch").value;
       const course = document.getElementById("regCourse").value;
-      const phone = document.getElementById("regPhone").value.trim();
-      if (!name || phone.length < 10) {
-        document.getElementById("regMsg").innerHTML = `<div class="notice err">નામ અને 10 અંકનો મોબાઈલ નંબર નાખો.</div>`;
+      const phone = document.getElementById("regPhone").value.replace(/\D/g, "");
+      const msg = document.getElementById("regMsg");
+
+      if (!name || phone.length !== 10) {
+        msg.innerHTML = `<div class="notice err">નામ અને 10 અંકનો મોબાઈલ નંબર નાખો.</div>`;
         return;
       }
+
       const roll = `${branch}-${Math.floor(100 + Math.random() * 899)}`;
+      const student = { roll, name, branch, course, phone, createdAt: Date.now() };
+      const stMap = readJSON(LS_STUDENTS, {});
+      stMap[roll] = student;
+      writeJSON(LS_STUDENTS, stMap);
+
+      let cloudSaved = false;
       if (firebaseReady) {
-        await db.collection("students").doc(roll).set({ name, branch, course, phone, createdAt: Date.now() });
+        try {
+          await db.collection("students").doc(roll).set(student);
+          cloudSaved = true;
+        } catch (e) {
+          console.warn("Firestore student save fallback:", e);
+        }
       }
-      document.getElementById("regMsg").innerHTML = `<div class="notice ok">રજિસ્ટ્રેશન સફળ! તમારો રોલ નંબર: <strong>${roll}</strong></div>`;
+
       document.getElementById("payRoll").value = roll;
+      document.getElementById("payCourse").value = course;
       document.getElementById("examRoll").value = roll;
       document.getElementById("examCourse").value = course;
+      msg.innerHTML = `<div class="notice ok">રજિસ્ટ્રેશન સફળ! રોલ નંબર: <strong>${roll}</strong> ${cloudSaved ? "(Firestore Saved)" : "(Local Fallback Saved)"}</div>`;
     });
 
-    // Submit UTR (NO auto-unlock!)
     document.getElementById("btnSubmitUtr").addEventListener("click", async () => {
       const roll = document.getElementById("payRoll").value.trim().toUpperCase();
       const course = document.getElementById("payCourse").value;
-      const utr = document.getElementById("payUtr").value.trim();
+      const utr = document.getElementById("payUtr").value.replace(/\D/g, "");
       const msg = document.getElementById("payMsg");
 
-      if (!roll || !/^\d{12}$/.test(utr)) {
-        msg.innerHTML = `<div class="notice err">સાચો રોલ નંબર અને 12 અંકનો UTR નંબર નાખો.</div>`;
+      if (!roll || utr.length !== 12) {
+        msg.innerHTML = `<div class="notice err">સાચો રોલ નંબર અને 12 અંકનો UTR નાખો.</div>`;
         return;
       }
 
-      const localMap = getLocalPayments();
-      const duplicateLocal = Object.values(localMap).some(p => p.utr === utr && p.roll !== roll);
-      if (duplicateLocal) {
-        msg.innerHTML = `<div class="notice err">આ UTR નંબર પહેલાંથી બીજા રોલ માટે વપરાયેલો છે.</div>`;
+      const map = readJSON(LS_PAY, {});
+      if (Object.values(map).some(p => p.utr === utr && p.roll !== roll)) {
+        msg.innerHTML = `<div class="notice err">આ UTR પહેલાંથી બીજા રોલ માટે વપરાયેલો છે.</div>`;
         return;
       }
 
-      const record = { roll, course, utr, status: "pending", updatedAt: Date.now() };
-      localMap[roll] = record;
-      setLocalPayments(localMap);
+      const rec = { roll, course, utr, status: "pending", updatedAt: Date.now() };
+      map[roll] = rec;
+      writeJSON(LS_PAY, map);
 
+      let cloudSaved = false;
       if (firebaseReady) {
-        const dupSnap = await db.collection("payments").where("utr", "==", utr).get();
-        const usedByOther = dupSnap.docs.some(d => d.data().roll !== roll);
-        if (usedByOther) {
-          msg.innerHTML = `<div class="notice err">Firestore માં આ UTR પહેલાંથી નોંધાયેલો છે.</div>`;
-          return;
+        try {
+          await db.collection("payments").doc(roll).set(rec, { merge: true });
+          cloudSaved = true;
+        } catch (e) {
+          console.warn("Firestore payment save fallback:", e);
         }
-        await db.collection("payments").doc(roll).set(record, { merge: true });
       }
-
-      msg.innerHTML = `<div class="notice warn">UTR સબમિટ થયો (<strong>pending</strong>). એડમિન પેમેન્ટ કન્ફર્મ કરે પછી જ પરીક્ષા શરૂ થશે.</div>`;
+      msg.innerHTML = `<div class="notice warn">UTR સબમિટ થયો (<strong>pending</strong>) ${cloudSaved ? "• Firestore Saved" : "• Local Fallback"}. એડમિન Approve કરે પછી જ પરીક્ષા શરૂ થશે.</div>`;
     });
 
-    // Start Exam ONLY if payment status === "approved"
     document.getElementById("btnStartExam").addEventListener("click", async () => {
       const roll = document.getElementById("examRoll").value.trim().toUpperCase();
       const course = document.getElementById("examCourse").value;
@@ -469,62 +524,62 @@
         return;
       }
 
-      let payment = getLocalPayments()[roll] || null;
+      let payment = readJSON(LS_PAY, {})[roll] || null;
       if (firebaseReady) {
-        const doc = await db.collection("payments").doc(roll).get();
-        if (doc.exists) payment = doc.data();
+        try {
+          const doc = await db.collection("payments").doc(roll).get();
+          if (doc.exists) payment = doc.data();
+        } catch {}
       }
 
       if (!payment || payment.status !== "approved") {
-        statusBox.innerHTML = `<div class="notice err">પેમેન્ટ કન્ફર્મ થયું નથી (સ્થિતિ: <strong>${payment ? payment.status : "not submitted"}</strong>). એડમિન મંજૂરી પછી જ પરીક્ષા શરૂ થશે.</div>`;
+        statusBox.innerHTML = `<div class="notice err">પેમેન્ટ મંજૂર થયું નથી (<strong>${payment ? payment.status : "not submitted"}</strong>). એડમિન પેનલમાંથી Approve કરો.</div>`;
         return;
       }
 
       const bank = COURSE_QUESTION_BANK[course] || [];
-      const seenMap = getSeenMap();
+      const seenMap = readJSON(LS_SEEN, {});
       const key = `${roll}_${course}`;
-      let seenIds = seenMap[key] || [];
+      let seen = seenMap[key] || [];
+      let pool = bank.filter(q => !seen.includes(q.id));
+      if (pool.length < count) { seen = []; pool = bank.slice(); }
 
-      let available = bank.filter(q => !seenIds.includes(q.id));
-      if (available.length < count) {
-        seenIds = [];
-        available = bank.slice();
-      }
+      const picked = shuffle(pool).slice(0, count);
+      seenMap[key] = Array.from(new Set([...seen, ...picked.map(q => q.id)]));
+      writeJSON(LS_SEEN, seenMap);
 
-      const selected = fisherYatesShuffle(available).slice(0, count);
-      seenMap[key] = Array.from(new Set([...seenIds, ...selected.map(q => q.id)]));
-      setSeenMap(seenMap);
-
-      statusBox.innerHTML = `<div class="notice ok">પેમેન્ટ મંજૂર (${payment.utr}). કોર્સ: <strong>${course}</strong> — ${selected.length} પ્રશ્નો તૈયાર છે.</div>`;
-      renderExam(roll, course, selected);
+      statusBox.innerHTML = `<div class="notice ok">મંજૂર (UTR: ${payment.utr}) • કોર્સ: <strong>${course}</strong> • ${picked.length} પ્રશ્નો</div>`;
+      renderExam(roll, course, picked);
     });
 
     function renderExam(roll, course, questions) {
       const area = document.getElementById("examArea");
       area.classList.remove("hidden");
-      let html = "";
-      questions.forEach((item, idx) => {
-        html += `<div class="card"><strong>પ્રશ્ન ${idx + 1}: ${item.q}</strong>`;
-        item.opts.forEach((opt, oIdx) => {
-          html += `<label class="q-option"><input type="radio" name="q_${idx}" value="${oIdx}" /> ${opt}</label>`;
-        });
-        html += `</div>`;
-      });
-      html += `<button class="btn ok" id="btnSubmitExam">પરીક્ષા સબમિટ કરો</button><div id="examResult"></div>`;
+      let html = questions.map((item, i) => `
+        <div class="card">
+          <strong>પ્રશ્ન ${i + 1}: ${item.q}</strong>
+          ${item.opts.map((o, oi) => `<label class="q-option"><input type="radio" name="q_${i}" value="${oi}" /> ${o}</label>`).join("")}
+        </div>
+      `).join("");
+      html += `<button class="btn ok" id="btnSubmitExam" type="button">પરીક્ષા સબમિટ કરો</button><div id="examResult"></div>`;
       area.innerHTML = html;
 
       document.getElementById("btnSubmitExam").addEventListener("click", () => {
         let score = 0;
-        questions.forEach((item, idx) => {
-          const picked = document.querySelector(`input[name="q_${idx}"]:checked`);
-          if (picked && parseInt(picked.value, 10) === item.ans) score++;
+        questions.forEach((item, i) => {
+          const el = document.querySelector(`input[name="q_${i}"]:checked`);
+          if (el && parseInt(el.value, 10) === item.ans) score++;
         });
-        document.getElementById("examResult").innerHTML =
-          `<div class="notice ok">રોલ <strong>${roll}</strong> (${course}) — તમારો સ્કોર: <strong>${score} / ${questions.length}</strong></div>`;
+        document.getElementById("examResult").innerHTML = `
+          <div class="notice ok">
+            રોલ <strong>${roll}</strong> (${course}) — સ્કોર: <strong>${score} / ${questions.length}</strong><br />
+            <button class="btn secondary" id="btnPrintResult" type="button">રિઝલ્ટ પ્રિન્ટ કરો</button>
+          </div>
+        `;
+        document.getElementById("btnPrintResult").addEventListener("click", () => window.print());
       });
     }
 
-    // Admin Login & Payment Approval
     document.getElementById("btnAdminLogin").addEventListener("click", async () => {
       const email = document.getElementById("adminEmail").value.trim();
       const pass = document.getElementById("adminPass").value;
@@ -532,56 +587,56 @@
         try {
           await auth.signInWithEmailAndPassword(email, pass);
         } catch (e) {
-          alert("Firebase Login Error: " + e.message);
+          alert("Login Error: " + e.message);
           return;
         }
       }
       document.getElementById("adminLoginBox").classList.add("hidden");
       document.getElementById("adminPanel").classList.remove("hidden");
-      loadAdminPayments();
+      loadAdmin();
     });
 
-    document.getElementById("btnRefreshAdmin").addEventListener("click", loadAdminPayments);
-
-    async function loadAdminPayments() {
-      const tbody = document.getElementById("adminPaymentsBody");
-      let rows = Object.values(getLocalPayments());
-
-      if (firebaseReady) {
-        const snap = await db.collection("payments").get();
-        rows = snap.docs.map(d => d.data());
+    document.getElementById("btnAdminLogout").addEventListener("click", async () => {
+      if (firebaseReady && auth.currentUser) {
+        try { await auth.signOut(); } catch {}
       }
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("adminLoginBox").classList.remove("hidden");
+    });
 
-      tbody.innerHTML = "";
-      rows.forEach(r => {
-        const tr = document.createElement("tr");
-        const badgeClass = r.status === "approved" ? "ok" : "warn";
-        tr.innerHTML = `
+    document.getElementById("btnRefreshAdmin").addEventListener("click", loadAdmin);
+
+    async function loadAdmin() {
+      let rows = Object.values(readJSON(LS_PAY, {}));
+      if (firebaseReady) {
+        try {
+          const snap = await db.collection("payments").get();
+          const cloudRows = snap.docs.map(d => d.data());
+          if (cloudRows.length) rows = cloudRows;
+        } catch {}
+      }
+      const tbody = document.getElementById("adminPaymentsBody");
+      tbody.innerHTML = rows.map(r => `
+        <tr>
           <td>${r.roll}</td>
           <td>${r.course}</td>
           <td>${r.utr}</td>
-          <td><span class="badge ${badgeClass}">${r.status}</span></td>
+          <td><span class="badge ${r.status === "approved" ? "ok" : "warn"}">${r.status}</span></td>
           <td>
-            <button class="btn ok" onclick="approvePayment('${r.roll}')">Approve</button>
-            <button class="btn warn" onclick="rejectPayment('${r.roll}')">Reject</button>
+            <button class="btn ok" type="button" onclick="setStatus('${r.roll}','approved')">Approve</button>
+            <button class="btn warn" type="button" onclick="setStatus('${r.roll}','rejected')">Reject</button>
           </td>
-        `;
-        tbody.appendChild(tr);
-      });
+        </tr>
+      `).join("");
     }
 
-    window.approvePayment = async function(roll) {
-      const map = getLocalPayments();
-      if (map[roll]) { map[roll].status = "approved"; setLocalPayments(map); }
-      if (firebaseReady) await db.collection("payments").doc(roll).set({ status: "approved" }, { merge: true });
-      loadAdminPayments();
-    };
-
-    window.rejectPayment = async function(roll) {
-      const map = getLocalPayments();
-      if (map[roll]) { map[roll].status = "rejected"; setLocalPayments(map); }
-      if (firebaseReady) await db.collection("payments").doc(roll).set({ status: "rejected" }, { merge: true });
-      loadAdminPayments();
+    window.setStatus = async function(roll, status) {
+      const map = readJSON(LS_PAY, {});
+      if (map[roll]) { map[roll].status = status; writeJSON(LS_PAY, map); }
+      if (firebaseReady) {
+        try { await db.collection("payments").doc(roll).set({ status }, { merge: true }); } catch {}
+      }
+      loadAdmin();
     };
   </script>
 </body>
