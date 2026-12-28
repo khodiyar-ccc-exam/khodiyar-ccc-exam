@@ -84,20 +84,20 @@
     .topbar h1 { margin: 0; font-size: 1.32rem; }
     .topbar p { margin: 2px 0 0; font-size: 0.88rem; opacity: 0.92; }
     .director-box {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
     .director-circle {
-      width: 56px;
-      height: 56px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
-      border: 2px solid var(--gold);
+      border: 3px solid var(--gold);
       background: var(--gold);
       color: #071528;
       overflow: hidden;
@@ -105,7 +105,9 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
+      font-size: 1.25rem;
       flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
     }
     .director-circle img {
       width: 100%;
@@ -432,7 +434,7 @@
       </div>
     </section>
 
-    <div class="footer-tag">ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ • Complete Build v12</div>
+    <div class="footer-tag">ખોડિયાર કોમ્પ્યુટર એન્ડ એજ્યુકેશન ક્લાસીસ • Complete Build v12.1</div>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -530,7 +532,13 @@
     }
     bindHeaderMedia("imgLogoKce", "fbLogoKce", ["logo_kce.jpeg", "logo_kce_2.jpeg", "logo_kce.jpg"]);
     bindHeaderMedia("imgLogoTrust", "fbLogoTrust", ["logo_trust.jpeg", "logo_trust_2.jpeg", "logo_trust.jpg"]);
-    bindHeaderMedia("imgDirector", "fbDirector", ["director_photo.png", "director_photo_2.png", "director_photo.jpg"]);
+    bindHeaderMedia("imgDirector", "fbDirector", [
+      "director_photo.png",
+      "director_photo_2.png",
+      "director_photo.jpg",
+      "director_photo.jpeg",
+      "director_photo.webp"
+    ]);
 
     function syncWhatsAppLink() {
       const roll = document.getElementById("payRoll").value.trim().toUpperCase() || "N/A";
